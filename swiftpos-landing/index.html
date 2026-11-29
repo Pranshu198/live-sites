@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SwiftPOS Pro — Ek app, 11 dukaan systems | Offline billing, khata, GST</title>
+<meta name="description" content="SwiftPOS Pro: kirana, restaurant, pharmacy, salon aur 11 tarah ki dukaanon ke liye offline-first billing software. 493 features. Aapka data aapke paas hi rehta hai." />
+<meta property="og:title" content="SwiftPOS Pro — one app, eleven complete shop systems" />
+<meta property="og:description" content="Offline-first billing, inventory, khata, GST. 493 features. Aapka data aapke device par hi rehta hai." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='black'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%2322d3a5' font-family='sans-serif' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E" />
+<script>
+/* ============================================================
+   OWNER CONFIG — sirf yahi jagah badalni hai
+   ============================================================ */
+// OWNER: yahan Razorpay payment links lagenge (har plan ka apna link)
+const PAYMENT_LINKS = {
+  free:     "../swiftpos-pro/",   // Free plan = seedha app
+  proMonth: "#buy",               // OWNER: Razorpay ₹499/mo link yahan
+  proYear:  "#buy",               // OWNER: Razorpay ₹3,999/yr link yahan
+  lifetime: "#buy"                // OWNER: Razorpay ₹14,999 link yahan
+};
+// OWNER: apna WhatsApp number yahan (country code ke saath, bina + ke)
+const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+const APP_LINK = "../swiftpos-pro/";
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#22d3a5;--gold:#f5c542;--cyan:#00e5ff;--mut:#98a2b3;--dim:#7c8798;--line:#171717;--card:#080808}
+html{scroll-behavior:smooth}
+body{background:#000;color:#e9eef5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);border-bottom:1px solid #141414;z-index:9}
+.nav{display:flex;align-items:center;gap:12px;height:60px}
+.logo{font-weight:800;letter-spacing:-.4px;font-size:17px}.logo span{color:var(--green)}
+.nav .sp{flex:1}
+.btn{display:inline-block;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;text-align:center;cursor:pointer;border:none}
+.btn-p{background:var(--green);color:#02130d}
+.btn-gold{background:var(--gold);color:#191200}
+.btn-s{border:1px solid #262626;color:#cfd8e3;background:transparent}
+.btn-wa{background:#25d366;color:#04150a}
+.hero{padding:60px 0 36px;text-align:center}
+.pill{display:inline-block;color:var(--green);border:1px solid #123f31;background:#04150f;font-size:12px;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+h1{font-size:clamp(30px,6.5vw,54px);line-height:1.06;letter-spacing:-1.5px;font-weight:850}
+h1 em{font-style:normal;color:var(--green)}
+h1 .gold{color:var(--gold)}
+.sub{color:var(--mut);margin:16px auto 26px;max-width:660px;font-size:17px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.trust{margin:34px auto 0;max-width:760px;border:1px solid #123f31;background:#03130d;border-radius:16px;padding:16px 18px;text-align:left;display:flex;gap:12px;align-items:flex-start}
+.trust b{color:var(--green)}
+.trust p{font-size:14px;color:#c6d2de}
+.shield{font-size:24px;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:40px 0 8px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px}
+.stats .card b{display:block;font-size:24px;color:#fff}
+.stats .card span{font-size:12px;color:var(--dim)}
+h2{font-size:clamp(22px,4vw,32px);letter-spacing:-.8px;margin:58px 0 8px;font-weight:800}
+h2 .gold{color:var(--gold)}
+.lead{color:var(--mut);margin-bottom:22px;font-size:15px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.grid .card h3{font-size:15px;margin-bottom:6px}
+.grid .card p{font-size:13px;color:var(--mut)}
+.emoji{font-size:22px;display:block;margin-bottom:8px}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.step{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px 16px}
+.step .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--green);color:#02130d;font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
+.step h3{font-size:15px;margin-bottom:6px}
+.step p{font-size:13px;color:var(--mut)}
+.price{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.price .card{display:flex;flex-direction:column}
+.price .amt{font-size:30px;font-weight:850;margin:6px 0 2px}
+.price .per{color:var(--dim);font-size:12px}
+.price ul{list-style:none;margin:12px 0 18px;font-size:13px;color:#b6c0cf}
+.price li{padding:4px 0 4px 20px;position:relative}
+.price li:before{content:"✓";position:absolute;left:0;color:var(--green)}
+.price .btn{margin-top:auto}
+.best{border-color:#8a6d1f;box-shadow:0 0 0 1px #8a6d1f inset}
+.tag{display:inline-block;background:var(--gold);color:#191200;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;margin-bottom:8px;align-self:flex-start}
+.save{display:inline-block;background:#123f31;color:var(--green);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;margin-bottom:8px;align-self:flex-start}
+.faq div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px;background:var(--card)}
+.faq b{display:block;margin-bottom:4px;font-size:14px}
+.faq p{font-size:13px;color:var(--mut)}
+.bigcta{margin:58px 0 0;border:1px solid #123f31;background:#03130d;border-radius:20px;padding:30px 22px;text-align:center}
+.bigcta h2{margin:0 0 8px}
+.bigcta p{color:var(--mut);margin-bottom:20px}
+footer{border-top:1px solid #141414;margin-top:56px;padding:26px 0;color:var(--dim);font-size:13px;display:flex;gap:16px;flex-wrap:wrap}
+footer .sp{flex:1}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.hero{padding:44px 0 28px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo">⚡ Swift<span>POS</span> Pro</div><div class="sp"></div>
+  <a class="btn btn-s" href="#pricing">Plans</a>
+  <a class="btn btn-p" data-app href="#">App kholo</a>
+</div></header>
+
+<div class="wrap">
+  <section class="hero">
+    <span class="pill">● 100% offline billing · Aapka data aapke paas · ₹0 se shuru</span>
+    <h1>Ek app. <em>Gyarah (11) complete</em> dukaan systems. <span class="gold">493 features.</span></h1>
+    <p class="sub">Kirana, restaurant, pharmacy, salon, garage — jo bhi dukaan ho, app khud ko usi hisaab se badal leta hai: screens, billing fields, GST defaults aur receipt. Internet ho ya na ho, counter kabhi nahi rukta.</p>
+    <div class="cta">
+      <a class="btn btn-p" data-app href="#">Free me shuru karo →</a>
+      <a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener">WhatsApp par baat karo</a>
+    </div>
+    <div class="trust">
+      <div class="shield">🛡️</div>
+      <p><b>Bharose ki baat, saaf shabdon me:</b> Aapka data aapke paas hi rehta hai. Hamare server par aapki bikri, stock ya khata ka data <b>kabhi nahi aata</b>. Server par sirf aapka licence record rehta hai — dukaan ka naam, plan aur device. Bas.</p>
+    </div>
+    <div class="stats">
+      <div class="card"><b>493</b><span>documented features</span></div>
+      <div class="card"><b>11</b><span>complete shop systems</span></div>
+      <div class="card"><b>0</b><span>internet chahiye billing ke liye</span></div>
+      <div class="card"><b>₹0</b><span>se shuru — Free plan</span></div>
+    </div>
+  </section>
+
+  <h2>Har dukaan ke liye usi ki bhasha</h2>
+  <p class="lead">Generic template nahi — har system ke saath us trade ke fields, prints aur rules aate hain.</p>
+  <div class="grid">
+    <div class="card"><span class="emoji">🍽️</span><h3>Restaurant</h3><p>Table floor, KOT kitchen tak, courses, modifiers, delivery channels, recipe costing.</p></div>
+    <div class="card"><span class="emoji">💊</span><h3>Pharmacy / Medical</h3><p>Batch + expiry, doctor & Rx capture, Schedule-H register, salt search, distributor returns.</p></div>
+    <div class="card"><span class="emoji">🛒</span><h3>Kirana / Supermarket</h3><p>Barcode tez billing, taul (weight) billing, mahine ka khata, home-delivery slips.</p></div>
+    <div class="card"><span class="emoji">👗</span><h3>Retail / Fashion</h3><p>Size-colour variants, exchange, barcode labels, season sale aur price lists.</p></div>
+    <div class="card"><span class="emoji">📱</span><h3>Electronics / Mobile</h3><p>Bill par IMEI, warranty register, EMI plans, repair job cards.</p></div>
+    <div class="card"><span class="emoji">💇</span><h3>Salon / Spa / Clinic</h3><p>Appointments, stylist commission, prepaid packages, memberships, chair booking.</p></div>
+    <div class="card"><span class="emoji">🔩</span><h3>Hardware / Building Material</h3><p>Challan, site-wise khata, weight aur length wali billing, supplier rates.</p></div>
+    <div class="card"><span class="emoji">🧁</span><h3>Bakery / Cake Shop</h3><p>Advance orders, delivery slots, per-kg cake billing, packing queue.</p></div>
+    <div class="card"><span class="emoji">🍬</span><h3>Sweets / Mithai</h3><p>Taul wali mithai billing, advance booking, counter-wise packing status.</p></div>
+    <div class="card"><span class="emoji">☕</span><h3>Cafe / QSR</h3><p>Quick billing, token queue, table QR ordering, channel profit report.</p></div>
+    <div class="card"><span class="emoji">🛠️</span><h3>Garage / Service Centre</h3><p>Vehicle history, job cards, labour + parts, next-service reminders.</p></div>
+  </div>
+
+  <h2>Counter ki har zaroorat</h2>
+  <p class="lead">Billing sirf shuruaat hai.</p>
+  <div class="grid">
+    <div class="card"><h3>⚡ Tez GST billing</h3><p>Barcode + camera scan, held bills, split payment (cash/UPI/card/khata), har bill par amount-wala UPI QR, 20+ receipt designs, A4 tax invoice.</p></div>
+    <div class="card"><h3>📦 Asli inventory</h3><p>Batch, expiry chetaavni, low-stock list, stock take, write-off register, supplier rate memory.</p></div>
+    <div class="card"><h3>📒 Khata & udhaar</h3><p>Customer khata, credit limit chetaavni, statement aur ek-tap WhatsApp reminder.</p></div>
+    <div class="card"><h3>👥 Staff & worker hisaab</h3><p>Kaun si service kisne ki — commission, salary, attendance aur payout, sab app ke andar.</p></div>
+    <div class="card"><h3>📊 Malik ke reports</h3><p>Aaj ka munafa, GST reports, channel profit, kharcha aur what-if price simulator.</p></div>
+    <div class="card"><h3>🔌 Offline-first, hamesha</h3><p>Saara kaam device par hota hai. Net gaya to bhi bill ek second nahi rukta. Data device par hi rehta hai.</p></div>
+  </div>
+
+  <h2>Shuru karna — 4 aasan step</h2>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><h3>App download / kholo</h3><p>Phone ya PC — browser se kholo, chaaho to app ki tarah install kar lo. Free plan se shuru.</p></div>
+    <div class="step"><span class="n">2</span><h3>Plan chuno, payment karo</h3><p>Neeche apna plan chuno aur Razorpay se surakshit payment karo — UPI, card, netbanking sab chalega.</p></div>
+    <div class="step"><span class="n">3</span><h3>Licence key milegi</h3><p>Payment ke baad aapki licence key WhatsApp / email par aa jayegi. Key sambhal kar rakho — yahi aapki chaabi hai.</p></div>
+    <div class="step"><span class="n">4</span><h3>Key dalo, dukaan shuru</h3><p>App me key dalte hi plan chalu. Apna system (kirana/salon/…) chuno aur pehla bill banao.</p></div>
+  </div>
+
+  <h2 id="pricing">Plans — saaf keemat, <span class="gold">koi chhupa kharcha nahi</span></h2>
+  <p class="lead">Har plan me saare 11 systems aur 493 features. Fark sirf devices aur time ka hai.</p>
+  <div class="price">
+    <div class="card">
+      <h3>Free</h3><div class="amt">₹0</div><span class="per">hamesha free · 1 device</span>
+      <ul><li>Saare 11 systems</li><li>Offline GST billing</li><li>Inventory, khata, reports</li><li>1 device par chalu</li></ul>
+      <a class="btn btn-s" data-buy="free" href="#">Free shuru karo</a>
+    </div>
+    <div class="card">
+      <h3>Pro — Monthly</h3><div class="amt">₹499<span style="font-size:14px;color:#7c8798">/mahina</span></div><span class="per">per dukaan · 3 devices</span>
+      <ul><li>Free ki sab suvidha</li><li>3 devices (counter + phone + TV)</li><li>Live kitchen / counter screens</li><li>Sab integrations</li><li>WhatsApp support</li></ul>
+      <a class="btn btn-p" data-buy="proMonth" href="#">Pro Monthly lo</a>
+    </div>
+    <div class="card best">
+      <span class="tag">SABSE POPULAR</span>
+      <h3>Pro — Yearly</h3><div class="amt">₹3,999<span style="font-size:14px;color:#7c8798">/saal</span></div><span class="per">per dukaan · 3 devices</span>
+      <span class="save">Monthly se ₹1,989 bachat — lagbhag 4 mahine free</span>
+      <ul><li>Pro Monthly ki sab suvidha</li><li>Poora saal bina tension</li><li>Sab updates shamil</li><li>WhatsApp support</li></ul>
+      <a class="btn btn-gold" data-buy="proYear" href="#">Pro Yearly lo</a>
+    </div>
+    <div class="card">
+      <h3>Lifetime</h3><div class="amt">₹14,999</div><span class="per">ek baar · hamesha ke liye · 3 devices</span>
+      <ul><li>Pro ki sab suvidha, hamesha</li><li>Mahine-saal ka koi kharcha nahi</li><li>3 devices</li><li>WhatsApp support</li></ul>
+      <a class="btn btn-s" data-buy="lifetime" href="#">Lifetime lo</a>
+    </div>
+  </div>
+
+  <h2>Licence ki baat — imaandaari se</h2>
+  <div class="faq">
+    <div><b>Licence key kya hai?</b><p>Payment ke baad milne wali aapki personal chaabi. App me key dalne se aapka plan aapki devices par chalu hota hai.</p></div>
+    <div><b>Ek licence kitni devices par chalega?</b><p>Free plan me 1 device, Pro aur Lifetime me 3 devices — jaise counter ka PC, aapka phone aur kitchen/TV screen.</p></div>
+    <div><b>Key kisi aur ko de du to?</b><p>Nahi chalegi — key aapki devices se bandhi (bind) hoti hai. Licence dusron ke saath share karne par licence band ho sakti hai. Apni dukaan ki devices par jitna chaaho, befikr chalao.</p></div>
+    <div><b>Phone badal liya to?</b><p>Koi tension nahi — WhatsApp par batao, purani device hata kar nayi device jod di jayegi.</p></div>
+  </div>
+
+  <h2>Aksar puche jaane wale sawaal</h2>
+  <div class="faq">
+    <div><b>Internet band ho jaye to?</b><p>Sab kaam karta rahega. Billing, stock, khata — sab kuch device par local hai. Licence ki jaanch ke liye kabhi-kabhi (10 din ke grace ke andar) ek baar net chahiye hota hai, bas.</p></div>
+    <div><b>Mera data kahan rehta hai?</b><p>Sirf aapke device par. Hamare server par aapki bikri, stock ya customers ka data kabhi nahi aata — wahan sirf licence ka record rehta hai (dukaan ka naam, plan, device, expiry).</p></div>
+    <div><b>Plan khatm ho jaye to mera data?</b><p>Data aapka hai, aapke paas hi rahega. Plan khatm hone par nayi billing ruk sakti hai, lekin purana data dikhega aur export bhi hoga. Renew karte hi sab phir chalu.</p></div>
+    <div><b>Computer par chalega?</b><p>Ha — phone, tablet, laptop, PC, sab par. Chaaho to dukaan ke ek PC se local server chala kar saari screens sirf dukaan ke WiFi par bhi chala sakte ho, bina internet.</p></div>
+    <div><b>Purana data (Excel/CSV) import hoga?</b><p>Ha, products aur customers CSV se import ho jate hain — preview aur galti-report ke saath.</p></div>
+    <div><b>Madad chahiye to?</b><p>WhatsApp par message karo. App ke andar Hindi/Hinglish/English me step-by-step tutorials bhi hain.</p></div>
+  </div>
+
+  <div class="bigcta">
+    <h2>Aaj hi pehla bill <span class="gold">free</span> me banao</h2>
+    <p>Download nahi, jhanjhat nahi — app kholo, dukaan chuno, billing shuru.</p>
+    <div class="cta">
+      <a class="btn btn-p" data-app href="#">App kholo →</a>
+      <a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener">WhatsApp karo</a>
+    </div>
+  </div>
+
+  <footer>
+    <span>© SwiftPOS Pro</span>
+    <a href="#terms">Terms of Use</a>
+    <a href="#privacy">Privacy Policy</a>
+    <span class="sp"></span>
+    <span>Made for Indian dukaanen 🇮🇳</span>
+  </footer>
+  <!-- OWNER: Terms (#terms) aur Privacy (#privacy) ke asal page yahan lagenge -->
+</div>
+<script>
+document.querySelectorAll("[data-app]").forEach(a=>a.href=APP_LINK);
+document.querySelectorAll("[data-wa]").forEach(a=>a.href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Namaste! Mujhe SwiftPOS Pro ke baare me jaanna hai."));
+document.querySelectorAll("[data-buy]").forEach(a=>a.href=PAYMENT_LINKS[a.dataset.buy]||"#buy");
+</script>
+</body>
+</html>

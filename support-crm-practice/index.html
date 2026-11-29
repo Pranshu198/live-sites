@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SupportDesk Practice CRM — Apna Support Practice Tool</title>
+<meta name="description" content="Mobile-first customer support CRM practice simulator: live tickets, chat practice, AI diagnosis, JSON seed studio. Original code, practice ke liye.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">SD</div>
+      <div>
+        <div class="brand-name">SupportDesk</div>
+        <div class="brand-sub">Practice CRM</div>
+      </div>
+      <button id="sidebarClose" class="icon-btn only-mobile" aria-label="Close menu">✕</button>
+    </div>
+    <div class="sim-chip" id="simChip">
+      <span class="dot live"></span><span id="simChipText">Live simulation: ON · 1×</span>
+    </div>
+    <nav id="sideNav"></nav>
+    <div class="side-foot">
+      <div class="agent-card">
+        <div class="avatar">PR</div>
+        <div>
+          <div class="agent-name">Pranshu (You)</div>
+          <div class="agent-role" id="agentRoleLabel">Role: Agent</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div id="scrim"></div>
+
+  <main id="main">
+    <header id="topbar">
+      <button id="menuBtn" class="icon-btn" aria-label="Menu">☰</button>
+      <div class="top-title">
+        <h1 id="viewTitle">Live Dashboard</h1>
+        <p id="viewSub">Aaj ka support floor — live</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn small" id="globalSearchBtn">🔍 Search</button>
+        <div class="clock" id="clock">--:--:--</div>
+        <button class="btn small" id="pauseBtn">⏸ Pause Sim</button>
+        <button class="btn small primary" id="quickNewTicket">+ Ticket</button>
+      </div>
+    </header>
+    <section id="viewRoot"></section>
+  </main>
+
+  <nav id="bottomBar">
+    <button data-nav="chats">💬<span>Chats</span></button>
+    <button data-nav="inbox">📥<span>Tickets</span></button>
+    <button data-nav="dashboard">🏠<span>Dash</span></button>
+    <button data-nav="customers">👤<span>Customer</span></button>
+    <button data-nav="kb">⚡<span>Replies</span></button>
+    <button id="bottomMenuBtn" type="button">☰<span>Menu</span></button>
+  </nav>
+</div>
+
+<div id="toast"></div>
+<div id="modalRoot"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+{
+ "customers": [
+  {
+   "id": "C2001",
+   "name": "Test Customer",
+   "phone": "+91 90000 00000",
+   "email": "test@example.com",
+   "city": "Delhi",
+   "area": "Saket",
+   "address": "Saket, Delhi",
+   "member": "Silver",
+   "wallet": 100,
+   "points": 50,
+   "appVersion": "4.8.1",
+   "lastActive": 1730000000000,
+   "ordersCount": 1,
+   "flags": [],
+   "joined": "2026-01-01"
+  }
+ ],
+ "orders": [
+  {
+   "id": "ORD-2001",
+   "customerId": "C2001",
+   "items": [
+    {
+     "name": "Amul Milk 1L",
+     "qty": 1,
+     "price": 66
+    }
+   ],
+   "packedItems": [
+    "Amul Milk 1L"
+   ],
+   "total": 66,
+   "status": "Out for Delivery",
+   "placedAt": 1730000000000,
+   "promisedEta": 1730003600000,
+   "riderName": "Test Rider",
+   "riderDist": 1200,
+   "riderStatus": "On the way",
+   "store": "Saket Store",
+   "storeStatus": "Open",
+   "packedLateMin": 0,
+   "delayReason": ""
+  }
+ ],
+ "payments": [
+  {
+   "id": "PAY-2001",
+   "customerId": "C2001",
+   "orderId": "ORD-2001",
+   "amount": 66,
+   "method": "UPI",
+   "status": "Success",
+   "at": 1730000000000
+  }
+ ],
+ "tickets": [
+  {
+   "id": "T-900",
+   "customerId": "C2001",
+   "orderId": "ORD-2001",
+   "subject": "Seeded test ticket",
+   "category": "Delivery",
+   "priority": "high",
+   "channel": "Chat",
+   "status": "Open",
+   "assignee": "You",
+   "tags": [
+    "Delivery"
+   ],
+   "createdAt": 1730000000000,
+   "firstResponseAt": null,
+   "resolvedAt": null,
+   "rootCause": "Seed example",
+   "correctAction": "wait_eta",
+   "messages": [
+    {
+     "from": "customer",
+     "text": "Order late hai",
+     "at": 1730000000000
+    }
+   ]
+  }
+ ],
+ "cannedResponses": [
+  {
+   "id": "CRX1",
+   "title": "My canned",
+   "body": "Namaste {name} ji, check karke batata hu."
+  }
+ ],
+ "kbArticles": [
+  {
+   "id": "KBX1",
+   "title": "My article",
+   "body": "Steps yahan likho."
+  }
+ ],
+ "returns": [
+  {
+   "id": "RET-900",
+   "customerId": "C2001",
+   "orderId": "ORD-2001",
+   "item": "Amul Milk 1L",
+   "reason": "Damaged",
+   "amount": 66,
+   "pickupStatus": "Pickup scheduled",
+   "refundStage": "Initiated",
+   "createdAt": 1730000000000
+  }
+ ],
+ "agents": [
+  {
+   "id": "A9",
+   "name": "Extra Agent",
+   "role": "Agent",
+   "status": "Online",
+   "load": 1
+  }
+ ]
+}

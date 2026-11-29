@@ -1,0 +1,114 @@
+{
+  "name": "SwiftPOS Pro — Billing, Inventory & Multi-Industry POS",
+  "short_name": "SwiftPOS Pro",
+  "id": "swiftpos-pro-app",
+  "description": "Ultra-fast offline-first point of sale, inventory, khata, GST billing, thermal printing and multi-device cloud sync for 10 business systems.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "categories": [
+    "business",
+    "productivity",
+    "finance",
+    "shopping"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icons/icon-72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Quick Billing",
+      "short_name": "Billing",
+      "url": "./#/pos",
+      "description": "Open the POS billing terminal"
+    },
+    {
+      "name": "Inventory & Stock",
+      "short_name": "Stock",
+      "url": "./#/inventory",
+      "description": "Check and manage stock levels"
+    },
+    {
+      "name": "Day Close Register",
+      "short_name": "Day Close",
+      "url": "./#/dayclose",
+      "description": "Close cash register and view summary"
+    },
+    {
+      "name": "Reports & Analytics",
+      "short_name": "Reports",
+      "url": "./#/reports",
+      "description": "View sales insights and tax reports"
+    },
+    {
+      "name": "Switch Business System",
+      "short_name": "Systems",
+      "url": "./#/systems",
+      "description": "Change active business edition"
+    }
+  ]
+}

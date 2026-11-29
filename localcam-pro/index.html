@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LocalCam Pro — Local Camera & Monitor for Android</title>
+<meta name="description" content="LocalCam Pro — turn one Android phone into a camera and another into a live monitor. No cloud. No account. Local-first.">
+<style>
+  :root {
+    --bg: #0F0F12;
+    --surface: #1B1B1F;
+    --surface-2: #26262B;
+    --text: #E6E1E9;
+    --muted: #CAC4D0;
+    --primary: #D0BCFF;
+    --primary-2: #4F378B;
+    --secondary: #B5C6FF;
+    --accent: #FFB4A2;
+    --outline: #3F3B43;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .hero {
+    padding: 80px 24px 60px;
+    text-align: center;
+    background: radial-gradient(ellipse at top, rgba(79, 55, 139, 0.25) 0%, transparent 60%);
+  }
+  .hero .logo {
+    width: 100px; height: 100px; margin: 0 auto 24px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 28px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+  .hero .tagline {
+    font-size: clamp(16px, 2.5vw, 22px);
+    color: var(--muted);
+    max-width: 640px;
+    margin: 0 auto 32px;
+  }
+  .badges {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 8px; margin-bottom: 40px;
+  }
+  .badge {
+    display: inline-flex; align-items: center;
+    padding: 6px 14px;
+    border: 1px solid var(--outline);
+    border-radius: 20px;
+    font-size: 13px;
+    color: var(--muted);
+    background: var(--surface);
+  }
+  .badge.strong {
+    color: var(--primary);
+    border-color: var(--primary-2);
+    background: rgba(79, 55, 139, 0.2);
+  }
+  .cta {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 12px; margin-bottom: 24px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 16px 32px;
+    border-radius: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 16px;
+    transition: transform 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #1B1B1F;
+  }
+  .btn-secondary {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--outline);
+  }
+  .file-info {
+    display: inline-block;
+    padding: 8px 16px;
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 60px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 16px;
+    padding: 28px;
+    transition: border-color 0.2s ease;
+  }
+  .card:hover { border-color: var(--primary-2); }
+  .card .icon { font-size: 32px; margin-bottom: 16px; }
+  .card h3 { font-size: 18px; margin-bottom: 8px; color: var(--text); }
+  .card p { color: var(--muted); font-size: 14px; }
+  .section-title {
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 700;
+    text-align: center;
+    margin: 80px 0 8px;
+  }
+  .section-subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+  .phases {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .phase {
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .phase .status {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .phase .status.done { background: #B5F0C0; box-shadow: 0 0 8px #B5F0C0; }
+  .phase .status.stub { background: var(--accent); }
+  .phase .info { flex: 1; }
+  .phase .info .name { font-weight: 600; font-size: 14px; }
+  .phase .info .desc { color: var(--muted); font-size: 12px; }
+  .privacy {
+    margin-top: 80px;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 16px;
+    border-left: 4px solid var(--accent);
+  }
+  .privacy h2 { color: var(--accent); margin-bottom: 12px; font-size: 20px; }
+  .privacy ul { margin-left: 20px; color: var(--muted); }
+  .privacy li { margin: 4px 0; }
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--outline);
+  }
+  footer a { color: var(--primary); text-decoration: none; }
+  .instructions {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 32px;
+    margin-top: 32px;
+    border: 1px solid var(--outline);
+  }
+  .instructions ol { margin-left: 20px; }
+  .instructions li { margin: 12px 0; color: var(--muted); }
+  .instructions strong { color: var(--text); }
+  .instructions code {
+    background: var(--surface-2);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="logo">📷</div>
+  <h1>LocalCam Pro</h1>
+  <p class="tagline">Turn one Android phone into a camera and another into a live monitor. Local-first. No cloud. No account. No analytics.</p>
+
+  <div class="badges">
+    <span class="badge strong">✓ Phase 1 complete</span>
+    <span class="badge">Min Android 10</span>
+    <span class="badge">Kotlin 2.0.20</span>
+    <span class="badge">Jetpack Compose 2024.09</span>
+    <span class="badge">Material 3</span>
+    <span class="badge">WebRTC ready</span>
+  </div>
+
+  <div class="cta">
+    <a class="btn btn-primary" href="https://github.com/jackbhai/localcam-pro/releases/download/v1.0.0-phase1/localcam-pro-debug.apk">
+      ⬇ Download Debug APK
+    </a>
+    <a class="btn btn-secondary" href="https://github.com/jackbhai/localcam-pro">
+      📦 View Source Code
+    </a>
+  </div>
+
+  <div class="file-info">
+    localcam-pro-debug.apk · 107.64 MB · SHA256: 2c18ba04e21c872199c555343c477116676b5e6890125e036440709a9aed829d
+  </div>
+</div>
+
+<div class="container">
+
+  <h2 class="section-title">How to install</h2>
+  <p class="section-subtitle">Three steps — no laptop required after this.</p>
+
+  <div class="instructions">
+    <ol>
+      <li>Tap <strong>Download Debug APK</strong> above. The file is ~108 MB.</li>
+      <li>When the download finishes, tap <strong>Open</strong> in the notification. Android will warn about unknown apps — allow your file manager to install them.</li>
+      <li>Tap <strong>Install</strong>. The app package is <code>com.localcam.pro.debug</code> and is signed with the Android debug key (safe for testing).</li>
+      <li>Open <strong>LocalCam Pro</strong>. Pick a role on each phone — one Camera, one Monitor — grant permissions, pair them, and you're done.</li>
+    </ol>
+  </div>
+
+  <h2 class="section-title">What you get</h2>
+  <p class="section-subtitle">Phase 1 is fully working. Phases 2–6 are scaffolded.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h3>Premium Material 3 UI</h3>
+      <p>Dark theme with purple/blue accent. 13 polished Compose screens — welcome, role picker, permissions, pairing, camera dashboard, monitor, fullscreen viewer, recordings, alerts, settings, help.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔐</div>
+      <h3>Privacy by design</h3>
+      <p>Local-first. No cloud, no analytics, no ads. Pairing tokens are encrypted. Bluetooth is used only for discovery — never for video/audio. Persistent notification shown whenever camera/mic is active.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏗️</div>
+      <h3>Real architecture</h3>
+      <p>Hilt DI · Room · DataStore · 6 repository interfaces (Camera, WebRTC, Pairing, Signaling, Recording, Alert) — each with a stub clearly marked TODO(phase N). Swap-point is one file.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚙️</div>
+      <h3>Production-grade setup</h3>
+      <p>Gradle 8.9 + AGP 8.5.2 + Kotlin 2.0.20 · ProGuard/R8 rules · GitHub Actions building APK on every push · unit + instrumented tests included.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📷</div>
+      <h3>Camera-ready scaffolding</h3>
+      <p>CameraX, WebRTC (Stream's libwebrtc fork), Nearby Connections dependencies all wired in. The CameraRepository interface exposes flip / torch / zoom / focus / resolution / FPS / mic-mute / capture / record.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🤝</div>
+      <h3>Pairing scaffolded</h3>
+      <p>6-digit PIN generation is real. QR payload generation is real. Manual IP entry is real. Nearby Connections / NSD / Bluetooth discovery is stubbed for Phase 3.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Phase status</h2>
+  <p class="section-subtitle">What's done vs stubbed today.</p>
+
+  <div class="phases">
+    <div class="phase">
+      <div class="status done"></div>
+      <div class="info">
+        <div class="name">Phase 1 — Project & theme</div>
+        <div class="desc">Setup, navigation, role, permissions, settings</div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="status stub"></div>
+      <div class="info">
+        <div class="name">Phase 2 — CameraX preview</div>
+        <div class="desc">Real CameraX + recording + controls</div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="status stub"></div>
+      <div class="info">
+        <div class="name">Phase 3 — Pairing & signaling</div>
+        <div class="desc">Nearby / NSD / BT + local WebSocket</div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="status stub"></div>
+      <div class="info">
+        <div class="name">Phase 4 — Real WebRTC</div>
+        <div class="desc">Peer connection, SDP/ICE, SurfaceViewRenderer</div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="status stub"></div>
+      <div class="info">
+        <div class="name">Phase 5 — Two-way audio & alerts</div>
+        <div class="desc">Motion + sound detection with cooldown</div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="status done"></div>
+      <div class="info">
+        <div class="name">Phase 6 — Tests & CI</div>
+        <div class="desc">Unit + instrumented tests + GitHub Actions</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="privacy">
+    <h2>🔒 Privacy commitments</h2>
+    <ul>
+      <li><strong>Local-first.</strong> No analytics, no ads, no cloud upload. All video and audio stays between the two phones on the local network.</li>
+      <li><strong>Visible recording.</strong> A mandatory persistent foreground notification is shown whenever the camera or microphone is active.</li>
+      <li><strong>Pairing required.</strong> Unknown devices are blocked by default. Pairing tokens are encrypted with Android Keystore before being stored in Room.</li>
+      <li><strong>Least-privilege permissions.</strong> Each role requests only the permissions it needs. Bluetooth is used <em>only</em> for discovery/pairing/control — never for video or audio.</li>
+      <li><strong>No hidden behaviour.</strong> No background recording without an explicit user action or configured schedule. No SMS access, no call access, no remote control of unrelated apps.</li>
+      <li><strong>No hardcoded secrets.</strong> The repo contains no API keys, tokens, or signing keystores.</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  LocalCam Pro · <a href="https://github.com/jackbhai/localcam-pro">github.com/jackbhai/localcam-pro</a> · MIT License<br>
+  Built with Kotlin · Jetpack Compose · Material 3
+</footer>
+
+</body>
+</html>

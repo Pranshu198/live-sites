@@ -1,0 +1,253 @@
+{
+  "shop": {
+    "name": "StyleHub Salon & Spa",
+    "address": "42 Connaught Place, New Delhi, Delhi 110001",
+    "contact": "9876500001",
+    "email": "contact@stylehub.example",
+    "gstin": "07AABCU9603R1ZM",
+    "company": "StyleHub Beauty Pvt Ltd",
+    "cin": "U74999DL2020PTC123456",
+    "pan": "AABCU9603R",
+    "invshopid": "SH-DEL-001",
+    "source_url": "https://example.com/shop/stylehub"
+  },
+  "total_invoice_records": 5,
+  "valid_invoices": 5,
+  "void_invoice_numbers": [],
+  "invoice_numbering_formula": "invMencr = 24000 + 14 * invoice_no",
+  "invoices": [
+    {
+      "items": [
+        {
+          "service": "Service HAIR CUT - Men",
+          "sac_hsn": "999721",
+          "provider": "John Doe",
+          "rate": "150.00",
+          "discount": "0",
+          "qty": "1",
+          "taxable_value": "150.00"
+        }
+      ],
+      "totals": {
+        "Total Qty": "1",
+        "Payment Mode": "Cash",
+        "Coupon Dis": "0",
+        "Discount": "0.00",
+        "Tax": "0",
+        "Total": "150.00",
+        "Advance": "0.00",
+        "Amount Paid": "150.00",
+        "Amount Due": "0.00"
+      },
+      "customer_name": "Rahul Sharma",
+      "invoice_no": "INV0001",
+      "mobile": "9876543210",
+      "invoice_date": "01-01-2023 01:22 PM",
+      "place_of_supply": "Delhi",
+      "taxable_value": "150.00",
+      "coupon_discount": "0",
+      "discount": "0.00",
+      "tax_type": null,
+      "sgst": null,
+      "cgst": null,
+      "total": "150.00",
+      "advance": "0.00",
+      "amount_paid": "150.00",
+      "amount_due": "0.00",
+      "total_qty": "1",
+      "payment_mode": "Cash",
+      "company": "StyleHub Beauty Pvt Ltd",
+      "inv_mencr": 1
+    },
+    {
+      "items": [
+        {
+          "service": "Service KERATIN - GK",
+          "sac_hsn": "999721",
+          "provider": "Jane Doe",
+          "rate": "4000.00",
+          "discount": "1000",
+          "qty": "1",
+          "taxable_value": "3000.00"
+        },
+        {
+          "service": "Service HAIR SPA",
+          "sac_hsn": "999721",
+          "provider": "Jane Doe",
+          "rate": "800.00",
+          "discount": "0",
+          "qty": "1",
+          "taxable_value": "800.00"
+        }
+      ],
+      "totals": {
+        "Total Qty": "2",
+        "Payment Mode": "Credit/Debit card",
+        "Coupon Dis": "0",
+        "Discount": "1000.00",
+        "Tax": "0",
+        "Total": "3800.00",
+        "Advance": "0.00",
+        "Amount Paid": "3800.00",
+        "Amount Due": "0.00"
+      },
+      "customer_name": "Priya Verma",
+      "invoice_no": "INV0002",
+      "mobile": "9876543211",
+      "invoice_date": "02-01-2023 03:51 PM",
+      "place_of_supply": "Delhi",
+      "taxable_value": "3800.00",
+      "coupon_discount": "0",
+      "discount": "1000.00",
+      "tax_type": null,
+      "sgst": null,
+      "cgst": null,
+      "total": "3800.00",
+      "advance": "0.00",
+      "amount_paid": "3800.00",
+      "amount_due": "0.00",
+      "total_qty": "2",
+      "payment_mode": "Credit/Debit card",
+      "company": "StyleHub Beauty Pvt Ltd",
+      "inv_mencr": 2
+    },
+    {
+      "items": [
+        {
+          "service": "Service BEARD TRIM",
+          "sac_hsn": "999721",
+          "provider": "John Doe",
+          "rate": "100.00",
+          "discount": "0",
+          "qty": "1",
+          "taxable_value": "100.00"
+        },
+        {
+          "service": "Service HAIR CUT - Men",
+          "sac_hsn": "999721",
+          "provider": "John Doe",
+          "rate": "150.00",
+          "discount": "0",
+          "qty": "1",
+          "taxable_value": "150.00"
+        }
+      ],
+      "totals": {
+        "Total Qty": "2",
+        "Payment Mode": "UPI",
+        "Coupon Dis": "0",
+        "Discount": "0.00",
+        "Tax": "0",
+        "Total": "250.00",
+        "Advance": "0.00",
+        "Amount Paid": "250.00",
+        "Amount Due": "0.00"
+      },
+      "customer_name": "Rahul Sharma",
+      "invoice_no": "INV0003",
+      "mobile": "9876543210",
+      "invoice_date": "15-02-2023 11:10 AM",
+      "place_of_supply": "Delhi",
+      "taxable_value": "250.00",
+      "coupon_discount": "0",
+      "discount": "0.00",
+      "tax_type": null,
+      "sgst": null,
+      "cgst": null,
+      "total": "250.00",
+      "advance": "0.00",
+      "amount_paid": "250.00",
+      "amount_due": "0.00",
+      "total_qty": "2",
+      "payment_mode": "UPI",
+      "company": "StyleHub Beauty Pvt Ltd",
+      "inv_mencr": 3
+    },
+    {
+      "items": [
+        {
+          "service": "Service FACIAL - Gold",
+          "sac_hsn": "999722",
+          "provider": "Anita Kapoor",
+          "rate": "2500.00",
+          "discount": "250",
+          "qty": "1",
+          "taxable_value": "2250.00"
+        }
+      ],
+      "totals": {
+        "Total Qty": "1",
+        "Payment Mode": "Cash",
+        "Coupon Dis": "0",
+        "Discount": "250.00",
+        "Tax": "0",
+        "Total": "2250.00",
+        "Advance": "500.00",
+        "Amount Paid": "1750.00",
+        "Amount Due": "0.00"
+      },
+      "customer_name": "Sneha Gupta",
+      "invoice_no": "INV0004",
+      "mobile": "9123456780",
+      "invoice_date": "20-03-2023 04:30 PM",
+      "place_of_supply": "Delhi",
+      "taxable_value": "2250.00",
+      "coupon_discount": "0",
+      "discount": "250.00",
+      "tax_type": null,
+      "sgst": null,
+      "cgst": null,
+      "total": "2250.00",
+      "advance": "500.00",
+      "amount_paid": "1750.00",
+      "amount_due": "0.00",
+      "total_qty": "1",
+      "payment_mode": "Cash",
+      "company": "StyleHub Beauty Pvt Ltd",
+      "inv_mencr": 4
+    },
+    {
+      "items": [
+        {
+          "service": "Service HAIR COLOR",
+          "sac_hsn": "999721",
+          "provider": "Jane Doe",
+          "rate": "1800.00",
+          "discount": "0",
+          "qty": "1",
+          "taxable_value": "1800.00"
+        }
+      ],
+      "totals": {
+        "Total Qty": "1",
+        "Payment Mode": "Credit/Debit card",
+        "Coupon Dis": "100",
+        "Discount": "0.00",
+        "Tax": "0",
+        "Total": "1700.00",
+        "Advance": "0.00",
+        "Amount Paid": "1700.00",
+        "Amount Due": "0.00"
+      },
+      "customer_name": "Amit Kumar",
+      "invoice_no": "INV0005",
+      "mobile": "9988776655",
+      "invoice_date": "05-04-2023 12:05 PM",
+      "place_of_supply": "Haryana",
+      "taxable_value": "1800.00",
+      "coupon_discount": "100",
+      "discount": "0.00",
+      "tax_type": null,
+      "sgst": null,
+      "cgst": null,
+      "total": "1700.00",
+      "advance": "0.00",
+      "amount_paid": "1700.00",
+      "amount_due": "0.00",
+      "total_qty": "1",
+      "payment_mode": "Credit/Debit card",
+      "company": "StyleHub Beauty Pvt Ltd",
+      "inv_mencr": 5
+    }
+  ]
+}

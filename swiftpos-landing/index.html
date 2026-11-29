@@ -26,70 +26,175 @@ const APP_LINK = "../swiftpos-pro/";
 </script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--green:#22d3a5;--gold:#f5c542;--cyan:#00e5ff;--mut:#98a2b3;--dim:#7c8798;--line:#171717;--card:#080808}
+:root{--green:#22d3a5;--gold:#f5c542;--gold2:#ffdf8e;--cyan:#00e5ff;--mut:#9aa7b8;--dim:#7c8798;--line:rgba(255,255,255,.08);--glass:rgba(255,255,255,.035)}
 html{scroll-behavior:smooth}
-body{background:#000;color:#e9eef5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;line-height:1.55}
+body{background:#000;color:#eef3f9;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;line-height:1.55;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);border-bottom:1px solid #141414;z-index:9}
-.nav{display:flex;align-items:center;gap:12px;height:60px}
-.logo{font-weight:800;letter-spacing:-.4px;font-size:17px}.logo span{color:var(--green)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+/* ---------- living background ---------- */
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.mesh{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform}
+.m1{width:55vw;height:55vw;left:-18vw;top:-16vw;background:radial-gradient(circle,#0a3d2c,transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
+.m2{width:48vw;height:48vw;right:-16vw;top:22vh;background:radial-gradient(circle,#3d2f06,transparent 65%);animation:drift2 32s ease-in-out infinite alternate}
+.m3{width:40vw;height:40vw;left:22vw;bottom:-22vw;background:radial-gradient(circle,#062a3d,transparent 65%);animation:drift1 38s ease-in-out infinite alternate-reverse}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(6vw,4vh) scale(1.12)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1.05)}to{transform:translate(-5vw,6vh) scale(.95)}}
+.prop{position:absolute;opacity:.5;will-change:transform;animation:floaty var(--fd,9s) ease-in-out infinite alternate}
+.prop.far{opacity:.22;filter:blur(1.2px)}
+@keyframes floaty{from{transform:translateY(-8px) rotate(var(--r,-4deg))}to{transform:translateY(12px) rotate(var(--r2,4deg))}}
+/* ---------- header ---------- */
+header{position:sticky;top:0;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06);z-index:20}
+.nav{display:flex;align-items:center;gap:12px;height:62px}
+.logo{font-weight:850;letter-spacing:-.4px;font-size:17px}.logo span{color:var(--green)}
 .nav .sp{flex:1}
-.btn{display:inline-block;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;text-align:center;cursor:pointer;border:none}
-.btn-p{background:var(--green);color:#02130d}
-.btn-gold{background:var(--gold);color:#191200}
-.btn-s{border:1px solid #262626;color:#cfd8e3;background:transparent}
-.btn-wa{background:#25d366;color:#04150a}
-.hero{padding:60px 0 36px;text-align:center}
-.pill{display:inline-block;color:var(--green);border:1px solid #123f31;background:#04150f;font-size:12px;padding:6px 12px;border-radius:999px;margin-bottom:18px}
-h1{font-size:clamp(30px,6.5vw,54px);line-height:1.06;letter-spacing:-1.5px;font-weight:850}
-h1 em{font-style:normal;color:var(--green)}
-h1 .gold{color:var(--gold)}
-.sub{color:var(--mut);margin:16px auto 26px;max-width:660px;font-size:17px}
-.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.trust{margin:34px auto 0;max-width:760px;border:1px solid #123f31;background:#03130d;border-radius:16px;padding:16px 18px;text-align:left;display:flex;gap:12px;align-items:flex-start}
+.btn{display:inline-block;padding:12px 20px;border-radius:13px;font-weight:750;font-size:14.5px;text-align:center;cursor:pointer;border:none;transition:transform .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:linear-gradient(135deg,#2fe6b8,#14b98a);color:#02130d;box-shadow:0 8px 24px rgba(34,211,165,.25)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#191200;box-shadow:0 8px 24px rgba(245,197,66,.22)}
+.btn-s{border:1px solid #2b2b2b;color:#d5dde8;background:rgba(255,255,255,.02)}
+.btn-wa{background:#25d366;color:#04150a;box-shadow:0 8px 24px rgba(37,211,102,.2)}
+/* ---------- hero ---------- */
+.hero{padding:64px 0 20px;text-align:center;position:relative}
+.pill{display:inline-block;color:var(--green);border:1px solid rgba(34,211,165,.35);background:rgba(34,211,165,.06);font-size:12.5px;padding:7px 14px;border-radius:999px;margin-bottom:20px;font-weight:600}
+h1{font-size:clamp(32px,7vw,58px);line-height:1.05;letter-spacing:-1.6px;font-weight:880}
+h1 em{font-style:normal;background:linear-gradient(120deg,#2fe6b8,#7ef0cd);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .gold{background:linear-gradient(120deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin:18px auto 28px;max-width:680px;font-size:17.5px}
+.cta{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}
+.trust{margin:36px auto 0;max-width:780px;border:1px solid rgba(34,211,165,.3);background:linear-gradient(160deg,rgba(34,211,165,.07),rgba(34,211,165,.02));border-radius:18px;padding:18px 20px;text-align:left;display:flex;gap:14px;align-items:flex-start;backdrop-filter:blur(6px)}
 .trust b{color:var(--green)}
-.trust p{font-size:14px;color:#c6d2de}
-.shield{font-size:24px;line-height:1}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:40px 0 8px}
-.card{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px}
-.stats .card b{display:block;font-size:24px;color:#fff}
-.stats .card span{font-size:12px;color:var(--dim)}
-h2{font-size:clamp(22px,4vw,32px);letter-spacing:-.8px;margin:58px 0 8px;font-weight:800}
-h2 .gold{color:var(--gold)}
-.lead{color:var(--mut);margin-bottom:22px;font-size:15px}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.grid .card h3{font-size:15px;margin-bottom:6px}
-.grid .card p{font-size:13px;color:var(--mut)}
-.emoji{font-size:22px;display:block;margin-bottom:8px}
-.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.step{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px 16px}
-.step .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--green);color:#02130d;font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
-.step h3{font-size:15px;margin-bottom:6px}
-.step p{font-size:13px;color:var(--mut)}
-.price{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.price .card{display:flex;flex-direction:column}
-.price .amt{font-size:30px;font-weight:850;margin:6px 0 2px}
-.price .per{color:var(--dim);font-size:12px}
-.price ul{list-style:none;margin:12px 0 18px;font-size:13px;color:#b6c0cf}
-.price li{padding:4px 0 4px 20px;position:relative}
-.price li:before{content:"✓";position:absolute;left:0;color:var(--green)}
+.trust p{font-size:14.5px;color:#ccd7e2}
+.shield{font-size:26px;line-height:1.1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:42px 0 6px}
+.card{border:1px solid var(--line);background:var(--glass);border-radius:18px;padding:18px;backdrop-filter:blur(8px)}
+.stats .card b{display:block;font-size:clamp(24px,4vw,32px);color:#fff;font-weight:850;letter-spacing:-.5px}
+.stats .card b .u{color:var(--gold);font-size:.62em;font-weight:800}
+.stats .card span{font-size:12.5px;color:var(--dim)}
+/* ---------- ticker ---------- */
+.ticker{margin:46px 0 0;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.015);overflow:hidden;padding:13px 0;position:relative;z-index:2}
+.ticker .track{display:flex;gap:0;width:max-content;animation:tick 30s linear infinite;will-change:transform}
+.ticker span{font-size:14px;font-weight:700;letter-spacing:2.5px;color:#aeb9c8;white-space:nowrap;padding-right:14px}
+.ticker span i{font-style:normal;color:var(--gold);padding-right:14px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* ---------- sections ---------- */
+h2{font-size:clamp(24px,4.5vw,34px);letter-spacing:-.9px;margin:64px 0 10px;font-weight:850}
+h2 .gold{color:var(--gold)} h2 .grn{color:var(--green)}
+.lead{color:var(--mut);margin-bottom:24px;font-size:15.5px;max-width:720px}
+.grid{display:grid;gap:13px;grid-template-columns:repeat(auto-fit,minmax(225px,1fr))}
+.grid .card{transition:transform .25s ease,border-color .25s ease}
+.grid .card:hover{transform:translateY(-5px);border-color:rgba(245,197,66,.35)}
+.grid .card h3{font-size:15.5px;margin-bottom:6px}
+.grid .card p{font-size:13.5px;color:var(--mut)}
+.emoji{font-size:23px;display:block;margin-bottom:9px}
+/* ---------- phone mockups ---------- */
+.show{display:grid;gap:26px;grid-template-columns:300px 1fr;align-items:center;margin:14px 0 8px}
+.show.flip{grid-template-columns:1fr 300px}
+.show .txt h3{font-size:21px;margin-bottom:8px;letter-spacing:-.4px}
+.show .txt p{color:var(--mut);font-size:15px;margin-bottom:12px}
+.show .txt ul{list-style:none;font-size:14px;color:#c3cedb}
+.show .txt li{padding:4px 0 4px 22px;position:relative}
+.show .txt li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.phone{width:280px;margin:0 auto;border-radius:38px;border:1px solid #2c2c2c;background:#050505;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.7),0 0 0 6px #0b0b0b,0 0 44px rgba(34,211,165,.07);transition:transform .35s ease}
+.phone:hover{transform:translateY(-6px) rotate(-.6deg)}
+.scr{border-radius:29px;background:#07090b;overflow:hidden;height:520px;display:flex;flex-direction:column;font-size:12px}
+.notch{height:22px;display:flex;justify-content:center;align-items:flex-start;padding-top:5px}
+.notch i{width:74px;height:15px;background:#000;border-radius:9px;display:block;border:1px solid #151515}
+.appbar{padding:8px 14px 10px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,.06)}
+.appbar .t{font-weight:800;font-size:13.5px}
+.appbar .live{margin-left:auto;font-size:10px;color:#02130d;background:var(--green);font-weight:800;padding:2px 8px;border-radius:99px}
+.appbar .live.red{background:#ff5d5d;color:#1a0505}
+.scr .body{padding:12px 14px;flex:1;overflow:hidden}
+.irow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.07)}
+.irow .q{color:var(--dim);font-size:11px}
+.totrow{display:flex;justify-content:space-between;padding:11px 0 4px;font-size:15px;font-weight:850}
+.qrbox{margin:10px auto 4px;width:118px;height:118px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.billbtn{margin:10px 14px 14px;background:linear-gradient(135deg,#2fe6b8,#14b98a);color:#02130d;text-align:center;font-weight:850;padding:12px;border-radius:13px;font-size:14px}
+.munafa{background:linear-gradient(150deg,rgba(245,197,66,.16),rgba(245,197,66,.03));border:1px solid rgba(245,197,66,.35);border-radius:15px;padding:14px}
+.munafa .lab{font-size:11px;color:var(--gold2);letter-spacing:1.2px;font-weight:700}
+.munafa .amt{font-size:29px;font-weight:880;letter-spacing:-.5px}
+.munafa .up{color:var(--green);font-size:11.5px;font-weight:700}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.mini{border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:10px;background:rgba(255,255,255,.02)}
+.mini b{display:block;font-size:15px}
+.mini span{font-size:10.5px;color:var(--dim)}
+.bars{display:flex;align-items:flex-end;gap:7px;height:74px;margin-top:14px;padding:0 2px}
+.bars i{flex:1;background:linear-gradient(180deg,#2fe6b8,#0e7a5c);border-radius:5px 5px 0 0;display:block}
+.bars i.g{background:linear-gradient(180deg,var(--gold2),#a87f14)}
+.krow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.07)}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#123f31,#0a5c42);display:flex;align-items:center;justify-content:center;font-weight:800;color:#7ef0cd;flex:none}
+.krow .nm{font-weight:700;font-size:12.5px}
+.krow .ds{font-size:10.5px;color:var(--dim)}
+.krow .due{margin-left:auto;text-align:right}
+.krow .due b{color:#ff8a8a;font-size:13px}
+.krow .due span{display:block;font-size:10px;color:var(--dim)}
+.wabtn{margin-left:8px;background:#25d366;color:#04150a;font-size:10px;font-weight:800;padding:5px 8px;border-radius:8px;flex:none}
+.kot{border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:11px 12px;margin-bottom:10px;background:rgba(255,255,255,.02)}
+.kot .hd{display:flex;justify-content:space-between;font-weight:800;font-size:12.5px}
+.chip{font-size:10px;font-weight:800;padding:3px 9px;border-radius:99px}
+.chip.mk{background:rgba(245,197,66,.18);color:var(--gold2);border:1px solid rgba(245,197,66,.4)}
+.chip.rd{background:rgba(34,211,165,.15);color:#7ef0cd;border:1px solid rgba(34,211,165,.4)}
+.chip.pk{background:rgba(0,229,255,.12);color:#8beaff;border:1px solid rgba(0,229,255,.35)}
+.kot .it{color:var(--mut);font-size:11.5px;margin-top:5px}
+.cap{text-align:center;color:var(--dim);font-size:12.5px;margin-top:12px}
+/* ---------- steps / flow ---------- */
+.steps{display:grid;gap:13px;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));position:relative}
+.step{border:1px solid var(--line);background:var(--glass);border-radius:18px;padding:20px 17px;position:relative;backdrop-filter:blur(8px)}
+.step .n{display:inline-flex;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#2fe6b8,#14b98a);color:#02130d;font-weight:850;align-items:center;justify-content:center;margin-bottom:11px}
+.step h3{font-size:15.5px;margin-bottom:6px}
+.step p{font-size:13.5px;color:var(--mut)}
+.flowline{height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--green),var(--gold),transparent);background-size:220% 100%;animation:flow 3.2s linear infinite;margin:6px 0 16px;opacity:.75}
+@keyframes flow{from{background-position:120% 0}to{background-position:-120% 0}}
+/* ---------- pricing ---------- */
+.price{display:grid;gap:13px;grid-template-columns:repeat(auto-fit,minmax(232px,1fr))}
+.price .card{display:flex;flex-direction:column;transition:transform .25s ease}
+.price .card:hover{transform:translateY(-5px)}
+.price .amt{font-size:31px;font-weight:880;margin:6px 0 2px;letter-spacing:-.5px}
+.price .per{color:var(--dim);font-size:12.5px}
+.price ul{list-style:none;margin:13px 0 19px;font-size:13.5px;color:#bcc7d6}
+.price li{padding:4px 0 4px 21px;position:relative}
+.price li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
 .price .btn{margin-top:auto}
-.best{border-color:#8a6d1f;box-shadow:0 0 0 1px #8a6d1f inset}
-.tag{display:inline-block;background:var(--gold);color:#191200;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;margin-bottom:8px;align-self:flex-start}
-.save{display:inline-block;background:#123f31;color:var(--green);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;margin-bottom:8px;align-self:flex-start}
-.faq div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px;background:var(--card)}
-.faq b{display:block;margin-bottom:4px;font-size:14px}
-.faq p{font-size:13px;color:var(--mut)}
-.bigcta{margin:58px 0 0;border:1px solid #123f31;background:#03130d;border-radius:20px;padding:30px 22px;text-align:center}
-.bigcta h2{margin:0 0 8px}
-.bigcta p{color:var(--mut);margin-bottom:20px}
-footer{border-top:1px solid #141414;margin-top:56px;padding:26px 0;color:var(--dim);font-size:13px;display:flex;gap:16px;flex-wrap:wrap}
+.best{border-color:rgba(245,197,66,.55);box-shadow:0 0 0 1px rgba(245,197,66,.4) inset,0 18px 40px rgba(245,197,66,.07)}
+.tag{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#191200;font-size:11px;font-weight:850;padding:4px 10px;border-radius:999px;margin-bottom:9px;align-self:flex-start}
+.save{display:inline-block;background:rgba(34,211,165,.12);color:#7ef0cd;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;margin:9px 0 0;align-self:flex-start}
+/* ---------- faq / cta / footer ---------- */
+.faq div{border:1px solid var(--line);border-radius:15px;padding:15px 17px;margin-bottom:9px;background:var(--glass)}
+.faq b{display:block;margin-bottom:4px;font-size:14.5px}
+.faq p{font-size:13.5px;color:var(--mut)}
+.bigcta{margin:64px 0 0;border:1px solid rgba(245,197,66,.35);background:linear-gradient(160deg,rgba(245,197,66,.08),rgba(34,211,165,.05));border-radius:22px;padding:34px 22px;text-align:center}
+.bigcta h2{margin:0 0 9px}
+.bigcta p{color:var(--mut);margin-bottom:22px}
+footer{border-top:1px solid rgba(255,255,255,.06);margin-top:58px;padding:27px 0;color:var(--dim);font-size:13px;display:flex;gap:16px;flex-wrap:wrap;position:relative;z-index:2}
 footer .sp{flex:1}
-@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.hero{padding:44px 0 28px}}
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+@media(max-width:820px){.show,.show.flip{grid-template-columns:1fr}.show.flip .phone{order:2}}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.hero{padding:46px 0 14px}.phone{width:262px}.scr{height:500px}}
+@media (prefers-reduced-motion: reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
+ html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
+<!-- living background: gradient mesh + floating dukaan props -->
+<div class="bgfx" aria-hidden="true">
+  <div class="mesh m1"></div><div class="mesh m2"></div><div class="mesh m3"></div>
+  <svg class="prop" data-depth="14" style="top:12vh;left:4vw;--fd:8s;--r:-8deg;--r2:3deg" width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" fill="#f5c542" stroke="#c9971c" stroke-width="3"/><circle cx="27" cy="27" r="18.5" fill="none" stroke="#c9971c" stroke-width="1.6" stroke-dasharray="3 3"/><text x="27" y="36" font-size="24" text-anchor="middle" fill="#7a5b00" font-weight="800" font-family="sans-serif">₹</text></svg>
+  <svg class="prop far" data-depth="6" style="top:64vh;left:2vw;--fd:11s" width="64" height="40" viewBox="0 0 64 40"><rect x="2" y="2" width="60" height="36" rx="5" fill="#14532d" stroke="#22d3a5" stroke-width="2"/><circle cx="32" cy="20" r="9" fill="none" stroke="#22d3a5" stroke-width="2"/><text x="32" y="26" font-size="13" text-anchor="middle" fill="#7ef0cd" font-weight="800" font-family="sans-serif">₹</text><circle cx="10" cy="20" r="3" fill="#22d3a5"/><circle cx="54" cy="20" r="3" fill="#22d3a5"/></svg>
+  <svg class="prop" data-depth="20" style="top:20vh;right:5vw;--fd:9s;--r:6deg;--r2:-3deg" width="58" height="58" viewBox="0 0 58 58"><rect x="3" y="3" width="52" height="52" rx="9" fill="#fff"/><g fill="#111"><rect x="10" y="10" width="12" height="12"/><rect x="36" y="10" width="12" height="12"/><rect x="10" y="36" width="12" height="12"/><rect x="14" y="14" width="4" height="4" fill="#fff"/><rect x="40" y="14" width="4" height="4" fill="#fff"/><rect x="14" y="40" width="4" height="4" fill="#fff"/><rect x="27" y="10" width="4" height="4"/><rect x="27" y="19" width="4" height="4"/><rect x="10" y="27" width="4" height="4"/><rect x="19" y="27" width="4" height="4"/><rect x="36" y="27" width="4" height="4"/><rect x="45" y="27" width="4" height="4"/><rect x="27" y="36" width="4" height="4"/><rect x="36" y="40" width="4" height="4"/><rect x="45" y="36" width="4" height="4"/><rect x="27" y="45" width="4" height="4"/><rect x="40" y="45" width="4" height="4"/></g></svg>
+  <svg class="prop far" data-depth="8" style="top:38vh;right:2vw;--fd:12s" width="40" height="64" viewBox="0 0 40 64"><path d="M4 2h32v54l-4-3-4 3-4-3-4 3-4-3-4 3-4-3-4 3z" fill="#e8ecf1"/><rect x="9" y="10" width="22" height="3.4" fill="#b8c2cf"/><rect x="9" y="18" width="22" height="3.4" fill="#b8c2cf"/><rect x="9" y="26" width="14" height="3.4" fill="#b8c2cf"/><rect x="9" y="38" width="22" height="5" fill="#111"/><rect x="12" y="39.4" width="2.4" height="2.4" fill="#fff"/><rect x="17" y="39.4" width="2.4" height="2.4" fill="#fff"/><rect x="22" y="39.4" width="2.4" height="2.4" fill="#fff"/><rect x="27" y="39.4" width="2.4" height="2.4" fill="#fff"/></svg>
+  <svg class="prop" data-depth="16" style="top:78vh;right:6vw;--fd:10s;--r:-5deg;--r2:5deg" width="58" height="48" viewBox="0 0 58 48"><path d="M29 4v6M29 10L10 22M29 10l19 12" stroke="#8a94a6" stroke-width="2.6" fill="none"/><path d="M2 22h16l-2.4 7a8 5.4 0 0 1-11.2 0z" fill="#f5c542"/><path d="M40 22h16l-2.4 7a8 5.4 0 0 1-11.2 0z" fill="#f5c542"/><rect x="25" y="34" width="8" height="10" fill="#5b6472"/><rect x="16" y="43" width="26" height="4" rx="2" fill="#5b6472"/></svg>
+  <svg class="prop far" data-depth="5" style="top:86vh;left:6vw;--fd:13s" width="56" height="44" viewBox="0 0 56 44"><path d="M8 14l20-9 20 9v22H8z" fill="#8a5a2b"/><path d="M8 14l20 9 20-9M28 23v13" stroke="#6e451f" stroke-width="2.4" fill="none"/><path d="M22 9.5L28 5l6 4.5" stroke="#c9971c" stroke-width="2.4" fill="none"/></svg>
+  <svg class="prop" data-depth="18" style="top:48vh;left:1.5vw;--fd:9.5s;--r:8deg;--r2:-4deg" width="52" height="52" viewBox="0 0 52 52"><rect x="8" y="14" width="36" height="26" rx="5" fill="#d6336c"/><rect x="5" y="8" width="42" height="10" rx="4" fill="#f5c542"/><circle cx="19" cy="27" r="4" fill="#ffd9e4"/><circle cx="30" cy="27" r="4" fill="#fff0f5"/><circle cx="38" cy="31" r="3.4" fill="#ffd9e4"/></svg>
+  <svg class="prop far" data-depth="7" style="top:8vh;left:38vw;--fd:12.5s" width="52" height="30" viewBox="0 0 52 30"><rect x="2" y="2" width="48" height="26" rx="13" fill="#c8cfda"/><circle cx="14" cy="15" r="6.4" fill="#e23b3b"/><circle cx="30" cy="15" r="6.4" fill="#e8ecf1" stroke="#9aa7b8" stroke-width="1.4"/><circle cx="44" cy="15" r="5" fill="#3b82f6"/></svg>
+  <svg class="prop" data-depth="12" style="top:56vh;right:1.5vw;--fd:10.5s;--r:-7deg;--r2:2deg" width="46" height="46" viewBox="0 0 46 46"><g stroke="#aeb9c8" stroke-width="3" fill="none" stroke-linecap="round"><path d="M14 12L36 38M32 12L10 38"/></g><circle cx="12" cy="10" r="5.4" fill="none" stroke="#f5c542" stroke-width="3"/><circle cx="34" cy="10" r="5.4" fill="none" stroke="#f5c542" stroke-width="3"/></svg>
+  <svg class="prop far" data-depth="9" style="top:30vh;left:12vw;--fd:11.5s" width="50" height="38" viewBox="0 0 50 38"><rect x="4" y="4" width="34" height="20" rx="4" fill="#1b2430" stroke="#3b4b61" stroke-width="2"/><path d="M38 12l8-3v14l-8-3" fill="#e23b3b"/><path d="M10 30l14-4M20 33l14-4M30 36l12-3.4" stroke="#e23b3b" stroke-width="2" opacity=".65"/></svg>
+</div>
+
 <header><div class="wrap nav">
   <div class="logo">⚡ Swift<span>POS</span> Pro</div><div class="sp"></div>
   <a class="btn btn-s" href="#pricing">Plans</a>
@@ -98,106 +203,218 @@ footer .sp{flex:1}
 
 <div class="wrap">
   <section class="hero">
-    <span class="pill">● 100% offline billing · Aapka data aapke paas · ₹0 se shuru</span>
-    <h1>Ek app. <em>Gyarah (11) complete</em> dukaan systems. <span class="gold">493 features.</span></h1>
-    <p class="sub">Kirana, restaurant, pharmacy, salon, garage — jo bhi dukaan ho, app khud ko usi hisaab se badal leta hai: screens, billing fields, GST defaults aur receipt. Internet ho ya na ho, counter kabhi nahi rukta.</p>
-    <div class="cta">
+    <span class="pill reveal">● 100% offline billing · Aapka data aapke paas · ₹0 se shuru</span>
+    <h1 class="reveal d1">Ek app. <em>Gyarah (11) complete</em> dukaan systems. <span class="gold">493 features.</span></h1>
+    <p class="sub reveal d2">Kirana, restaurant, pharmacy, salon, garage — jo bhi dukaan ho, app khud ko usi hisaab se badal leta hai: screens, billing fields, GST defaults aur receipt. Internet ho ya na ho, counter kabhi nahi rukta.</p>
+    <div class="cta reveal d3">
       <a class="btn btn-p" data-app href="#">Free me shuru karo →</a>
       <a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener">WhatsApp par baat karo</a>
     </div>
-    <div class="trust">
+
+    <!-- HERO MOCKUP: asli billing screen -->
+    <div class="reveal d2" style="margin-top:46px">
+      <div class="phone tilt">
+        <div class="scr">
+          <div class="notch"><i></i></div>
+          <div class="appbar"><span class="t">⚡ SwiftPOS · Billing</span><span class="live">● OFFLINE</span></div>
+          <div class="body">
+            <div class="irow"><div>Aata 10kg<div class="q">× 1 · ₹420</div></div><b>₹420</b></div>
+            <div class="irow"><div>Doodh 1L<div class="q">× 2 · ₹66</div></div><b>₹132</b></div>
+            <div class="irow"><div>Cheeni 1kg<div class="q">× 1 · ₹45</div></div><b>₹45</b></div>
+            <div class="irow"><div>Surf Excel 1kg<div class="q">× 1 · ₹118</div></div><b>₹118</b></div>
+            <div class="totrow"><span>Kul Jama</span><span>₹715</span></div>
+            <div style="color:#7c8798;font-size:10.5px;text-align:right">GST shamil · Khata: ₹0</div>
+            <div class="qrbox"><svg width="98" height="98" viewBox="0 0 100 100"><g fill="#111"><rect x="4" y="4" width="24" height="24"/><rect x="72" y="4" width="24" height="24"/><rect x="4" y="72" width="24" height="24"/><rect x="11" y="11" width="10" height="10" fill="#fff"/><rect x="79" y="11" width="10" height="10" fill="#fff"/><rect x="11" y="79" width="10" height="10" fill="#fff"/><rect x="40" y="6" width="7" height="7"/><rect x="54" y="13" width="7" height="7"/><rect x="40" y="20" width="7" height="7"/><rect x="6" y="40" width="7" height="7"/><rect x="20" y="47" width="7" height="7"/><rect x="34" y="40" width="7" height="7"/><rect x="47" y="47" width="7" height="7"/><rect x="61" y="40" width="7" height="7"/><rect x="75" y="47" width="7" height="7"/><rect x="88" y="40" width="7" height="7"/><rect x="40" y="61" width="7" height="7"/><rect x="54" y="68" width="7" height="7"/><rect x="68" y="61" width="7" height="7"/><rect x="82" y="68" width="7" height="7"/><rect x="13" y="61" width="7" height="7"/><rect x="27" y="68" width="7" height="7"/><rect x="47" y="82" width="7" height="7"/><rect x="68" y="82" width="7" height="7"/><rect x="88" y="82" width="7" height="7"/><rect x="40" y="34" width="20" height="20" fill="#fff"/><text x="50" y="49" font-size="13" text-anchor="middle" font-weight="800" fill="#111" font-family="sans-serif">₹</text></g></svg></div>
+            <div style="text-align:center;color:#9aa7b8;font-size:11px">UPI se <b style="color:#fff">₹715</b> lene ke liye QR scan karo</div>
+          </div>
+          <div class="billbtn">✓ Bill Banao · Print Karo</div>
+        </div>
+      </div>
+      <p class="cap">Asli billing screen — barcode scan, taul, khata aur har bill par amount-wala UPI QR. Bina internet.</p>
+    </div>
+
+    <div class="trust reveal">
       <div class="shield">🛡️</div>
       <p><b>Bharose ki baat, saaf shabdon me:</b> Aapka data aapke paas hi rehta hai. Hamare server par aapki bikri, stock ya khata ka data <b>kabhi nahi aata</b>. Server par sirf aapka licence record rehta hai — dukaan ka naam, plan aur device. Bas.</p>
     </div>
     <div class="stats">
-      <div class="card"><b>493</b><span>documented features</span></div>
-      <div class="card"><b>11</b><span>complete shop systems</span></div>
-      <div class="card"><b>0</b><span>internet chahiye billing ke liye</span></div>
-      <div class="card"><b>₹0</b><span>se shuru — Free plan</span></div>
+      <div class="card reveal"><b><span class="count" data-to="493">0</span></b><span>documented features</span></div>
+      <div class="card reveal d1"><b><span class="count" data-to="11">0</span></b><span>complete shop systems</span></div>
+      <div class="card reveal d2"><b><span class="count" data-to="0">0</span><span class="u"> sec</span></b><span>internet chahiye billing ke liye</span></div>
+      <div class="card reveal d3"><b>₹<span class="count" data-to="0">0</span></b><span>se shuru — Free plan</span></div>
     </div>
   </section>
+</div>
 
-  <h2>Har dukaan ke liye usi ki bhasha</h2>
-  <p class="lead">Generic template nahi — har system ke saath us trade ke fields, prints aur rules aate hain.</p>
+<div class="ticker" aria-hidden="true"><div class="track" id="tickTrack">
+  <span>KIRANA <i>✦</i> RESTAURANT <i>✦</i> PHARMACY <i>✦</i> SALON <i>✦</i> ELECTRONICS <i>✦</i> GARAGE <i>✦</i> BAKERY <i>✦</i> HARDWARE <i>✦</i> CAFE <i>✦</i> MITHAI <i>✦</i> FASHION <i>✦</i> OFFLINE BILLING <i>✦</i> KHATA <i>✦</i> GST READY <i>✦</i></span>
+</div></div>
+
+<div class="wrap">
+  <h2 class="reveal">Har dukaan ke liye <span class="grn">usi ki bhasha</span></h2>
+  <p class="lead reveal">Generic template nahi — har system ke saath us trade ke fields, prints aur rules aate hain.</p>
   <div class="grid">
-    <div class="card"><span class="emoji">🍽️</span><h3>Restaurant</h3><p>Table floor, KOT kitchen tak, courses, modifiers, delivery channels, recipe costing.</p></div>
-    <div class="card"><span class="emoji">💊</span><h3>Pharmacy / Medical</h3><p>Batch + expiry, doctor & Rx capture, Schedule-H register, salt search, distributor returns.</p></div>
-    <div class="card"><span class="emoji">🛒</span><h3>Kirana / Supermarket</h3><p>Barcode tez billing, taul (weight) billing, mahine ka khata, home-delivery slips.</p></div>
-    <div class="card"><span class="emoji">👗</span><h3>Retail / Fashion</h3><p>Size-colour variants, exchange, barcode labels, season sale aur price lists.</p></div>
-    <div class="card"><span class="emoji">📱</span><h3>Electronics / Mobile</h3><p>Bill par IMEI, warranty register, EMI plans, repair job cards.</p></div>
-    <div class="card"><span class="emoji">💇</span><h3>Salon / Spa / Clinic</h3><p>Appointments, stylist commission, prepaid packages, memberships, chair booking.</p></div>
-    <div class="card"><span class="emoji">🔩</span><h3>Hardware / Building Material</h3><p>Challan, site-wise khata, weight aur length wali billing, supplier rates.</p></div>
-    <div class="card"><span class="emoji">🧁</span><h3>Bakery / Cake Shop</h3><p>Advance orders, delivery slots, per-kg cake billing, packing queue.</p></div>
-    <div class="card"><span class="emoji">🍬</span><h3>Sweets / Mithai</h3><p>Taul wali mithai billing, advance booking, counter-wise packing status.</p></div>
-    <div class="card"><span class="emoji">☕</span><h3>Cafe / QSR</h3><p>Quick billing, token queue, table QR ordering, channel profit report.</p></div>
-    <div class="card"><span class="emoji">🛠️</span><h3>Garage / Service Centre</h3><p>Vehicle history, job cards, labour + parts, next-service reminders.</p></div>
+    <div class="card reveal"><span class="emoji">🍽️</span><h3>Restaurant</h3><p>Table floor, KOT kitchen tak, courses, modifiers, delivery channels, recipe costing.</p></div>
+    <div class="card reveal"><span class="emoji">💊</span><h3>Pharmacy / Medical</h3><p>Batch + expiry, doctor & Rx capture, Schedule-H register, salt search, distributor returns.</p></div>
+    <div class="card reveal"><span class="emoji">🛒</span><h3>Kirana / Supermarket</h3><p>Barcode tez billing, taul (weight) billing, mahine ka khata, home-delivery slips.</p></div>
+    <div class="card reveal"><span class="emoji">👗</span><h3>Retail / Fashion</h3><p>Size-colour variants, exchange, barcode labels, season sale aur price lists.</p></div>
+    <div class="card reveal"><span class="emoji">📱</span><h3>Electronics / Mobile</h3><p>Bill par IMEI, warranty register, EMI plans, repair job cards.</p></div>
+    <div class="card reveal"><span class="emoji">💇</span><h3>Salon / Spa / Clinic</h3><p>Appointments, stylist commission, prepaid packages, memberships, chair booking.</p></div>
+    <div class="card reveal"><span class="emoji">🔩</span><h3>Hardware / Building Material</h3><p>Challan, site-wise khata, weight aur length wali billing, supplier rates.</p></div>
+    <div class="card reveal"><span class="emoji">🧁</span><h3>Bakery / Cake Shop</h3><p>Advance orders, delivery slots, per-kg cake billing, packing queue.</p></div>
+    <div class="card reveal"><span class="emoji">🍬</span><h3>Sweets / Mithai</h3><p>Taul wali mithai billing, advance booking, counter-wise packing status.</p></div>
+    <div class="card reveal"><span class="emoji">☕</span><h3>Cafe / QSR</h3><p>Quick billing, token queue, table QR ordering, channel profit report.</p></div>
+    <div class="card reveal"><span class="emoji">🛠️</span><h3>Garage / Service Centre</h3><p>Vehicle history, job cards, labour + parts, next-service reminders.</p></div>
+    <div class="card reveal"><span class="emoji">⚡</span><h3>Aur sab kuch ek hi app me</h3><p>Dukaan badlo to system badal jata hai — data, staff aur reports wahi rehte hain.</p></div>
   </div>
 
-  <h2>Counter ki har zaroorat</h2>
-  <p class="lead">Billing sirf shuruaat hai.</p>
-  <div class="grid">
-    <div class="card"><h3>⚡ Tez GST billing</h3><p>Barcode + camera scan, held bills, split payment (cash/UPI/card/khata), har bill par amount-wala UPI QR, 20+ receipt designs, A4 tax invoice.</p></div>
-    <div class="card"><h3>📦 Asli inventory</h3><p>Batch, expiry chetaavni, low-stock list, stock take, write-off register, supplier rate memory.</p></div>
-    <div class="card"><h3>📒 Khata & udhaar</h3><p>Customer khata, credit limit chetaavni, statement aur ek-tap WhatsApp reminder.</p></div>
-    <div class="card"><h3>👥 Staff & worker hisaab</h3><p>Kaun si service kisne ki — commission, salary, attendance aur payout, sab app ke andar.</p></div>
-    <div class="card"><h3>📊 Malik ke reports</h3><p>Aaj ka munafa, GST reports, channel profit, kharcha aur what-if price simulator.</p></div>
-    <div class="card"><h3>🔌 Offline-first, hamesha</h3><p>Saara kaam device par hota hai. Net gaya to bhi bill ek second nahi rukta. Data device par hi rehta hai.</p></div>
+  <h2 class="reveal">Khud dekho — <span class="gold">app andar se kaisa hai</span></h2>
+  <p class="lead reveal">Ye wahi screens hain jo roz counter par chalti hain.</p>
+
+  <div class="show reveal">
+    <div>
+      <div class="phone">
+        <div class="scr">
+          <div class="notch"><i></i></div>
+          <div class="appbar"><span class="t">📊 Dashboard</span><span style="margin-left:auto;color:#7c8798;font-size:10.5px">Sharma General Store</span></div>
+          <div class="body">
+            <div class="munafa"><div class="lab">AAJ KA MUNAFA</div><div class="amt">₹4,280</div><div class="up">▲ 18% kal se zyada</div></div>
+            <div class="minis">
+              <div class="mini"><b>₹18,540</b><span>Aaj ki bikri</span></div>
+              <div class="mini"><b>132</b><span>Bills bane</span></div>
+              <div class="mini"><b>₹6,210</b><span>Khata baaki</span></div>
+              <div class="mini"><b style="color:#ff8a8a">7</b><span>Stock khatm hone wala</span></div>
+            </div>
+            <div style="margin-top:14px;font-size:11px;color:#7c8798;font-weight:700;letter-spacing:1px">IS HAFTÉ KI BIKRI</div>
+            <div class="bars"><i style="height:38%"></i><i style="height:55%"></i><i style="height:44%"></i><i style="height:70%"></i><i style="height:62%"></i><i class="g" style="height:92%"></i><i style="height:80%"></i></div>
+            <div style="display:flex;justify-content:space-between;color:#7c8798;font-size:10px;margin-top:5px"><span>Som</span><span>Man</span><span>Bud</span><span>Gur</span><span>Shu</span><span>Sha</span><span>Rav</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="cap">Dashboard — din ki kamai ek nazar me</p>
+    </div>
+    <div class="txt">
+      <h3>Malik ko har shaam jawab ready milta hai</h3>
+      <p>Register ginne ki zaroorat nahi. App khud hisaab rakhta hai — aaj kitna bika, kitna munafa hua, kis ka khata baaki hai.</p>
+      <ul><li>Aaj ka Munafa — kharcha nikaal ke asli kamai</li><li>Health score aur what-if price simulator</li><li>Targets vs asal bikri, roz ka pace</li></ul>
+    </div>
   </div>
 
-  <h2>Shuru karna — 4 aasan step</h2>
+  <div class="show flip reveal">
+    <div class="txt">
+      <h3>Khata — udhaar ka hisaab, bina behes</h3>
+      <p>Kaun kitne din se baaki hai, sab saaf likha. Reminder bhejna ho to ek tap — WhatsApp par statement chala jata hai.</p>
+      <ul><li>Customer-wise khata aur ageing (kitna purana udhaar)</li><li>Credit limit par chetaavni</li><li>Ek-tap WhatsApp reminder</li></ul>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="scr">
+          <div class="notch"><i></i></div>
+          <div class="appbar"><span class="t">📒 Khata — Udhaar</span><span class="live">₹14,070 baaki</span></div>
+          <div class="body">
+            <div class="krow"><div class="av">R</div><div><div class="nm">Ramesh Kumar</div><div class="ds">12 din purana</div></div><div class="due"><b>₹1,250</b><span>baaki</span></div><span class="wabtn">WhatsApp</span></div>
+            <div class="krow"><div class="av">S</div><div><div class="nm">Sunita Devi</div><div class="ds">3 din purana</div></div><div class="due"><b>₹480</b><span>baaki</span></div><span class="wabtn">WhatsApp</span></div>
+            <div class="krow"><div class="av">I</div><div><div class="nm">Imran Sheikh</div><div class="ds">21 din purana</div></div><div class="due"><b>₹2,340</b><span>baaki</span></div><span class="wabtn">WhatsApp</span></div>
+            <div class="krow"><div class="av">P</div><div><div class="nm">Pooja Traders</div><div class="ds">7 din purana</div></div><div class="due"><b>₹5,000</b><span>baaki</span></div><span class="wabtn">WhatsApp</span></div>
+            <div class="krow"><div class="av">A</div><div><div class="nm">Amit Verma</div><div class="ds">1 din purana</div></div><div class="due"><b>₹5,000</b><span>me se ₹2,000 aaya</span></div><span class="wabtn">WhatsApp</span></div>
+            <div style="margin-top:14px;border:1px dashed rgba(34,211,165,.4);border-radius:12px;padding:11px;color:#9aa7b8;font-size:11.5px">💡 Is mahine <b style="color:#7ef0cd">₹38,400</b> udhaar vasool hua — reminders kaam kar rahe hain.</div>
+          </div>
+        </div>
+      </div>
+      <p class="cap">Khata screen — udhaar, umar aur reminder ek jagah</p>
+    </div>
+  </div>
+
+  <div class="show reveal">
+    <div>
+      <div class="phone">
+        <div class="scr">
+          <div class="notch"><i></i></div>
+          <div class="appbar"><span class="t">👨‍🍳 Kitchen Screen</span><span class="live red">● LIVE</span></div>
+          <div class="body">
+            <div class="kot"><div class="hd"><span>Table 4 · #127</span><span class="chip mk">Ban raha hai</span></div><div class="it">2× Paneer Butter Masala · 4× Butter Naan · 1× Jeera Rice</div></div>
+            <div class="kot"><div class="hd"><span>Table 2 · #128</span><span class="chip rd">Taiyaar ✓</span></div><div class="it">1× Masala Dosa · 2× Filter Coffee</div></div>
+            <div class="kot"><div class="hd"><span>Takeaway · #129</span><span class="chip pk">Pack ho gaya</span></div><div class="it">3× Veg Biryani · 2× Raita · Gulab Jamun 500g</div></div>
+            <div class="kot"><div class="hd"><span>Table 7 · #130</span><span class="chip mk">Ban raha hai</span></div><div class="it">1× Dal Tadka · 3× Tandoori Roti</div></div>
+            <div style="color:#7c8798;font-size:11px;text-align:center;margin-top:6px">Counter par bill bante hi order yahan khud aa jata hai</div>
+          </div>
+        </div>
+      </div>
+      <p class="cap">Live kitchen screen — Ban raha → Taiyaar → Pack ho gaya</p>
+    </div>
+    <div class="txt">
+      <h3>Counter ka bill, seedha kitchen ki screen par</h3>
+      <p>Apna database jodte hi dukaan ki saari screens live ho jati hain — kitchen, mithai counter, bada TV status board. Chilam-chilli khatm, galti khatm.</p>
+      <ul><li>Har order ka status: Ban raha → Taiyaar → Pack</li><li>Salon me stylist screen, garage me mechanic board</li><li>Customer display par bill live dikhta hai</li></ul>
+    </div>
+  </div>
+
+  <h2 class="reveal">Counter ki <span class="grn">har zaroorat</span></h2>
+  <p class="lead reveal">Billing sirf shuruaat hai.</p>
+  <div class="grid">
+    <div class="card reveal"><h3>⚡ Tez GST billing</h3><p>Barcode + camera scan, held bills, split payment (cash/UPI/card/khata), har bill par amount-wala UPI QR, 20+ receipt designs, A4 tax invoice.</p></div>
+    <div class="card reveal"><h3>📦 Asli inventory</h3><p>Batch, expiry chetaavni, low-stock list, stock take, write-off register, supplier rate memory.</p></div>
+    <div class="card reveal"><h3>📒 Khata & udhaar</h3><p>Customer khata, credit limit chetaavni, statement aur ek-tap WhatsApp reminder.</p></div>
+    <div class="card reveal"><h3>👥 Staff & worker hisaab</h3><p>Kaun si service kisne ki — commission, salary, attendance aur payout, sab app ke andar.</p></div>
+    <div class="card reveal"><h3>📊 Malik ke reports</h3><p>Aaj ka munafa, GST reports, channel profit, kharcha aur what-if price simulator.</p></div>
+    <div class="card reveal"><h3>🔌 Offline-first, hamesha</h3><p>Saara kaam device par hota hai. Net gaya to bhi bill ek second nahi rukta. Data device par hi rehta hai.</p></div>
+  </div>
+
+  <h2 class="reveal">Shuru karna — <span class="gold">4 aasan step</span></h2>
+  <div class="flowline" aria-hidden="true"></div>
   <div class="steps">
-    <div class="step"><span class="n">1</span><h3>App download / kholo</h3><p>Phone ya PC — browser se kholo, chaaho to app ki tarah install kar lo. Free plan se shuru.</p></div>
-    <div class="step"><span class="n">2</span><h3>Plan chuno, payment karo</h3><p>Neeche apna plan chuno aur Razorpay se surakshit payment karo — UPI, card, netbanking sab chalega.</p></div>
-    <div class="step"><span class="n">3</span><h3>Licence key milegi</h3><p>Payment ke baad aapki licence key WhatsApp / email par aa jayegi. Key sambhal kar rakho — yahi aapki chaabi hai.</p></div>
-    <div class="step"><span class="n">4</span><h3>Key dalo, dukaan shuru</h3><p>App me key dalte hi plan chalu. Apna system (kirana/salon/…) chuno aur pehla bill banao.</p></div>
+    <div class="step reveal"><span class="n">1</span><h3>App download / kholo</h3><p>Phone ya PC — browser se kholo, chaaho to app ki tarah install kar lo. Free plan se shuru.</p></div>
+    <div class="step reveal d1"><span class="n">2</span><h3>Plan chuno, payment karo</h3><p>Neeche apna plan chuno aur Razorpay se surakshit payment karo — UPI, card, netbanking sab chalega.</p></div>
+    <div class="step reveal d2"><span class="n">3</span><h3>Licence key milegi</h3><p>Payment ke baad aapki licence key WhatsApp / email par aa jayegi. Key sambhal kar rakho — yahi aapki chaabi hai.</p></div>
+    <div class="step reveal d3"><span class="n">4</span><h3>Key dalo, dukaan shuru</h3><p>App me key dalte hi plan chalu. Apna system (kirana/salon/…) chuno aur pehla bill banao.</p></div>
   </div>
 
-  <h2 id="pricing">Plans — saaf keemat, <span class="gold">koi chhupa kharcha nahi</span></h2>
-  <p class="lead">Har plan me saare 11 systems aur 493 features. Fark sirf devices aur time ka hai.</p>
+  <h2 id="pricing" class="reveal">Plans — saaf keemat, <span class="gold">koi chhupa kharcha nahi</span></h2>
+  <p class="lead reveal">Har plan me saare 11 systems aur 493 features. Fark sirf devices aur time ka hai.</p>
   <div class="price">
-    <div class="card">
+    <div class="card reveal">
       <h3>Free</h3><div class="amt">₹0</div><span class="per">hamesha free · 1 device</span>
       <ul><li>Saare 11 systems</li><li>Offline GST billing</li><li>Inventory, khata, reports</li><li>1 device par chalu</li></ul>
       <a class="btn btn-s" data-buy="free" href="#">Free shuru karo</a>
     </div>
-    <div class="card">
+    <div class="card reveal d1">
       <h3>Pro — Monthly</h3><div class="amt">₹499<span style="font-size:14px;color:#7c8798">/mahina</span></div><span class="per">per dukaan · 3 devices</span>
       <ul><li>Free ki sab suvidha</li><li>3 devices (counter + phone + TV)</li><li>Live kitchen / counter screens</li><li>Sab integrations</li><li>WhatsApp support</li></ul>
       <a class="btn btn-p" data-buy="proMonth" href="#">Pro Monthly lo</a>
     </div>
-    <div class="card best">
+    <div class="card best reveal d2">
       <span class="tag">SABSE POPULAR</span>
       <h3>Pro — Yearly</h3><div class="amt">₹3,999<span style="font-size:14px;color:#7c8798">/saal</span></div><span class="per">per dukaan · 3 devices</span>
       <span class="save">Monthly se ₹1,989 bachat — lagbhag 4 mahine free</span>
       <ul><li>Pro Monthly ki sab suvidha</li><li>Poora saal bina tension</li><li>Sab updates shamil</li><li>WhatsApp support</li></ul>
       <a class="btn btn-gold" data-buy="proYear" href="#">Pro Yearly lo</a>
     </div>
-    <div class="card">
+    <div class="card reveal d3">
       <h3>Lifetime</h3><div class="amt">₹14,999</div><span class="per">ek baar · hamesha ke liye · 3 devices</span>
       <ul><li>Pro ki sab suvidha, hamesha</li><li>Mahine-saal ka koi kharcha nahi</li><li>3 devices</li><li>WhatsApp support</li></ul>
       <a class="btn btn-s" data-buy="lifetime" href="#">Lifetime lo</a>
     </div>
   </div>
 
-  <h2>Licence ki baat — imaandaari se</h2>
+  <h2 class="reveal">Licence ki baat — <span class="grn">imaandaari se</span></h2>
   <div class="faq">
-    <div><b>Licence key kya hai?</b><p>Payment ke baad milne wali aapki personal chaabi. App me key dalne se aapka plan aapki devices par chalu hota hai.</p></div>
-    <div><b>Ek licence kitni devices par chalega?</b><p>Free plan me 1 device, Pro aur Lifetime me 3 devices — jaise counter ka PC, aapka phone aur kitchen/TV screen.</p></div>
-    <div><b>Key kisi aur ko de du to?</b><p>Nahi chalegi — key aapki devices se bandhi (bind) hoti hai. Licence dusron ke saath share karne par licence band ho sakti hai. Apni dukaan ki devices par jitna chaaho, befikr chalao.</p></div>
-    <div><b>Phone badal liya to?</b><p>Koi tension nahi — WhatsApp par batao, purani device hata kar nayi device jod di jayegi.</p></div>
+    <div class="reveal"><b>Licence key kya hai?</b><p>Payment ke baad milne wali aapki personal chaabi. App me key dalne se aapka plan aapki devices par chalu hota hai.</p></div>
+    <div class="reveal"><b>Ek licence kitni devices par chalega?</b><p>Free plan me 1 device, Pro aur Lifetime me 3 devices — jaise counter ka PC, aapka phone aur kitchen/TV screen.</p></div>
+    <div class="reveal"><b>Key kisi aur ko de du to?</b><p>Nahi chalegi — key aapki devices se bandhi (bind) hoti hai. Licence dusron ke saath share karne par licence band ho sakti hai. Apni dukaan ki devices par jitna chaaho, befikr chalao.</p></div>
+    <div class="reveal"><b>Phone badal liya to?</b><p>Koi tension nahi — WhatsApp par batao, purani device hata kar nayi device jod di jayegi.</p></div>
   </div>
 
-  <h2>Aksar puche jaane wale sawaal</h2>
+  <h2 class="reveal">Aksar puche jaane wale <span class="gold">sawaal</span></h2>
   <div class="faq">
-    <div><b>Internet band ho jaye to?</b><p>Sab kaam karta rahega. Billing, stock, khata — sab kuch device par local hai. Licence ki jaanch ke liye kabhi-kabhi (10 din ke grace ke andar) ek baar net chahiye hota hai, bas.</p></div>
-    <div><b>Mera data kahan rehta hai?</b><p>Sirf aapke device par. Hamare server par aapki bikri, stock ya customers ka data kabhi nahi aata — wahan sirf licence ka record rehta hai (dukaan ka naam, plan, device, expiry).</p></div>
-    <div><b>Plan khatm ho jaye to mera data?</b><p>Data aapka hai, aapke paas hi rahega. Plan khatm hone par nayi billing ruk sakti hai, lekin purana data dikhega aur export bhi hoga. Renew karte hi sab phir chalu.</p></div>
-    <div><b>Computer par chalega?</b><p>Ha — phone, tablet, laptop, PC, sab par. Chaaho to dukaan ke ek PC se local server chala kar saari screens sirf dukaan ke WiFi par bhi chala sakte ho, bina internet.</p></div>
-    <div><b>Purana data (Excel/CSV) import hoga?</b><p>Ha, products aur customers CSV se import ho jate hain — preview aur galti-report ke saath.</p></div>
-    <div><b>Madad chahiye to?</b><p>WhatsApp par message karo. App ke andar Hindi/Hinglish/English me step-by-step tutorials bhi hain.</p></div>
+    <div class="reveal"><b>Internet band ho jaye to?</b><p>Sab kaam karta rahega. Billing, stock, khata — sab kuch device par local hai. Licence ki jaanch ke liye kabhi-kabhi (10 din ke grace ke andar) ek baar net chahiye hota hai, bas.</p></div>
+    <div class="reveal"><b>Mera data kahan rehta hai?</b><p>Sirf aapke device par. Hamare server par aapki bikri, stock ya customers ka data kabhi nahi aata — wahan sirf licence ka record rehta hai (dukaan ka naam, plan, device, expiry).</p></div>
+    <div class="reveal"><b>Plan khatm ho jaye to mera data?</b><p>Data aapka hai, aapke paas hi rahega. Plan khatm hone par nayi billing ruk sakti hai, lekin purana data dikhega aur export bhi hoga. Renew karte hi sab phir chalu.</p></div>
+    <div class="reveal"><b>Computer par chalega?</b><p>Ha — phone, tablet, laptop, PC, sab par. Chaaho to dukaan ke ek PC se local server chala kar saari screens sirf dukaan ke WiFi par bhi chala sakte ho, bina internet.</p></div>
+    <div class="reveal"><b>Purana data (Excel/CSV) import hoga?</b><p>Ha, products aur customers CSV se import ho jate hain — preview aur galti-report ke saath.</p></div>
+    <div class="reveal"><b>Madad chahiye to?</b><p>WhatsApp par message karo. App ke andar Hindi/Hinglish/English me step-by-step tutorials bhi hain.</p></div>
   </div>
 
-  <div class="bigcta">
+  <div class="bigcta reveal">
     <h2>Aaj hi pehla bill <span class="gold">free</span> me banao</h2>
     <p>Download nahi, jhanjhat nahi — app kholo, dukaan chuno, billing shuru.</p>
     <div class="cta">
@@ -216,9 +433,45 @@ footer .sp{flex:1}
   <!-- OWNER: Terms (#terms) aur Privacy (#privacy) ke asal page yahan lagenge -->
 </div>
 <script>
+/* config wiring */
 document.querySelectorAll("[data-app]").forEach(a=>a.href=APP_LINK);
 document.querySelectorAll("[data-wa]").forEach(a=>a.href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Namaste! Mujhe SwiftPOS Pro ke baare me jaanna hai."));
 document.querySelectorAll("[data-buy]").forEach(a=>a.href=PAYMENT_LINKS[a.dataset.buy]||"#buy");
+/* ticker: seamless loop ke liye content double */
+(function(){var t=document.getElementById("tickTrack");if(t)t.innerHTML+=t.innerHTML;})();
+var RM=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* reveal on scroll */
+(function(){
+  var els=document.querySelectorAll(".reveal");
+  if(RM||!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+  els.forEach(e=>io.observe(e));
+})();
+/* animated counters */
+(function(){
+  var cs=document.querySelectorAll(".count");
+  function run(el){var to=+el.dataset.to;if(RM){el.textContent=to;return;}
+    var t0=null;function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1100,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+  if(!("IntersectionObserver" in window)){cs.forEach(run);return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){run(en.target);io.unobserve(en.target);}})},{threshold:.5});
+  cs.forEach(c=>io.observe(c));
+})();
+/* parallax props (transform only, rAF, scroll par halka) */
+(function(){
+  if(RM)return;
+  var props=document.querySelectorAll(".prop[data-depth]");if(!props.length)return;
+  var ticking=false;
+  function upd(){var y=window.scrollY||0;props.forEach(function(p){var d=+p.dataset.depth||8;p.style.translate="0 "+(-y*d/60)+"px";});ticking=false;}
+  window.addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});
+})();
+/* phone halka tilt — sirf mouse wale devices par */
+(function(){
+  if(RM||!(window.matchMedia&&window.matchMedia("(hover:hover)").matches))return;
+  document.querySelectorAll(".phone").forEach(function(ph){
+    ph.addEventListener("mousemove",function(e){var r=ph.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5;var y=(e.clientY-r.top)/r.height-.5;ph.style.transform="perspective(900px) rotateY("+(x*7)+"deg) rotateX("+(-y*7)+"deg) translateY(-4px)";});
+    ph.addEventListener("mouseleave",function(){ph.style.transform="";});
+  });
+})();
 </script>
 </body>
 </html>

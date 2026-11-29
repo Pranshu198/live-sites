@@ -1,0 +1,307 @@
+{
+ "version": 1,
+ "plans": [
+  {
+   "id": "free",
+   "kind": "standard",
+   "audience": "public",
+   "name": {
+    "hi": "Free",
+    "hinglish": "Free",
+    "en": "Free"
+   },
+   "price": 0,
+   "discountPrice": null,
+   "discountFrom": null,
+   "discountTo": null,
+   "durationDays": null,
+   "lifetime": false,
+   "devices": 1,
+   "active": true
+  },
+  {
+   "id": "pro_month",
+   "kind": "standard",
+   "audience": "public",
+   "name": {
+    "hi": "Pro — Mahina",
+    "hinglish": "Pro — Monthly",
+    "en": "Pro — Monthly"
+   },
+   "price": 499,
+   "discountPrice": null,
+   "discountFrom": null,
+   "discountTo": null,
+   "durationDays": 30,
+   "lifetime": false,
+   "devices": 3,
+   "active": true
+  },
+  {
+   "id": "pro_year",
+   "kind": "standard",
+   "audience": "public",
+   "name": {
+    "hi": "Pro — Saal",
+    "hinglish": "Pro — Yearly",
+    "en": "Pro — Yearly"
+   },
+   "price": 3999,
+   "discountPrice": null,
+   "discountFrom": null,
+   "discountTo": null,
+   "durationDays": 365,
+   "lifetime": false,
+   "devices": 3,
+   "active": true
+  },
+  {
+   "id": "lifetime",
+   "kind": "standard",
+   "audience": "public",
+   "name": {
+    "hi": "Lifetime",
+    "hinglish": "Lifetime",
+    "en": "Lifetime"
+   },
+   "price": 14999,
+   "discountPrice": null,
+   "discountFrom": null,
+   "discountTo": null,
+   "durationDays": null,
+   "lifetime": true,
+   "devices": 3,
+   "active": true
+  }
+ ],
+ "assignment": {
+  "systems": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "billing": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "payments": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "receipts": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "sharing": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "inventory": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "labels": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "customers": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "loyalty": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "pricelists": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "vendors": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "khata": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "orders": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "tables-qr": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "live": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "database": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "integrations": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "reports": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "dashboard": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "targets": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "activity": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "gst": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "money": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "returns": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "quotes": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "branches": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "salon-depth": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "pharmacy-depth": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "restaurant-depth": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "service-jobs": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "staff": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "workers": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "campaigns": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "feedback": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "data": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "platform": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "help": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  },
+  "freedom": {
+   "free": true,
+   "pro_month": true,
+   "pro_year": true,
+   "lifetime": true
+  }
+ }
+}

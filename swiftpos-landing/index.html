@@ -16,10 +16,18 @@
 /* ============================================================
    OWNER CONFIG — sirf yahi jagah badalni hai
    ============================================================ */
-// OWNER: yahan Razorpay payment links lagenge (plan id -> link)
-const PAYMENT_LINKS = { free: "../swiftpos-pro/" }; // baaki plans: "#buy" placeholder — OWNER yahan Razorpay links dalega
-// OWNER: apna WhatsApp number yahan (country code ke saath, bina + ke)
-const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+/* OWNER CONFIG:
+   - RAZORPAY_KEY_ID: Razorpay Key ID (rzp_live_… / rzp_test_…). Khaali hai to checkout
+     imaandaari se "online payment jald aa raha hai" dikhayega — nakli success kabhi nahi.
+     Behtar tareeka: admin panel ke Landing Manager se set karo (wahan se /api/public-config
+     ke through aata hai) — yahan wali value sirf tab kaam aayegi jab LICENCE_API khaali ho.
+   - LICENCE_API: licence server ka URL (jaise https://swiftpos-licence.onrender.com).
+     Khaali = static mode (panel ke badlav page par nahi aayenge, plan-config.json chalega).
+   - WhatsApp number yahan NAHI rakha gaya — wo bhi panel ke Landing Manager se aata hai.
+     Jab tak asal number config me nahi, WhatsApp CTA koi nakli number nahi dikhayega. */
+const RAZORPAY_KEY_ID = "";
+const LICENCE_API = "";
+let WA_NUMBER = "";
 const APP_LINK = "../swiftpos-pro/";
 </script>
 <style>
@@ -324,6 +332,62 @@ h2 .a1,h2 .a2{background:linear-gradient(94deg,var(--acc),var(--acc2));-webkit-b
  .scr .irow,.totrow{animation:none}
 }
 </style>
+<style id="v3">
+/* ============ V3: screenshots, checkout, quality, motion+ ============ */
+:focus-visible{outline:2.5px solid var(--acc);outline-offset:2.5px;border-radius:6px}
+#pbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:90;background:linear-gradient(90deg,var(--acc),var(--acc2));transform-origin:0 50%;transform:scaleX(0)}
+#annbar{display:none;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#101408;font-weight:750;font-size:13.5px;text-align:center;padding:9px 14px;position:relative;z-index:35}
+#annbar.show{display:block}
+.phone{position:relative}
+.shotph .scr{padding:0;background:#000}
+.shotph img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.shotph::after{content:"";position:absolute;inset:0;border-radius:38px;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.14) 48%,transparent 62%);transform:translateX(-120%);transition:transform .9s ease;pointer-events:none;z-index:3}
+.shotph:hover::after{transform:translateX(120%)}
+.minirail{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:600px;margin:30px auto 0}
+.minirail .phone{width:100%;max-width:250px}
+.minirail .scr{height:430px}
+@media(max-width:560px){.minirail{gap:13px}.minirail .scr{height:290px}}
+.spark{display:block;margin-top:7px}
+.spark polyline{fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:130;stroke-dashoffset:130;animation:sparkDraw 1.7s ease forwards .35s}
+@keyframes sparkDraw{to{stroke-dashoffset:0}}
+#gateRain{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#gateRain .drop{position:absolute;top:-76px;opacity:.45;animation:rainFall linear infinite;will-change:transform}
+@keyframes rainFall{from{transform:translateY(-84px) rotate(-8deg)}to{transform:translateY(110vh) rotate(10deg)}}
+.gtile[aria-pressed="true"]{border-color:var(--tc,#f5c542);box-shadow:0 0 0 2px var(--tc,#f5c542) inset}
+h1.big .w{display:inline-block;animation:wordUp .65s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--wi,0)*60ms)}
+@keyframes wordUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.ticker.river .track{animation-duration:58s}
+.ticker.river span{color:var(--acc);opacity:.8}
+#propsLayer{transition:opacity .6s ease,filter .6s ease}
+#propsLayer.dim{opacity:.15!important;filter:saturate(.55)}
+.faq .q{padding:0;overflow:hidden}
+.faq .qh{width:100%;text-align:left;background:none;border:none;color:var(--txt);font:inherit;font-weight:750;font-size:14.5px;padding:15px 17px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq .qh .arw{color:var(--acc);transition:transform .3s ease;flex:none}
+.faq .q.open .qh .arw{transform:rotate(180deg)}
+.faq .qa{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq .qa p{padding:0 17px 15px;font-size:13.5px;color:var(--mut)}
+#coModal{position:fixed;inset:0;z-index:75;display:none;align-items:flex-end;justify-content:center}
+#coModal.open{display:flex}
+#coModal .bk{position:absolute;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(5px);animation:fadeIn .25s ease}
+#coModal .sheet{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;padding:24px 22px 30px;animation:up .35s cubic-bezier(.2,.9,.3,1)}
+#coModal h3{font-size:20px;letter-spacing:-.4px;padding-right:36px}
+#coModal .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--txt);font-size:16px;cursor:pointer}
+#coModal label{font-size:12.5px;color:var(--mut);display:block;margin:13px 0 5px;font-weight:650}
+#coModal input,#coModal select{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--txt);font-size:15px;font-family:inherit}
+.coHonest{border:1px dashed var(--acc);background:var(--accsoft);border-radius:14px;padding:14px;font-size:14px;margin-top:16px}
+.coDone{border:1px solid rgba(34,211,165,.5);background:rgba(34,211,165,.08);border-radius:14px;padding:14px;font-size:14px;margin-top:16px}
+.demoScan{position:absolute;left:6%;right:6%;height:22%;top:-24%;background:linear-gradient(180deg,transparent,rgba(34,211,165,.35),transparent);pointer-events:none;z-index:2}
+.demoPaid{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,10,6,.45);z-index:4;border-radius:29px}
+.demoPaid b{border:3px solid #22d3a5;color:#7ef0cd;font-size:26px;font-weight:880;padding:8px 22px;border-radius:12px;transform:rotate(-9deg);letter-spacing:2px;background:rgba(2,20,12,.65)}
+.demoBtns{display:flex;gap:9px;justify-content:center;margin-top:12px}
+.wasoon{font-size:12.5px;color:var(--acc);margin-top:12px;text-align:center}
+@media (prefers-reduced-motion: reduce){
+ h1.big .w{animation:none}
+ .spark polyline{animation:none;stroke-dashoffset:0}
+ #gateRain{display:none}
+ .shotph::after{display:none}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -350,10 +414,13 @@ h2 .a1,h2 .a2{background:linear-gradient(94deg,var(--acc),var(--acc2));-webkit-b
   <div id="propsLayer"></div>
 </div>
 <div id="flash" aria-hidden="true"></div>
+<div id="pbar" aria-hidden="true"></div>
+<div id="annbar" role="status"></div>
 
 <!-- ============ ENTRY GATE: pehle kism chuno ============ -->
 <div id="gate" class="hide" role="dialog" aria-modal="true">
   <div class="gmesh"></div>
+  <div id="gateRain" aria-hidden="true"></div>
   <div class="logo" style="font-size:19px;position:relative"><svg viewBox="0 0 40 40" style="width:30px;height:30px;vertical-align:-8px;margin-right:8px"><rect width="40" height="40" rx="10" fill="url(#gGold)"/><path d="M22.6 5L11 22h6.6L16.2 35 28.8 17.4h-6.6z" fill="#231a02"/></svg>Swift<span>POS</span> Pro</div>
   <h1 style="margin-top:26px" data-i18n="gateTitle">Aapki dukaan kis kism ki hai?</h1>
   <p class="gsub" data-i18n="gateSub">Ek chuno — poori duniya usi dukaan ke rang, setup aur features me khul jayegi. Baad me kabhi bhi badal sakte ho.</p>
@@ -363,7 +430,6 @@ h2 .a1,h2 .a2{background:linear-gradient(94deg,var(--acc),var(--acc2));-webkit-b
 
 <header><div class="wrap nav">
   <div class="logo"><svg viewBox="0 0 40 40" style="width:25px;height:25px;vertical-align:-6px;margin-right:7px"><rect width="40" height="40" rx="10" fill="url(#gGold)"/><path d="M22.6 5L11 22h6.6L16.2 35 28.8 17.4h-6.6z" fill="#231a02"/></svg>Swift<span>POS</span> Pro</div><div class="sp"></div>
-  <button class="hbtn" id="kismBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;vertical-align:-2px"><path d="M4.2 7.2L5.4 4h13.2l1.2 3.2M4.2 7.2h15.6M4.2 7.2V19a1.8 1.8 0 0 0 1.8 1.8h12A1.8 1.8 0 0 0 19.8 19V7.2M9.6 20.8v-5.6h4.8v5.6M4.2 10.2a2.6 2.6 0 0 0 5.2 0 2.6 2.6 0 0 0 5.2 0 2.6 2.6 0 0 0 5.2 0"/></svg> <span data-i18n="kismBadlo">Kism badlo</span></button>
   <select class="hsel" id="langSel" aria-label="Language">
     <option value="hi">हिंदी</option>
     <option value="hinglish">Hinglish</option>
@@ -386,15 +452,11 @@ h2 .a1,h2 .a2{background:linear-gradient(94deg,var(--acc),var(--acc2));-webkit-b
       <a class="btn btn-p" data-app href="#" data-i18n="ctaFree">Free me shuru karo →</a>
       <a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener" data-i18n="ctaWa">WhatsApp par baat karo</a>
     </div>
+    <p class="wasoon" id="waSoon" hidden></p>
 
     <div class="reveal d2" style="margin-top:44px">
-      <div class="phone" id="heroPhone">
-        <div class="scr">
-          <div class="notch"><i></i></div>
-          <div class="appbar"><span class="t" id="mockBar">SwiftPOS · Billing</span><span class="live" id="mockChip">● OFFLINE</span></div>
-          <div class="body" id="mockBody"></div>
-          <div class="billbtn" id="mockBtn">Bill Banao · Print Karo</div>
-        </div>
+      <div class="phone shotph" id="heroPhone">
+        <div class="scr"><img src="shots/billing.webp" alt="SwiftPOS Pro — asal billing screen (screenshot)" width="780" height="1688" fetchpriority="high" /></div>
       </div>
       <p class="cap" id="mockCap"></p>
     </div>
@@ -404,17 +466,32 @@ h2 .a1,h2 .a2{background:linear-gradient(94deg,var(--acc),var(--acc2));-webkit-b
       <p id="trustTxt"><b>Bharose ki baat, saaf shabdon me:</b> Aapka data aapke paas hi rehta hai. Hamare server par aapki bikri, stock ya khata ka data <b>kabhi nahi aata</b>. Server par sirf aapka licence record rehta hai — dukaan ka naam, plan aur device. Bas.</p>
     </div>
     <div class="stats">
-      <div class="card reveal"><b><span class="count" data-to="493">0</span></b><span data-i18n="st1">documented features</span></div>
-      <div class="card reveal d1"><b><span class="count" data-to="11">0</span></b><span data-i18n="st2">complete shop systems</span></div>
-      <div class="card reveal d2"><b><span class="count" data-to="0">0</span><span class="u"> sec</span></b><span data-i18n="st3">internet chahiye billing ke liye</span></div>
-      <div class="card reveal d3"><b>₹<span class="count" data-to="0">0</span></b><span data-i18n="st4">se shuru — Free plan</span></div>
+      <div class="card reveal"><b><span class="count" data-to="493">0</span></b><svg class="spark" width="74" height="18" viewBox="0 0 74 18" aria-hidden="true"><polyline points="0,14 12,11 24,12 36,7 48,8 60,4 72,5"/></svg><span data-i18n="st1">documented features</span></div>
+      <div class="card reveal d1"><b><span class="count" data-to="11">0</span></b><svg class="spark" width="74" height="18" viewBox="0 0 74 18" aria-hidden="true"><polyline points="0,13 12,13 24,9 36,10 48,6 60,7 72,3"/></svg><span data-i18n="st2">complete shop systems</span></div>
+      <div class="card reveal d2"><b><span class="count" data-to="0">0</span><span class="u"> sec</span></b><svg class="spark" width="74" height="18" viewBox="0 0 74 18" aria-hidden="true"><polyline points="0,9 72,9"/></svg><span data-i18n="st3">internet chahiye billing ke liye</span></div>
+      <div class="card reveal d3"><b>₹<span class="count" data-to="0">0</span></b><svg class="spark" width="74" height="18" viewBox="0 0 74 18" aria-hidden="true"><polyline points="0,15 14,12 28,13 42,8 56,9 72,4"/></svg><span data-i18n="st4">se shuru — Free plan</span></div>
     </div>
   </section>
 
-  <!-- store selector (hero ke turant baad) -->
-  <h2 class="reveal" style="margin-top:44px"><span data-i18n="selTitle">Pehle apni</span> <span class="a1" data-i18n="selTitle2">dukaan ki kism</span> <span data-i18n="selTitle3">chuno</span></h2>
-  <p class="lead reveal" data-i18n="selLead">Kism badalte hi page ke rang, props, screens aur features usi dukaan ke ho jate hain.</p>
-  <div class="chips reveal" id="storeChips"></div>
+  <!-- LIVE DEMO — imaandaar demo (asal payment nahi) -->
+  <h2 class="reveal" style="margin-top:44px"><span data-i18n="demoTitle">Live demo —</span> <span class="a1" data-i18n="demoTitle2">bill bante dekho</span></h2>
+  <p class="lead reveal" data-i18n="demoLead">Neeche ek chalta hua demo hai — scan, items, sahi hisaab, QR aur PAID. Saare number asal jod-ghata se bante hain. Ye sirf demo hai; koi asal payment nahi hua.</p>
+  <div class="reveal" style="max-width:340px;margin:0 auto">
+    <div class="phone" id="demoPhone">
+      <div class="scr" style="position:relative">
+        <div class="notch"><i></i></div>
+        <div class="appbar"><span class="t">SwiftPOS · Billing</span><span class="live">● DEMO</span></div>
+        <div class="body" id="demoBody" style="position:relative"></div>
+        <div class="billbtn" id="demoBtn">Bill Banao · Print Karo</div>
+        <div class="demoPaid" id="demoPaid"><b>PAID ✓</b></div>
+      </div>
+    </div>
+    <div class="demoBtns">
+      <button class="hbtn" id="demoPause" data-i18n="demoPause">⏸ Pause</button>
+      <button class="hbtn" id="demoReplay" data-i18n="demoReplay">↻ Dobara chalao</button>
+    </div>
+    <p class="cap" data-i18n="demoCap">Demo — asal app me yahi flow chalta hai. Is demo me koi asal bill ya payment nahi hua.</p>
+  </div>
 </div>
 
 <div class="ticker" aria-hidden="true"><div class="track" id="tickTrack">
@@ -423,33 +500,22 @@ h2 .a1,h2 .a2{background:linear-gradient(94deg,var(--acc),var(--acc2));-webkit-b
 <div class="ticker rev" aria-hidden="true"><div class="track" id="tickTrack2">
   <span>493 FEATURES <i>◆</i> OFFLINE BILLING <i>◆</i> KHATA <i>◆</i> GST READY <i>◆</i> LIVE KITCHEN <i>◆</i> IMEI REGISTER <i>◆</i> TAUL BILLING <i>◆</i> APPOINTMENTS <i>◆</i> JOB CARDS <i>◆</i> QR ORDER <i>◆</i> WORKER COMMISSION <i>◆</i> FEFO <i>◆</i></span>
 </div></div>
+<div class="ticker river" aria-hidden="true"><div class="track" id="tickTrack3">
+  <span>DATA AAPKE PAAS <i>◆</i> SERVER PAR SIRF LICENCE <i>◆</i> OFFLINE PEHLE <i>◆</i> 10 DIN GRACE <i>◆</i> KEY AAPKI KISM SE BANDHI <i>◆</i> HAR BILL PAR UPI QR <i>◆</i></span>
+</div></div>
 
 <div class="wrap">
   <h2 class="reveal"><span data-i18n="sysTitle">Har dukaan ke liye</span> <span class="a2" data-i18n="sysTitle2">usi ki bhasha</span></h2>
   <p class="lead reveal" data-i18n="sysLead">Generic template nahi — har system ke saath us trade ke fields, prints aur rules aate hain. Kisi card par tap karo, duniya badal jayegi.</p>
   <div class="grid" id="sysGrid"></div>
 
+  <div id="screensSec">
   <h2 class="reveal"><span data-i18n="showTitle">Khud dekho —</span> <span class="a1" data-i18n="showTitle2">app andar se kaisa hai</span></h2>
   <p class="lead reveal" data-i18n="showLead">Ye wahi screens hain jo roz counter par chalti hain.</p>
 
   <div class="show reveal">
     <div>
-      <div class="phone"><div class="scr">
-        <div class="notch"><i></i></div>
-        <div class="appbar"><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="2.2" stroke-linecap="round" style="width:15px;height:15px;vertical-align:-2px"><path d="M4 20v-9M9.4 20V4.4M14.8 20v-7.4M20 20V7"/></svg> Dashboard</span><span style="margin-left:auto;color:#7c8798;font-size:10.5px">Sharma General Store</span></div>
-        <div class="body">
-          <div class="munafa"><div class="lab">AAJ KA MUNAFA</div><div class="amt">₹4,280</div><div class="up">▲ 18% kal se zyada</div></div>
-          <div class="minis">
-            <div class="mini"><b>₹18,540</b><span>Aaj ki bikri</span></div>
-            <div class="mini"><b>132</b><span>Bills bane</span></div>
-            <div class="mini"><b>₹6,210</b><span>Khata baaki</span></div>
-            <div class="mini"><b style="color:#ff8a8a">7</b><span>Stock khatm hone wala</span></div>
-          </div>
-          <div style="margin-top:14px;font-size:11px;color:#7c8798;font-weight:700;letter-spacing:1px">IS HAFTE KI BIKRI</div>
-          <div class="bars"><i style="height:38%"></i><i style="height:55%"></i><i style="height:44%"></i><i style="height:70%"></i><i style="height:62%"></i><i class="g" style="height:92%"></i><i style="height:80%"></i></div>
-          <div style="display:flex;justify-content:space-between;color:#7c8798;font-size:10px;margin-top:5px"><span>Som</span><span>Man</span><span>Bud</span><span>Gur</span><span>Shu</span><span>Sha</span><span>Rav</span></div>
-        </div>
-      </div></div>
+      <div class="phone shotph"><div class="scr"><img src="shots/dashboard.webp" alt="SwiftPOS Pro — asal dashboard screenshot" loading="lazy" width="780" height="1688" /></div></div>
       <p class="cap" data-i18n="capDash">Dashboard — din ki kamai ek nazar me</p>
     </div>
     <div class="txt">
@@ -474,48 +540,63 @@ h2 .a1,h2 .a2{background:linear-gradient(94deg,var(--acc),var(--acc2));-webkit-b
       </ul>
     </div>
     <div>
-      <div class="phone"><div class="scr">
-        <div class="notch"><i></i></div>
-        <div class="appbar"><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;vertical-align:-2px"><path d="M5.4 3.8A1.7 1.7 0 0 1 7.1 2.2H19v16.6H7.1a1.7 1.7 0 0 0-1.7 1.7z"/><path d="M5.4 17.6A1.7 1.7 0 0 1 7.1 15.9H19"/></svg> Khata — Udhaar</span><span class="live">₹14,070 baaki</span></div>
-        <div class="body">
-          <div class="krow"><div class="av">R</div><div><div class="nm">Ramesh Kumar</div><div class="ds">12 din purana</div></div><div class="due"><b>₹1,250</b><span>baaki</span></div><span class="wabtn">WhatsApp</span></div>
-          <div class="krow"><div class="av">S</div><div><div class="nm">Sunita Devi</div><div class="ds">3 din purana</div></div><div class="due"><b>₹480</b><span>baaki</span></div><span class="wabtn">WhatsApp</span></div>
-          <div class="krow"><div class="av">I</div><div><div class="nm">Imran Sheikh</div><div class="ds">21 din purana</div></div><div class="due"><b>₹2,340</b><span>baaki</span></div><span class="wabtn">WhatsApp</span></div>
-          <div class="krow"><div class="av">P</div><div><div class="nm">Pooja Traders</div><div class="ds">7 din purana</div></div><div class="due"><b>₹5,000</b><span>baaki</span></div><span class="wabtn">WhatsApp</span></div>
-          <div style="margin-top:14px;border:1px dashed rgba(34,211,165,.4);border-radius:12px;padding:11px;color:#9aa7b8;font-size:11.5px"><svg viewBox="0 0 24 24" style="width:14px;height:14px;vertical-align:-2px"><path d="M12 3a6 6 0 0 1 3.4 10.9c-.7.5-1 1-1.1 1.9H9.7c-.1-.9-.4-1.4-1.1-1.9A6 6 0 0 1 12 3z" fill="url(#gGold)"/><path d="M9.6 18.4h4.8M10.2 21h3.6" stroke="#f5c542" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg> Is mahine <b style="color:#7ef0cd">₹38,400</b> udhaar vasool hua — reminders kaam kar rahe hain.</div>
-        </div>
-      </div></div>
+      <div class="phone shotph"><div class="scr"><img src="shots/khata.webp" alt="SwiftPOS Pro — asal khata screenshot" loading="lazy" width="780" height="1688" /></div></div>
       <p class="cap" data-i18n="capKhata">Khata screen — udhaar, umar aur reminder ek jagah</p>
     </div>
   </div>
 
   <div class="show reveal">
     <div>
-      <div class="phone"><div class="scr">
-        <div class="notch"><i></i></div>
-        <div class="appbar"><span class="t"><svg viewBox="0 0 24 24" style="width:15px;height:15px;vertical-align:-2px"><path d="M12 2.8s5.4 4.6 5.4 10a5.4 5.4 0 0 1-10.8 0c0-2 1-3.8 2.2-5.2.4 1 1.2 1.8 2.2 2.2C10.6 7.4 11 4.8 12 2.8z" fill="url(#gOrange)"/></svg> Kitchen Screen</span><span class="live red">● LIVE</span></div>
-        <div class="body">
-          <div class="kot"><div class="hd"><span>Table 4 · #127</span><span class="chipS mk">Ban raha hai</span></div><div class="it">2× Paneer Butter Masala · 4× Butter Naan · 1× Jeera Rice</div></div>
-          <div class="kot"><div class="hd"><span>Table 2 · #128</span><span class="chipS rd">Taiyaar</span></div><div class="it">1× Masala Dosa · 2× Filter Coffee</div></div>
-          <div class="kot"><div class="hd"><span>Takeaway · #129</span><span class="chipS pk">Pack ho gaya</span></div><div class="it">3× Veg Biryani · 2× Raita · Gulab Jamun 500g</div></div>
-          <div style="color:#7c8798;font-size:11px;text-align:center;margin-top:6px">Counter par bill bante hi order yahan khud aa jata hai</div>
-        </div>
-      </div></div>
-      <p class="cap" data-i18n="capKitchen">Live kitchen screen — Ban raha → Taiyaar → Pack ho gaya</p>
+      <div class="phone shotph"><div class="scr"><img src="shots/inventory.webp" alt="SwiftPOS Pro — asal inventory screenshot" loading="lazy" width="780" height="1688" /></div></div>
+      <p class="cap" data-i18n="capInv">Inventory — asal screenshot</p>
     </div>
     <div class="txt">
-      <h3 data-i18n="kitH">Counter ka bill, seedha kitchen ki screen par</h3>
-      <p data-i18n="kitP">Apna database jodte hi dukaan ki saari screens live ho jati hain — kitchen, mithai counter, bada TV status board.</p>
+      <h3 data-i18n="invH">Stock — kya hai, kya khatm hone wala hai</h3>
+      <p data-i18n="invP">Har product ka stock aur keemat ek jagah. Khatm hone wala samaan pehle dikhta hai — counter kabhi khaali nahi milta.</p>
       <ul>
-        <li data-i18n="kit1">Har order ka status: Ban raha → Taiyaar → Pack</li>
-        <li data-i18n="kit2">Salon me stylist screen, garage me mechanic board</li>
-        <li data-i18n="kit3">Customer display par bill live dikhta hai</li>
+        <li data-i18n="inv1">Hazaron products bhi aasaani se sambhalte hain</li>
+        <li data-i18n="inv2">Low-stock chetaavni pehle se mil jati hai</li>
+        <li data-i18n="inv3">Barcode se turant product khojo</li>
       </ul>
     </div>
   </div>
 
+  <div class="show flip reveal">
+    <div class="txt">
+      <h3 data-i18n="repH">Reports — munafa saaf shabdon me</h3>
+      <p data-i18n="repP">Din, hafta, mahina — bikri aur munafe ka poora hisaab. CA ke liye GST reports taiyaar milti hain.</p>
+      <ul>
+        <li data-i18n="rep1">Aaj ka Munafa — kharcha nikaal ke asli kamai</li>
+        <li data-i18n="rep2">GSTR-ready reports aur export</li>
+        <li data-i18n="rep3">Sabse zyada bikne wale products ki list</li>
+      </ul>
+    </div>
+    <div>
+      <div class="phone shotph"><div class="scr"><img src="shots/reports.webp" alt="SwiftPOS Pro — asal reports screenshot" loading="lazy" width="780" height="1688" /></div></div>
+      <p class="cap" data-i18n="capRep">Reports — asal screenshot</p>
+    </div>
+  </div>
+
+  <div class="minirail reveal">
+    <div>
+      <div class="phone shotph"><div class="scr"><img src="shots/customers.webp" alt="SwiftPOS Pro — asal customers screenshot" loading="lazy" width="780" height="1688" /></div></div>
+      <p class="cap" data-i18n="capCust">Customers — asal screenshot</p>
+    </div>
+    <div>
+      <div class="phone shotph"><div class="scr"><img src="shots/orders.webp" alt="SwiftPOS Pro — asal orders screenshot" loading="lazy" width="780" height="1688" /></div></div>
+      <p class="cap" data-i18n="capOrd">Orders / bikri record — asal screenshot</p>
+    </div>
+  </div>
+  </div><!-- /screensSec -->
+
   <h2 class="reveal"><span data-i18n="featTitle">Features —</span> <span class="a1" data-i18n="featTitle2">pehle main baatein</span></h2>
   <p class="lead reveal" data-i18n="featLead">Har hisse ki main features pehle; "sab dekho" par poori list. Kisi feature par tap karo — poori baat teeno bhashaon me khulegi.</p>
+  <div class="grid" style="margin-bottom:20px">
+    <div class="card reveal"><h3 data-i18n="ben1h">Offline billing</h3><p data-i18n="ben1p">Net band ho tab bhi bill banta rahega — counter kabhi nahi rukta.</p></div>
+    <div class="card reveal d1"><h3 data-i18n="ben2h">Khata vasuli asaan</h3><p data-i18n="ben2p">Kis ka kitna baaki hai, reminder ek tap me — behes khatm.</p></div>
+    <div class="card reveal d2"><h3 data-i18n="ben3h">GST hisaab taiyaar</h3><p data-i18n="ben3p">Sahi tax hisaab aur GSTR-ready reports, CA ke liye export ke saath.</p></div>
+    <div class="card reveal d3"><h3 data-i18n="ben4h">Data sirf aapka</h3><p data-i18n="ben4p">Bikri, stock aur khata hamare server par kabhi nahi aata.</p></div>
+  </div>
   <div id="featWrap"><p class="lead" id="featLoading">Features load ho rahe hain…</p></div>
 
   <h2 class="reveal"><span data-i18n="stepsTitle">Shuru karna —</span> <span class="a2" data-i18n="stepsTitle2">kism pehle, plan baad me</span></h2>
@@ -527,12 +608,12 @@ h2 .a1,h2 .a2{background:linear-gradient(94deg,var(--acc),var(--acc2));-webkit-b
     <div class="step reveal d3"><span class="n">4</span><h3 data-i18n="s4h">Key dalo, dukaan shuru</h3><p data-i18n="s4p">Key dalte hi taiyaar setup mil jayega — bas apna naam aur GST jodo, pehla bill banao.</p></div>
   </div>
 
+  <div id="secMatrix">
   <h2 class="reveal"><span data-i18n="mxTitle">Kis plan me</span> <span class="a1" data-i18n="mxTitle2">kya milega?</span></h2>
   <p class="lead reveal" data-i18n="mxLead">Pehle kism, phir plan — us jodi ke saare features gin kar dikhate hain.</p>
   <div class="mxbox reveal">
-    <div class="small" style="margin-bottom:7px;font-weight:700" data-i18n="mxStoreLab">1 · Dukaan ki kism</div>
-    <div class="chips" id="mxStores" style="padding-top:0"></div>
-    <div class="small" style="margin:8px 0 7px;font-weight:700" data-i18n="mxPlanLab">2 · Plan</div>
+    <div class="small" style="margin-bottom:7px;font-weight:700"><span data-i18n="mxStoreLine">Aapki kism (shuruaat me chuni hui):</span> <b id="mxStoreName" style="color:var(--acc)"></b></div>
+    <div class="small" style="margin:8px 0 7px;font-weight:700" data-i18n="mxPlanLab">Plan</div>
     <div class="chips" id="mxPlans" style="padding-top:0"></div>
     <div class="mxcount"><span id="mxCount">–</span> <small data-i18n="mxFeatWord">features is jodi ke liye</small></div>
     <div class="flist" id="mxHead" style="margin-top:12px"></div>
@@ -540,16 +621,21 @@ h2 .a1,h2 .a2{background:linear-gradient(94deg,var(--acc),var(--acc2));-webkit-b
     <div class="mxlist hide" id="mxFull" style="display:none"></div>
   </div>
 
+  </div><!-- /secMatrix -->
+  <div id="secPricing">
   <h2 id="pricing" class="reveal"><span data-i18n="priceTitle">Plans — saaf keemat,</span> <span class="a1" data-i18n="priceTitle2">koi chhupa kharcha nahi</span></h2>
   <p class="lead reveal" data-i18n="priceLead">Har plan me saare 11 systems. Fark devices, time aur plan-assignment ka hai.</p>
   <div class="price" id="priceWrap"></div>
 
+  </div><!-- /secPricing -->
+  <div id="secFaq">
   <h2 class="reveal"><span data-i18n="licTitle">Licence ki baat —</span> <span class="a2" data-i18n="licTitle2">imaandaari se</span></h2>
   <div class="faq" id="licFaq"></div>
 
   <h2 class="reveal"><span data-i18n="faqTitle">Aksar puche jaane wale</span> <span class="a1" data-i18n="faqTitle2">sawaal</span></h2>
   <div class="faq" id="genFaq"></div>
 
+  </div><!-- /secFaq -->
   <div class="bigcta reveal">
     <h2><span data-i18n="bigH">Aaj hi pehla bill</span> <span class="a1" data-i18n="bigH2">free</span> <span data-i18n="bigH3">me banao</span></h2>
     <p data-i18n="bigP">Download nahi, jhanjhat nahi — app kholo, kism chuno, billing shuru.</p>
@@ -567,6 +653,29 @@ h2 .a1,h2 .a2{background:linear-gradient(94deg,var(--acc),var(--acc2));-webkit-b
     <span style="display:inline-flex;align-items:center;gap:7px"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="4.7" fill="#f59e0b"/><rect y="4.7" width="20" height="4.7" fill="#f8fafc"/><rect y="9.4" width="20" height="4.6" fill="#22b573"/><circle cx="10" cy="7" r="1.7" fill="none" stroke="#1d4ed8" stroke-width=".8"/></svg> Made in India — dukaanon ke liye</span>
   </footer>
   <!-- OWNER: Terms (#terms) aur Privacy (#privacy) ke asal page yahan lagenge -->
+</div>
+
+<!-- checkout modal -->
+<div id="coModal" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+  <div class="bk" id="coBk"></div>
+  <div class="sheet">
+    <button class="x" id="coX" aria-label="Close">×</button>
+    <h3 id="coTitle">Checkout</h3>
+    <p id="coPlanLine" style="color:var(--mut);font-size:14px;margin-top:6px"></p>
+    <label data-i18n="coShop">Dukaan ka naam *</label>
+    <input id="coShop" autocomplete="organization" />
+    <label data-i18n="coOwner">Owner ka naam</label>
+    <input id="coOwner" autocomplete="name" />
+    <label data-i18n="coPhone">Mobile / WhatsApp number *</label>
+    <input id="coPhone" inputmode="tel" autocomplete="tel" />
+    <label data-i18n="coStore">Dukaan ki kism</label>
+    <div id="coStoreFixed" style="border:1px solid var(--line);border-radius:12px;padding:11px 13px"><b id="coStoreName"></b></div>
+    <select id="coStoreSel" style="display:none"></select>
+    <p id="coErr" style="color:#ff9a9a;display:none;margin-top:10px;font-size:13.5px"></p>
+    <button class="btn btn-p" id="coPay" style="width:100%;margin-top:18px">Payment karo</button>
+    <div class="coHonest" id="coHonest" style="display:none"></div>
+    <div class="coDone" id="coDone" style="display:none"></div>
+  </div>
 </div>
 
 <!-- feature detail modal -->
@@ -729,25 +838,25 @@ const PROP_SLOTS=[
 <script>
 /* ================= I18N ================= */
 const I18N={
-hi:{gateTitle:"आपकी दुकान किस क़िस्म की है?",gateSub:"एक चुनो — पूरी दुनिया उसी दुकान के रंग, सेटअप और फ़ीचर में खुल जाएगी। बाद में कभी भी बदल सकते हो।",gateAll:"सभी दुकानें एक साथ देखो →",kismBadlo:"क़िस्म बदलो",appKholo:"ऐप खोलो",appKholo2:"ऐप खोलो →",ctaFree:"मुफ़्त में शुरू करो →",ctaWa:"WhatsApp पर बात करो",ctaWa2:"WhatsApp करो",
+hi:{gateTitle:"आपकी दुकान किस क़िस्म की है?",gateSub:"एक चुनो — पूरी दुनिया उसी दुकान के रंग, सेटअप और फ़ीचर में खुल जाएगी। पेज दोबारा खोलने पर फिर चुन सकते हो।",gateAll:"सभी दुकानें एक साथ देखो →",kismBadlo:"क़िस्म बदलो",appKholo:"ऐप खोलो",appKholo2:"ऐप खोलो →",ctaFree:"मुफ़्त में शुरू करो →",ctaWa:"WhatsApp पर बात करो",ctaWa2:"WhatsApp करो",
 st1:"दस्तावेज़ी फ़ीचर",st2:"पूरे दुकान सिस्टम",st3:"बिलिंग के लिए इंटरनेट चाहिए",st4:"से शुरू — Free प्लान",
 selTitle:"पहले अपनी",selTitle2:"दुकान की क़िस्म",selTitle3:"चुनो",selLead:"क़िस्म बदलते ही पेज के रंग, प्रॉप्स, स्क्रीन और फ़ीचर उसी दुकान के हो जाते हैं।",
-sysTitle:"हर दुकान के लिए",sysTitle2:"उसी की भाषा",sysLead:"आम टेम्पलेट नहीं — हर सिस्टम के साथ उस धंधे के फ़ील्ड, प्रिंट और नियम आते हैं। किसी कार्ड पर टैप करो, दुनिया बदल जाएगी।",
-showTitle:"ख़ुद देखो —",showTitle2:"ऐप अंदर से कैसा है",showLead:"ये वही स्क्रीन हैं जो रोज़ काउंटर पर चलती हैं।",
+sysTitle:"हर दुकान के लिए",sysTitle2:"उसी की भाषा",sysLead:"आम टेम्पलेट नहीं — हर सिस्टम के साथ उस धंधे के फ़ील्ड, प्रिंट और नियम आते हैं। शुरुआत में चुनी क़िस्म नीचे चिह्नित है।",
+showTitle:"ख़ुद देखो —",showTitle2:"ऐप अंदर से कैसा है",showLead:"ये नकली ड्रॉइंग नहीं — असली ऐप के असली स्क्रीनशॉट हैं (डेमो दुकान ‘शर्मा जनरल स्टोर’ के डेटा के साथ)।",
 capDash:"डैशबोर्ड — दिन की कमाई एक नज़र में",capKhata:"खाता स्क्रीन — उधार, उम्र और रिमाइंडर एक जगह",capKitchen:"लाइव किचन स्क्रीन — बन रहा → तैयार → पैक हो गया",
 dashH:"मालिक को हर शाम जवाब तैयार मिलता है",dashP:"रजिस्टर गिनने की ज़रूरत नहीं। ऐप ख़ुद हिसाब रखता है — आज कितना बिका, कितना मुनाफ़ा हुआ, किसका खाता बाकी है।",dash1:"आज का मुनाफ़ा — खर्चा निकालकर असली कमाई",dash2:"हेल्थ स्कोर और what-if प्राइस सिम्युलेटर",dash3:"टारगेट बनाम असली बिक्री, रोज़ की रफ़्तार",
 khataH:"खाता — उधार का हिसाब, बिना बहस",khataP:"कौन कितने दिन से बाकी है, सब साफ़ लिखा। रिमाइंडर भेजना हो तो एक टैप — WhatsApp पर स्टेटमेंट चला जाता है।",khata1:"ग्राहक-वाइज़ खाता और एजिंग (कितना पुराना उधार)",khata2:"क्रेडिट सीमा पर चेतावनी",khata3:"एक-टैप WhatsApp रिमाइंडर",
 kitH:"काउंटर का बिल, सीधा किचन की स्क्रीन पर",kitP:"अपना डेटाबेस जोड़ते ही दुकान की सारी स्क्रीन लाइव हो जाती हैं — किचन, मिठाई काउंटर, बड़ा TV स्टेटस बोर्ड।",kit1:"हर ऑर्डर का स्टेटस: बन रहा → तैयार → पैक",kit2:"सैलून में स्टाइलिस्ट स्क्रीन, गैराज में मैकेनिक बोर्ड",kit3:"ग्राहक डिस्प्ले पर बिल लाइव दिखता है",
 featTitle:"फ़ीचर —",featTitle2:"पहले मुख्य बातें",featLead:"हर हिस्से की मुख्य फ़ीचर पहले; “सब देखो” पर पूरी सूची। किसी फ़ीचर पर टैप करो — पूरी बात तीनों भाषाओं में खुलेगी।",
 stepsTitle:"शुरू करना —",stepsTitle2:"क़िस्म पहले, प्लान बाद में",s1h:"अपनी दुकान की क़िस्म चुनो",s1p:"किराना, सैलून, फ़ार्मेसी — जो क़िस्म चुनोगे, ऐप का सेटअप, स्क्रीन और डिफ़ॉल्ट उसी के हो जाएँगे। तैयार प्रीफ़िल के साथ।",s2h:"प्लान चुनो, पेमेंट करो",s2p:"Free से शुरू या Pro — Razorpay से सुरक्षित पेमेंट, UPI/कार्ड/नेटबैंकिंग सब चलेगा।",s3h:"लाइसेंस की (key) मिलेगी",s3p:"पेमेंट के बाद key WhatsApp / ईमेल पर। Key तुम्हारी क़िस्म से बंधी होगी — वही तुम्हारी चाबी है।",s4h:"Key डालो, दुकान शुरू",s4p:"Key डालते ही तैयार सेटअप मिल जाएगा — बस अपना नाम और GST जोड़ो, पहला बिल बनाओ।",
-mxTitle:"किस प्लान में",mxTitle2:"क्या मिलेगा?",mxLead:"पहले क़िस्म, फिर प्लान — उस जोड़ी के सारे फ़ीचर गिनकर दिखाते हैं।",mxStoreLab:"1 · दुकान की क़िस्म",mxPlanLab:"2 · प्लान",mxFeatWord:"फ़ीचर इस जोड़ी के लिए",
+mxTitle:"किस प्लान में",mxTitle2:"क्या मिलेगा?",mxLead:"शुरुआत में चुनी क़िस्म + यहाँ चुना प्लान — उस जोड़ी के सारे फ़ीचर गिनकर दिखाते हैं।",mxStoreLab:"1 · दुकान की क़िस्म",mxPlanLab:"प्लान",mxFeatWord:"फ़ीचर इस जोड़ी के लिए",
 priceTitle:"प्लान — साफ़ क़ीमत,",priceTitle2:"कोई छिपा ख़र्चा नहीं",priceLead:"हर प्लान में सारे 11 सिस्टम। फ़र्क डिवाइस, समय और प्लान-असाइनमेंट का है।",
 licTitle:"लाइसेंस की बात —",licTitle2:"ईमानदारी से",faqTitle:"अक्सर पूछे जाने वाले",faqTitle2:"सवाल",
 bigH:"आज ही पहला बिल",bigH2:"मुफ़्त",bigH3:"में बनाओ",bigP:"डाउनलोड नहीं, झंझट नहीं — ऐप खोलो, क़िस्म चुनो, बिलिंग शुरू।",
 mStores:"किन स्टोर में",mModule:"हिस्सा (मॉड्यूल)",sabDekho:"सब देखो",kamDekho:"कम देखो",loading:"फ़ीचर लोड हो रहे हैं…",
 heroPill:"● 100% ऑफ़लाइन बिलिंग · आपका डेटा आपके पास · ₹0 से शुरू",
 trustHtml:"<b>भरोसे की बात, साफ़ शब्दों में:</b> आपका डेटा आपके पास ही रहता है। हमारे सर्वर पर आपकी बिक्री, स्टॉक या खाते का डेटा <b>कभी नहीं आता</b>। सर्वर पर सिर्फ़ आपका लाइसेंस रिकॉर्ड रहता है — दुकान का नाम, प्लान और डिवाइस। बस।",
-sabStores:"सभी",devicesWord:"डिवाइस",perMonth:"/महीना",perYear:"/साल",oneTime:"एक बार",hameshaFree:"हमेशा मुफ़्त",noExpiry:"बिना एक्सपायरी",popular:"सबसे लोकप्रिय",
+sabStores:"सभी",capHero:"असली स्क्रीनशॉट — ऐप की बिलिंग स्क्रीन (डेमो दुकान: शर्मा जनरल स्टोर)",demoTitle:"लाइव डेमो —",demoTitle2:"बिल बनते देखो",demoLead:"नीचे एक चलता हुआ डेमो है — स्कैन, आइटम, सही हिसाब, QR और PAID। सारे नंबर असली जोड़-घटाव से बनते हैं। यह सिर्फ़ डेमो है; कोई असली पेमेंट नहीं हुआ।",demoCap:"डेमो — असली ऐप में यही फ़्लो चलता है। इस डेमो में कोई असली बिल या पेमेंट नहीं हुआ।",demoPause:"⏸ रोकें",demoResume:"▶ चलाएँ",demoReplay:"↻ दोबारा चलाएँ",invH:"स्टॉक — क्या है, क्या ख़त्म होने वाला है",invP:"हर प्रोडक्ट का स्टॉक और क़ीमत एक जगह। ख़त्म होने वाला सामान पहले दिखता है — काउंटर कभी ख़ाली नहीं मिलता।",inv1:"हज़ारों प्रोडक्ट भी आसानी से संभलते हैं",inv2:"लो-स्टॉक चेतावनी पहले से मिल जाती है",inv3:"बारकोड से तुरंत प्रोडक्ट खोजो",capInv:"इन्वेंटरी — असली स्क्रीनशॉट (1,500+ प्रोडक्ट)",repH:"रिपोर्ट — मुनाफ़ा साफ़ शब्दों में",repP:"दिन, हफ़्ता, महीना — बिक्री और मुनाफ़े का पूरा हिसाब। CA के लिए GST रिपोर्ट तैयार मिलती हैं।",rep1:"आज का मुनाफ़ा — ख़र्चा निकालकर असली कमाई",rep2:"GSTR-रेडी रिपोर्ट और एक्सपोर्ट",rep3:"सबसे ज़्यादा बिकने वाले प्रोडक्ट की सूची",capRep:"रिपोर्ट — असली स्क्रीनशॉट",capCust:"ग्राहक — असली स्क्रीनशॉट",capOrd:"ऑर्डर / बिक्री रिकॉर्ड — असली स्क्रीनशॉट",ben1h:"ऑफ़लाइन बिलिंग",ben1p:"नेट बंद हो तब भी बिल बनता रहेगा — काउंटर कभी नहीं रुकता।",ben2h:"खाता वसूली आसान",ben2p:"किसका कितना बाकी है, रिमाइंडर एक टैप में — बहस ख़त्म।",ben3h:"GST हिसाब तैयार",ben3p:"सही टैक्स हिसाब और GSTR-रेडी रिपोर्ट, CA के लिए एक्सपोर्ट के साथ।",ben4h:"डेटा सिर्फ़ आपका",ben4p:"बिक्री, स्टॉक और खाता हमारे सर्वर पर कभी नहीं आता।",waSoon:"WhatsApp नंबर जल्द जुड़ रहा है — तब तक ऐप खोलकर सब देखो, Free प्लान से शुरू करो।",coShop:"दुकान का नाम *",coOwner:"मालिक का नाम",coPhone:"मोबाइल / WhatsApp नंबर *",coStore:"दुकान की क़िस्म",coTitle:"चेकआउट",coPay:"पेमेंट करो",coBuy:"खरीदो",coHonestT:"<b>ऑनलाइन पेमेंट जल्द आ रहा है।</b> अभी के लिए WhatsApp पर बात करके अपनी लाइसेंस key ले लो — पेमेंट के बाद key वहीं से मिलेगी।",coDoneT:"<b>पेमेंट हो गया ✓</b> आपकी लाइसेंस key बन गई है — जल्द ही आपके WhatsApp पर भेज दी जाएगी। धन्यवाद!",coFreeT:"Free प्लान — ऐप खोलो और शुरू करो →",coErrFill:"दुकान का नाम और सही 10-अंकों का मोबाइल नंबर भरो।",mxStoreLine:"आपकी क़िस्म (शुरुआत में चुनी हुई):",devicesWord:"डिवाइस",perMonth:"/महीना",perYear:"/साल",oneTime:"एक बार",hameshaFree:"हमेशा मुफ़्त",noExpiry:"बिना एक्सपायरी",popular:"सबसे लोकप्रिय",
 saveYear:"मासिक से ₹1,989 बचत — लगभग 4 महीने मुफ़्त",mxMore:"पूरी सूची देखो",mxLess:"सूची बंद करो",
 perks_free:["सारे 11 सिस्टम","ऑफ़लाइन GST बिलिंग","इन्वेंटरी, खाता, रिपोर्ट","1 डिवाइस"],
 perks_pro_month:["Free की सब सुविधा","3 डिवाइस (काउंटर + फ़ोन + TV)","लाइव किचन / काउंटर स्क्रीन","सब इंटीग्रेशन","WhatsApp सहायता"],
@@ -755,25 +864,25 @@ perks_pro_year:["Pro Monthly की सब सुविधा","पूरा स
 perks_lifetime:["Pro की सब सुविधा, हमेशा","महीने-साल का कोई ख़र्चा नहीं","3 डिवाइस","WhatsApp सहायता"],
 licFaq:[["लाइसेंस key क्या है?","पेमेंट के बाद मिलने वाली आपकी निजी चाबी। ऐप में key डालने से आपका प्लान आपकी डिवाइसों पर चालू होता है।"],["एक लाइसेंस कितनी डिवाइस पर चलेगा?","Free प्लान में 1 डिवाइस, Pro और Lifetime में 3 डिवाइस — जैसे काउंटर का PC, आपका फ़ोन और किचन/TV स्क्रीन।"],["Key किसी और को दे दूँ तो?","नहीं चलेगी — key आपकी डिवाइसों से बंधी (bind) होती है। लाइसेंस दूसरों से साझा करने पर लाइसेंस बंद हो सकती है।"],["फ़ोन बदल लिया तो?","कोई चिंता नहीं — WhatsApp पर बताओ, पुरानी डिवाइस हटाकर नई डिवाइस जोड़ दी जाएगी।"]],
 genFaq:[["इंटरनेट बंद हो जाए तो?","सब काम करता रहेगा। बिलिंग, स्टॉक, खाता — सब कुछ डिवाइस पर लोकल है। लाइसेंस जाँच के लिए कभी-कभी (10 दिन के grace के अंदर) एक बार नेट चाहिए होता है, बस।"],["मेरा डेटा कहाँ रहता है?","सिर्फ़ आपके डिवाइस पर। हमारे सर्वर पर आपकी बिक्री, स्टॉक या ग्राहकों का डेटा कभी नहीं आता — वहाँ सिर्फ़ लाइसेंस का रिकॉर्ड रहता है (दुकान का नाम, प्लान, डिवाइस, एक्सपायरी)।"],["प्लान ख़त्म हो जाए तो मेरा डेटा?","डेटा आपका है, आपके पास ही रहेगा। प्लान ख़त्म होने पर नई बिलिंग रुक सकती है, लेकिन पुराना डेटा दिखेगा और एक्सपोर्ट भी होगा। Renew करते ही सब फिर चालू।"],["कंप्यूटर पर चलेगा?","हाँ — फ़ोन, टैबलेट, लैपटॉप, PC, सब पर। चाहो तो दुकान के एक PC से लोकल सर्वर चलाकर सारी स्क्रीन सिर्फ़ दुकान के WiFi पर भी चला सकते हो, बिना इंटरनेट।"],["पुराना डेटा (Excel/CSV) इंपोर्ट होगा?","हाँ, प्रोडक्ट और ग्राहक CSV से इंपोर्ट हो जाते हैं — प्रीव्यू और ग़लती-रिपोर्ट के साथ।"],["मदद चाहिए तो?","WhatsApp पर संदेश करो। ऐप के अंदर हिंदी/Hinglish/English में चरण-दर-चरण ट्यूटोरियल भी हैं।"]]},
-hinglish:{gateTitle:"Aapki dukaan kis kism ki hai?",gateSub:"Ek chuno — poori duniya usi dukaan ke rang, setup aur features me khul jayegi. Baad me kabhi bhi badal sakte ho.",gateAll:"Sabhi dukanein ek saath dekho →",kismBadlo:"Kism badlo",appKholo:"App kholo",appKholo2:"App kholo →",ctaFree:"Free me shuru karo →",ctaWa:"WhatsApp par baat karo",ctaWa2:"WhatsApp karo",
+hinglish:{gateTitle:"Aapki dukaan kis kism ki hai?",gateSub:"Ek chuno — poori duniya usi dukaan ke rang, setup aur features me khul jayegi. Page dobara kholne par phir chun sakte ho.",gateAll:"Sabhi dukanein ek saath dekho →",kismBadlo:"Kism badlo",appKholo:"App kholo",appKholo2:"App kholo →",ctaFree:"Free me shuru karo →",ctaWa:"WhatsApp par baat karo",ctaWa2:"WhatsApp karo",
 st1:"documented features",st2:"complete shop systems",st3:"internet chahiye billing ke liye",st4:"se shuru — Free plan",
 selTitle:"Pehle apni",selTitle2:"dukaan ki kism",selTitle3:"chuno",selLead:"Kism badalte hi page ke rang, props, screens aur features usi dukaan ke ho jate hain.",
-sysTitle:"Har dukaan ke liye",sysTitle2:"usi ki bhasha",sysLead:"Generic template nahi — har system ke saath us trade ke fields, prints aur rules aate hain. Kisi card par tap karo, duniya badal jayegi.",
-showTitle:"Khud dekho —",showTitle2:"app andar se kaisa hai",showLead:"Ye wahi screens hain jo roz counter par chalti hain.",
+sysTitle:"Har dukaan ke liye",sysTitle2:"usi ki bhasha",sysLead:"Generic template nahi — har system ke saath us trade ke fields, prints aur rules aate hain. Shuruaat me chuni kism neeche chinhit hai.",
+showTitle:"Khud dekho —",showTitle2:"app andar se kaisa hai",showLead:"Ye nakli drawing nahi — asal app ke asli screenshots hain (demo dukaan ‘Sharma General Store’ ke data ke saath).",
 capDash:"Dashboard — din ki kamai ek nazar me",capKhata:"Khata screen — udhaar, umar aur reminder ek jagah",capKitchen:"Live kitchen screen — Ban raha → Taiyaar → Pack ho gaya",
 dashH:"Malik ko har shaam jawab ready milta hai",dashP:"Register ginne ki zaroorat nahi. App khud hisaab rakhta hai — aaj kitna bika, kitna munafa hua, kis ka khata baaki hai.",dash1:"Aaj ka Munafa — kharcha nikaal ke asli kamai",dash2:"Health score aur what-if price simulator",dash3:"Targets vs asal bikri, roz ka pace",
 khataH:"Khata — udhaar ka hisaab, bina behes",khataP:"Kaun kitne din se baaki hai, sab saaf likha. Reminder bhejna ho to ek tap — WhatsApp par statement chala jata hai.",khata1:"Customer-wise khata aur ageing (kitna purana udhaar)",khata2:"Credit limit par chetaavni",khata3:"Ek-tap WhatsApp reminder",
 kitH:"Counter ka bill, seedha kitchen ki screen par",kitP:"Apna database jodte hi dukaan ki saari screens live ho jati hain — kitchen, mithai counter, bada TV status board.",kit1:"Har order ka status: Ban raha → Taiyaar → Pack",kit2:"Salon me stylist screen, garage me mechanic board",kit3:"Customer display par bill live dikhta hai",
 featTitle:"Features —",featTitle2:"pehle main baatein",featLead:"Har hisse ki main features pehle; “sab dekho” par poori list. Kisi feature par tap karo — poori baat teeno bhashaon me khulegi.",
 stepsTitle:"Shuru karna —",stepsTitle2:"kism pehle, plan baad me",s1h:"Apni dukaan ki kism chuno",s1p:"Kirana, salon, pharmacy — jo kism chunoge, app ka setup, screens aur defaults usi ke ho jayenge. Taiyaar prefill ke saath.",s2h:"Plan chuno, payment karo",s2p:"Free se shuru ya Pro — Razorpay se surakshit payment, UPI/card/netbanking sab chalega.",s3h:"Licence key milegi",s3p:"Payment ke baad key WhatsApp / email par. Key tumhari kism se bandhi hogi — wahi tumhari chaabi hai.",s4h:"Key dalo, dukaan shuru",s4p:"Key dalte hi taiyaar setup mil jayega — bas apna naam aur GST jodo, pehla bill banao.",
-mxTitle:"Kis plan me",mxTitle2:"kya milega?",mxLead:"Pehle kism, phir plan — us jodi ke saare features gin kar dikhate hain.",mxStoreLab:"1 · Dukaan ki kism",mxPlanLab:"2 · Plan",mxFeatWord:"features is jodi ke liye",
+mxTitle:"Kis plan me",mxTitle2:"kya milega?",mxLead:"Shuruaat me chuni kism + yahan chuna plan — us jodi ke saare features gin kar dikhate hain.",mxStoreLab:"1 · Dukaan ki kism",mxPlanLab:"Plan",mxFeatWord:"features is jodi ke liye",
 priceTitle:"Plans — saaf keemat,",priceTitle2:"koi chhupa kharcha nahi",priceLead:"Har plan me saare 11 systems. Fark devices, time aur plan-assignment ka hai.",
 licTitle:"Licence ki baat —",licTitle2:"imaandaari se",faqTitle:"Aksar puche jaane wale",faqTitle2:"sawaal",
 bigH:"Aaj hi pehla bill",bigH2:"free",bigH3:"me banao",bigP:"Download nahi, jhanjhat nahi — app kholo, kism chuno, billing shuru.",
 mStores:"Kin stores me",mModule:"Hissa (module)",sabDekho:"Sab dekho",kamDekho:"Kam dekho",loading:"Features load ho rahe hain…",
 heroPill:"● 100% offline billing · Aapka data aapke paas · ₹0 se shuru",
 trustHtml:"<b>Bharose ki baat, saaf shabdon me:</b> Aapka data aapke paas hi rehta hai. Hamare server par aapki bikri, stock ya khata ka data <b>kabhi nahi aata</b>. Server par sirf aapka licence record rehta hai — dukaan ka naam, plan aur device. Bas.",
-sabStores:"Sabhi",devicesWord:"devices",perMonth:"/mahina",perYear:"/saal",oneTime:"ek baar",hameshaFree:"hamesha free",noExpiry:"bina expiry",popular:"SABSE POPULAR",
+sabStores:"Sabhi",capHero:"Asli screenshot — app ki billing screen (demo dukaan: Sharma General Store)",demoTitle:"Live demo —",demoTitle2:"bill bante dekho",demoLead:"Neeche ek chalta hua demo hai — scan, items, sahi hisaab, QR aur PAID. Saare number asal jod-ghata se bante hain. Ye sirf demo hai; koi asal payment nahi hua.",demoCap:"Demo — asal app me yahi flow chalta hai. Is demo me koi asal bill ya payment nahi hua.",demoPause:"⏸ Pause",demoResume:"▶ Chalao",demoReplay:"↻ Dobara chalao",invH:"Stock — kya hai, kya khatm hone wala hai",invP:"Har product ka stock aur keemat ek jagah. Khatm hone wala samaan pehle dikhta hai — counter kabhi khaali nahi milta.",inv1:"Hazaron products bhi aasaani se sambhalte hain",inv2:"Low-stock chetaavni pehle se mil jati hai",inv3:"Barcode se turant product khojo",capInv:"Inventory — asal screenshot (1,500+ products)",repH:"Reports — munafa saaf shabdon me",repP:"Din, hafta, mahina — bikri aur munafe ka poora hisaab. CA ke liye GST reports taiyaar milti hain.",rep1:"Aaj ka Munafa — kharcha nikaal ke asli kamai",rep2:"GSTR-ready reports aur export",rep3:"Sabse zyada bikne wale products ki list",capRep:"Reports — asal screenshot",capCust:"Customers — asal screenshot",capOrd:"Orders / bikri record — asal screenshot",ben1h:"Offline billing",ben1p:"Net band ho tab bhi bill banta rahega — counter kabhi nahi rukta.",ben2h:"Khata vasuli asaan",ben2p:"Kis ka kitna baaki hai, reminder ek tap me — behes khatm.",ben3h:"GST hisaab taiyaar",ben3p:"Sahi tax hisaab aur GSTR-ready reports, CA ke liye export ke saath.",ben4h:"Data sirf aapka",ben4p:"Bikri, stock aur khata hamare server par kabhi nahi aata.",waSoon:"WhatsApp number jald jud raha hai — tab tak app kholkar sab kuch dekho, Free plan se shuru karo.",coShop:"Dukaan ka naam *",coOwner:"Owner ka naam",coPhone:"Mobile / WhatsApp number *",coStore:"Dukaan ki kism",coTitle:"Checkout",coPay:"Payment karo",coBuy:"Buy karo",coHonestT:"<b>Online payment jald aa raha hai.</b> Abhi ke liye WhatsApp par baat karke apni licence key le lo — payment ke baad key wahi se milegi.",coDoneT:"<b>Payment ho gaya ✓</b> Aapki licence key ban gayi hai — jald hi aapke WhatsApp par bhej di jayegi. Dhanyavaad!",coFreeT:"Free plan — app kholo aur shuru karo →",coErrFill:"Dukaan ka naam aur sahi 10-digit mobile number bharo.",mxStoreLine:"Aapki kism (shuruaat me chuni hui):",devicesWord:"devices",perMonth:"/mahina",perYear:"/saal",oneTime:"ek baar",hameshaFree:"hamesha free",noExpiry:"bina expiry",popular:"SABSE POPULAR",
 saveYear:"Monthly se ₹1,989 bachat — lagbhag 4 mahine free",mxMore:"Poori list dekho",mxLess:"List band karo",
 perks_free:["Saare 11 systems","Offline GST billing","Inventory, khata, reports","1 device"],
 perks_pro_month:["Free ki sab suvidha","3 devices (counter + phone + TV)","Live kitchen / counter screens","Sab integrations","WhatsApp support"],
@@ -781,25 +890,25 @@ perks_pro_year:["Pro Monthly ki sab suvidha","Poora saal bina tension","Sab upda
 perks_lifetime:["Pro ki sab suvidha, hamesha","Mahine-saal ka koi kharcha nahi","3 devices","WhatsApp support"],
 licFaq:[["Licence key kya hai?","Payment ke baad milne wali aapki personal chaabi. App me key dalne se aapka plan aapki devices par chalu hota hai."],["Ek licence kitni devices par chalega?","Free plan me 1 device, Pro aur Lifetime me 3 devices — jaise counter ka PC, aapka phone aur kitchen/TV screen."],["Key kisi aur ko de du to?","Nahi chalegi — key aapki devices se bandhi (bind) hoti hai. Licence dusron ke saath share karne par licence band ho sakti hai."],["Phone badal liya to?","Koi tension nahi — WhatsApp par batao, purani device hata kar nayi device jod di jayegi."]],
 genFaq:[["Internet band ho jaye to?","Sab kaam karta rahega. Billing, stock, khata — sab kuch device par local hai. Licence ki jaanch ke liye kabhi-kabhi (10 din ke grace ke andar) ek baar net chahiye hota hai, bas."],["Mera data kahan rehta hai?","Sirf aapke device par. Hamare server par aapki bikri, stock ya customers ka data kabhi nahi aata — wahan sirf licence ka record rehta hai (dukaan ka naam, plan, device, expiry)."],["Plan khatm ho jaye to mera data?","Data aapka hai, aapke paas hi rahega. Plan khatm hone par nayi billing ruk sakti hai, lekin purana data dikhega aur export bhi hoga. Renew karte hi sab phir chalu."],["Computer par chalega?","Ha — phone, tablet, laptop, PC, sab par. Chaaho to dukaan ke ek PC se local server chala kar saari screens sirf dukaan ke WiFi par bhi chala sakte ho, bina internet."],["Purana data (Excel/CSV) import hoga?","Ha, products aur customers CSV se import ho jate hain — preview aur galti-report ke saath."],["Madad chahiye to?","WhatsApp par message karo. App ke andar Hindi/Hinglish/English me step-by-step tutorials bhi hain."]]},
-en:{gateTitle:"What kind of shop do you run?",gateSub:"Pick one — the whole page opens in that shop's colours, setup and features. You can change it anytime.",gateAll:"See all shops together →",kismBadlo:"Change shop type",appKholo:"Open the app",appKholo2:"Open the app →",ctaFree:"Start free →",ctaWa:"Chat on WhatsApp",ctaWa2:"WhatsApp us",
+en:{gateTitle:"What kind of shop do you run?",gateSub:"Pick one — the whole page opens in that shop's colours, setup and features. Reopen the page anytime to pick again.",gateAll:"See all shops together →",kismBadlo:"Change shop type",appKholo:"Open the app",appKholo2:"Open the app →",ctaFree:"Start free →",ctaWa:"Chat on WhatsApp",ctaWa2:"WhatsApp us",
 st1:"documented features",st2:"complete shop systems",st3:"of internet needed to bill",st4:"to start — Free plan",
 selTitle:"First pick",selTitle2:"your shop type",selTitle3:"",selLead:"Change the type and the page's colours, props, screens and features become that shop's.",
-sysTitle:"For every shop,",sysTitle2:"its own language",sysLead:"Not a generic template — every system ships its trade's fields, prints and rules. Tap any card and the world changes.",
-showTitle:"See for yourself —",showTitle2:"the app from inside",showLead:"These are the very screens that run at counters every day.",
+sysTitle:"For every shop,",sysTitle2:"its own language",sysLead:"Not a generic template — every system ships its trade's fields, prints and rules. The type you picked at the start is highlighted below.",
+showTitle:"See for yourself —",showTitle2:"the app from inside",showLead:"Not drawings — real screenshots of the real app (with the demo shop ‘Sharma General Store’ data).",
 capDash:"Dashboard — the day's earnings at a glance",capKhata:"Khata screen — dues, age and reminders in one place",capKitchen:"Live kitchen screen — Preparing → Ready → Packed",
 dashH:"The owner gets answers ready every evening",dashP:"No counting registers. The app keeps the books — what sold today, the real profit, whose khata is pending.",dash1:"Aaj ka Munafa — real earnings after expenses",dash2:"Health score and a what-if price simulator",dash3:"Targets vs actual sales, daily pace",
 khataH:"Khata — credit accounts without arguments",khataP:"Who owes what since when, written clearly. One tap sends a statement on WhatsApp.",khata1:"Customer-wise khata and ageing",khata2:"Credit-limit warnings",khata3:"One-tap WhatsApp reminders",
 kitH:"Counter bills, straight onto the kitchen screen",kitP:"Connect your own database and every screen goes live — kitchen, mithai counter, the big TV status board.",kit1:"Every order's status: Preparing → Ready → Packed",kit2:"Stylist screens in salons, mechanic boards in garages",kit3:"Bills mirror live on the customer display",
 featTitle:"Features —",featTitle2:"the main points first",featLead:"Headline features first in every section; “see all” opens the full list. Tap any feature for the full story in all three languages.",
 stepsTitle:"Getting started —",stepsTitle2:"shop type first, plan second",s1h:"Pick your shop type",s1p:"Kirana, salon, pharmacy — the type you pick sets the app's setup, screens and defaults, with a ready prefill.",s2h:"Pick a plan and pay",s2p:"Start free or go Pro — secure payment via Razorpay, UPI/card/netbanking all work.",s3h:"Get your licence key",s3p:"After payment, your key arrives on WhatsApp / email — bound to your shop type, it is your key.",s4h:"Enter the key, open the shop",s4p:"The ready setup lands with your key — just add your name and GST, and make the first bill.",
-mxTitle:"What does each plan",mxTitle2:"actually include?",mxLead:"Type first, then plan — we count every feature for that pair.",mxStoreLab:"1 · Shop type",mxPlanLab:"2 · Plan",mxFeatWord:"features for this pair",
+mxTitle:"What does each plan",mxTitle2:"actually include?",mxLead:"The type you picked at the start + the plan you pick here — we count every feature for that pair.",mxStoreLab:"1 · Shop type",mxPlanLab:"Plan",mxFeatWord:"features for this pair",
 priceTitle:"Plans — honest pricing,",priceTitle2:"no hidden charges",priceLead:"All 11 systems in every plan. The difference is devices, time and plan assignment.",
 licTitle:"About the licence —",licTitle2:"honestly",faqTitle:"Frequently asked",faqTitle2:"questions",
 bigH:"Make your first bill",bigH2:"free",bigH3:"today",bigP:"No downloads, no fuss — open the app, pick your type, start billing.",
 mStores:"Available in stores",mModule:"Section (module)",sabDekho:"See all",kamDekho:"See less",loading:"Loading features…",
 heroPill:"● 100% offline billing · Your data stays yours · Starts at ₹0",
 trustHtml:"<b>The trust point, in plain words:</b> Your data stays with you. Your sales, stock or khata data <b>never reaches our server</b>. The server holds only your licence record — shop name, plan and device. That's it.",
-sabStores:"All",devicesWord:"devices",perMonth:"/month",perYear:"/year",oneTime:"one-time",hameshaFree:"free forever",noExpiry:"no expiry",popular:"MOST POPULAR",
+sabStores:"All",capHero:"Real screenshot — the app's billing screen (demo shop: Sharma General Store)",demoTitle:"Live demo —",demoTitle2:"watch a bill being made",demoLead:"Below is a running demo — scan, items, correct maths, QR and PAID. Every number is real addition from the demo items. It is only a demo; no real payment happened.",demoCap:"Demo — the real app runs this exact flow. No real bill or payment happened in this demo.",demoPause:"⏸ Pause",demoResume:"▶ Play",demoReplay:"↻ Replay",invH:"Stock — what you have, what's running out",invP:"Every product's stock and price in one place. Running-out items surface first — the counter never looks empty.",inv1:"Thousands of products stay easy to manage",inv2:"Low-stock warnings arrive in time",inv3:"Find any product instantly by barcode",capInv:"Inventory — real screenshot (1,500+ products)",repH:"Reports — profit in plain words",repP:"Day, week, month — the full account of sales and profit. GST reports ready for your CA.",rep1:"Aaj ka Munafa — real earnings after expenses",rep2:"GSTR-ready reports and export",rep3:"Your best-selling products list",capRep:"Reports — real screenshot",capCust:"Customers — real screenshot",capOrd:"Orders / sales record — real screenshot",ben1h:"Offline billing",ben1p:"Even with the net down, bills keep printing — the counter never stops.",ben2h:"Easy khata recovery",ben2p:"Who owes how much, a reminder in one tap — arguments over.",ben3h:"GST books ready",ben3p:"Correct tax maths and GSTR-ready reports, with export for your CA.",ben4h:"Data only yours",ben4p:"Sales, stock and khata never reach our server.",waSoon:"The WhatsApp number is being added soon — meanwhile open the app and start with the Free plan.",coShop:"Shop name *",coOwner:"Owner name",coPhone:"Mobile / WhatsApp number *",coStore:"Shop type",coTitle:"Checkout",coPay:"Pay now",coBuy:"Buy",coHonestT:"<b>Online payment is coming soon.</b> For now, chat on WhatsApp to get your licence key — after payment, your key is delivered from there.",coDoneT:"<b>Payment done ✓</b> Your licence key has been created — it will be sent to your WhatsApp shortly. Thank you!",coFreeT:"Free plan — open the app and start →",coErrFill:"Fill the shop name and a correct 10-digit mobile number.",mxStoreLine:"Your shop type (picked at the start):",devicesWord:"devices",perMonth:"/month",perYear:"/year",oneTime:"one-time",hameshaFree:"free forever",noExpiry:"no expiry",popular:"MOST POPULAR",
 saveYear:"Save ₹1,989 vs monthly — about 4 months free",mxMore:"See the full list",mxLess:"Close the list",
 perks_free:["All 11 systems","Offline GST billing","Inventory, khata, reports","1 device"],
 perks_pro_month:["Everything in Free","3 devices (counter + phone + TV)","Live kitchen / counter screens","All integrations","WhatsApp support"],
@@ -815,7 +924,7 @@ const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 const RM=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let LANG=localStorage.getItem("spos-lang")||"hinglish";
 let THEME=localStorage.getItem("spos-theme")||"gold";
-let STORE=localStorage.getItem("spos-store")||null;
+let STORE=sessionStorage.getItem("spos-store")||null; /* gate har fresh session me — choice sirf is session ke liye */
 let MXPLAN="pro_year";
 let CAT=null, PCFG=null;
 const T=k=>(I18N[LANG]&&I18N[LANG][k])||I18N.hinglish[k]||k;
@@ -824,24 +933,23 @@ const rgba=(hex,a)=>{const n=parseInt(hex.slice(1),16);return `rgba(${n>>16&255}
 
 /* ---------- config links ---------- */
 $$("[data-app]").forEach(a=>a.href=APP_LINK);
-$$("[data-wa]").forEach(a=>a.href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Namaste! Mujhe SwiftPOS Pro ke baare me jaanna hai."));
+$$("[data-wa]").forEach(a=>{ a.href="#"; a.setAttribute("data-wa-off","1"); }); /* asal WhatsApp wiring V3 script me — panel config ke baad, nakli number kabhi nahi */
 $$(".ticker .track").forEach(t=>{ t.innerHTML+=t.innerHTML; });
 
 /* ---------- gate ---------- */
 function buildGate(){
   $("#gateTiles").innerHTML=Object.keys(STORES).filter(id=>id!=="all").map((id,i)=>{
     const s=STORES[id];
-    return `<button class="gtile" style="--i:${i};--tc:${s.acc}" data-store="${id}"><span class="em ic" style="color:${s.acc}">${ICONS[id]||""}</span><span class="nm">${s.name[LANG]}</span><span class="bar"></span></button>`;
+    return `<button class="gtile" style="--i:${i};--tc:${s.acc}" data-store="${id}" aria-pressed="${STORE===id}"><span class="em ic" style="color:${s.acc}">${ICONS[id]||""}</span><span class="nm">${s.name[LANG]}</span><span class="bar"></span></button>`;
   }).join("");
   $$("#gateTiles .gtile").forEach(b=>b.onclick=()=>chooseStore(b.dataset.store,true));
 }
 function chooseStore(id,fromGate){
-  STORE=id; localStorage.setItem("spos-store",id);
+  STORE=id; sessionStorage.setItem("spos-store",id);
   if(fromGate){ $("#gate").classList.add("hide"); flashGo(); }
   applyStore();
 }
 $("#gateAll").onclick=()=>chooseStore("all",true);
-$("#kismBtn").onclick=()=>{ buildGate(); $("#gate").classList.remove("hide"); window.scrollTo(0,0); };
 function flashGo(){ if(RM)return; const f=$("#flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); }
 
 /* ---------- store theming ---------- */
@@ -852,41 +960,6 @@ function renderProps(id){
     const pos=s.left?`left:${s.left}`:`right:${s.right}`;
     return `<div class="prop ${s.cls}" data-depth="${s.d}" style="top:${s.top};${pos};width:${s.size}px;height:${s.size}px;--fd:${s.fd};--r:${-6+i*3}deg;--r2:${5-i*2}deg;animation-delay:${(-i*1.63).toFixed(2)}s">${PROPS[n]||""}</div>`;
   }).join("");
-}
-function renderMock(id){
-  const m=STORES[id].mock;
-  $("#mockBar").textContent=m.bar;
-  $("#mockChip").textContent=m.chip;
-  const qr=`<div class="qrbox"><svg width="98" height="98" viewBox="0 0 100 100"><g fill="#111"><rect x="4" y="4" width="24" height="24"/><rect x="72" y="4" width="24" height="24"/><rect x="4" y="72" width="24" height="24"/><rect x="11" y="11" width="10" height="10" fill="#fff"/><rect x="79" y="11" width="10" height="10" fill="#fff"/><rect x="11" y="79" width="10" height="10" fill="#fff"/><rect x="40" y="6" width="7" height="7"/><rect x="54" y="13" width="7" height="7"/><rect x="40" y="20" width="7" height="7"/><rect x="6" y="40" width="7" height="7"/><rect x="20" y="47" width="7" height="7"/><rect x="34" y="40" width="7" height="7"/><rect x="47" y="47" width="7" height="7"/><rect x="61" y="40" width="7" height="7"/><rect x="75" y="47" width="7" height="7"/><rect x="88" y="40" width="7" height="7"/><rect x="40" y="61" width="7" height="7"/><rect x="54" y="68" width="7" height="7"/><rect x="68" y="61" width="7" height="7"/><rect x="82" y="68" width="7" height="7"/><rect x="13" y="61" width="7" height="7"/><rect x="27" y="68" width="7" height="7"/><rect x="47" y="82" width="7" height="7"/><rect x="68" y="82" width="7" height="7"/><rect x="88" y="82" width="7" height="7"/><rect x="40" y="34" width="20" height="20" fill="#fff"/><text x="50" y="49" font-size="13" text-anchor="middle" font-weight="800" fill="#111" font-family="sans-serif">₹</text></g></svg></div>`;
-  $("#mockBody").innerHTML=
-    m.rows.map((r,i)=>`<div class="irow" style="--ri:${i}"><div>${r[0]}<div class="q">${r[1]}</div></div><b>${r[2]||""}</b></div>`).join("")+
-    `<div class="totrow"><span>${LANG==="en"?"Total":"Kul Jama"}</span><span id="mockTotal">${m.total}</span></div>`+
-    (m.qr?qr:`<div style="margin:12px 0 4px;border:1px dashed var(--acc);border-radius:12px;padding:11px;color:#c8d2df;font-size:11.5px">${m.note||""}</div>`)+
-    `<div style="text-align:center;color:#9aa7b8;font-size:11px;margin-top:6px">${m.foot}</div>`;
-  $("#mockBtn").textContent=m.btn;
-  animateMock(m);
-  $("#mockCap").textContent=m.cap[LANG];
-}
-let mockTimer=null;
-function animateMock(m){
-  if(mockTimer){clearInterval(mockTimer);mockTimer=null;}
-  const totalEl=$("#mockTotal"); if(!totalEl)return;
-  const digits=(m.total||"").replace(/[^0-9]/g,"");
-  const target=digits?parseInt(digits,10):0;
-  const fmt=v=>"₹"+Math.round(v).toLocaleString("en-IN");
-  function cycle(){
-    const body=$("#mockBody"); if(!body)return;
-    body.querySelectorAll(".irow").forEach(r=>{ r.style.animation="none"; void r.offsetWidth; r.style.animation=""; });
-    if(RM||!target){ totalEl.textContent=m.total; return; }
-    const t0=performance.now();
-    (function step(ts){ const p=Math.min((ts-t0)/1000,1); totalEl.textContent=fmt(target*(1-Math.pow(1-p,3))); if(p<1)requestAnimationFrame(step); else totalEl.textContent=m.total; })(t0);
-  }
-  cycle();
-  if(!RM)mockTimer=setInterval(cycle,7200);
-}
-function chipRow(el,ids,active,cb){
-  el.innerHTML=ids.map(id=>`<button class="chipbtn ${id===active?"on":""}" data-id="${id}">${ICONS[id]||""} ${SName(id)}</button>`).join("");
-  el.querySelectorAll(".chipbtn").forEach(b=>b.onclick=()=>cb(b.dataset.id));
 }
 function applyStore(){
   const id=STORE||"all", s=STORES[id], r=document.documentElement.style;
@@ -899,9 +972,8 @@ function applyStore(){
   if(layer&&!RM){ layer.style.opacity="0"; setTimeout(()=>{ renderProps(id); layer.style.opacity="1"; },240); }
   else renderProps(id);
   $("#heroTitle").innerHTML=s.hero[LANG];
+  if(window.__spanify)window.__spanify($("#heroTitle"));
   $("#heroSub").textContent=s.sub[LANG];
-  renderMock(id);
-  chipRow($("#storeChips"),["all",...Object.keys(STORES).filter(x=>x!=="all")],id,x=>chooseStore(x,false)||flashGo());
   renderSysGrid();
   if(CAT)renderFeatures();
   if(CAT&&PCFG)renderMatrix();
@@ -909,9 +981,8 @@ function applyStore(){
 }
 function renderSysGrid(){
   $("#sysGrid").innerHTML=Object.keys(STORES).filter(id=>id!=="all").map(id=>{const s=STORES[id];
-    return `<div class="card reveal in" data-store="${id}" style="cursor:pointer;${STORE===id?`border-color:${s.acc};box-shadow:0 0 0 1px ${s.acc} inset`:""}"><span class="emoji ic" style="color:${s.acc}">${ICONS[id]||""}</span><h3>${s.name[LANG]}</h3><p>${s.desc[LANG]}</p></div>`;
+    return `<div class="card reveal in" data-store="${id}" style="${STORE===id?`border-color:${s.acc};box-shadow:0 0 0 1px ${s.acc} inset`:""}"><span class="emoji ic" style="color:${s.acc}">${ICONS[id]||""}</span><h3>${s.name[LANG]}</h3><p>${s.desc[LANG]}</p></div>`;
   }).join("");
-  $$("#sysGrid .card").forEach(c=>c.onclick=()=>{ chooseStore(c.dataset.store,false); flashGo(); window.scrollTo({top:0,behavior:RM?"auto":"smooth"}); });
 }
 
 /* ---------- language / theme ---------- */
@@ -920,8 +991,9 @@ function applyLang(){
   $$("[data-i18n]").forEach(el=>{ const v=T(el.dataset.i18n); if(typeof v==="string")el.textContent=v; });
   $("#heroPill").textContent=T("heroPill");
   $("#trustTxt").innerHTML=T("trustHtml");
+  const mc=$("#mockCap"); if(mc)mc.textContent=T("capHero");
   $("#langSel").value=LANG;
-  const faq=(arr,el)=>{ el.innerHTML=arr.map(x=>`<div class="q reveal in"><b>${x[0]}</b><p>${x[1]}</p></div>`).join(""); };
+  const faq=(arr,el)=>{ el.innerHTML=arr.map(x=>`<div class="q reveal in"><button class="qh" aria-expanded="false">${x[0]}<span class="arw">▾</span></button><div class="qa"><p>${x[1]}</p></div></div>`).join(""); el.querySelectorAll(".qh").forEach(b=>b.onclick=()=>{ const q=b.parentElement, open=q.classList.toggle("open"); b.setAttribute("aria-expanded",String(open)); const qa=q.querySelector(".qa"); qa.style.maxHeight=open?qa.scrollHeight+"px":"0px"; }); };
   faq(T("licFaq"),$("#licFaq")); faq(T("genFaq"),$("#genFaq"));
   buildGate();
   if(STORE||true)applyStore();
@@ -966,8 +1038,7 @@ function renderFeatures(){
   });
 }
 function renderMatrix(){
-  const ids=["all",...Object.keys(STORES).filter(x=>x!=="all")];
-  chipRow($("#mxStores"),ids,STORE||"all",x=>{ chooseStore(x,false); flashGo(); });
+  const mxn=$("#mxStoreName"); if(mxn)mxn.textContent=SName(STORE||"all");
   const plans=PCFG.plans.filter(p=>p.active&&p.audience==="public");
   if(!plans.find(p=>p.id===MXPLAN))MXPLAN=plans[0]&&plans[0].id;
   $("#mxPlans").innerHTML=plans.map(p=>`<button class="chipbtn ${p.id===MXPLAN?"on":""}" data-plan="${p.id}">${p.name[LANG]||p.name.hinglish}</button>`).join("");
@@ -1005,7 +1076,7 @@ function renderPricing(){
       <span class="per">${p.price===0||p.lifetime?per+" · ":""}${p.devices} ${T("devicesWord")}</span>
       ${p.id==="pro_year"?`<span class="save">${T("saveYear")}</span>`:""}
       <ul>${(Array.isArray(perks)?perks:[`${p.devices} ${T("devicesWord")}`]).map(x=>`<li>${x}</li>`).join("")}</ul>
-      <a class="btn ${p.id==="pro_year"?"btn-p":"btn-s"}" href="${PAYMENT_LINKS[p.id]||"#buy"}">${p.name[LANG]||p.name.hinglish}</a>
+      <button class="btn ${p.id==="pro_year"?"btn-p":"btn-s"}" data-buy="${p.id}">${p.name[LANG]||p.name.hinglish} · ${T("coBuy")}</button>
     </div>`;
   }).join("");
 }
@@ -1038,8 +1109,8 @@ function observeReveals(){
 }
 (function counters(){
   const cs=$$(".count");
-  function run(el){ const to=+el.dataset.to; if(RM){el.textContent=to;return;}
-    let t0=null; (function step(ts){ if(!t0)t0=ts; const p=Math.min((ts-t0)/1100,1); el.textContent=Math.round(to*(1-Math.pow(1-p,3))); if(p<1)requestAnimationFrame(step); })(performance.now()); }
+  function run(el){ const to=Math.max(0,parseInt(el.dataset.to,10)||0); el.textContent="0"; if(RM){el.textContent=to.toLocaleString("en-IN");return;}
+    let t0=null; (function step(ts){ if(!t0)t0=ts; const p=Math.min(Math.max((ts-t0)/1100,0),1); const v=Math.round(to*(1-Math.pow(1-p,3))); el.textContent=Math.min(Math.max(v,0),to).toLocaleString("en-IN"); if(p<1)requestAnimationFrame(step); else el.textContent=to.toLocaleString("en-IN"); })(performance.now()); }
   if(!("IntersectionObserver" in window)){ cs.forEach(run); return; }
   const io=new IntersectionObserver(es=>{es.forEach(en=>{ if(en.isIntersecting){ run(en.target); io.unobserve(en.target);} })},{threshold:.5});
   cs.forEach(c=>io.observe(c));
@@ -1071,6 +1142,227 @@ Promise.all([
   renderFeatures(); renderMatrix(); renderPricing(); observeReveals();
 }).catch(()=>{ const el=$("#featLoading"); if(el)el.textContent="—"; });
 observeReveals();
+</script>
+<script>
+/* ================= V3: demo + checkout + public-config + motion ================= */
+(function(){
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const RM3=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- WhatsApp: imaandaar wiring (nakli number kabhi nahi) ---------- */
+function waValid(){ return /^\d{11,15}$/.test(WA_NUMBER||""); }
+window.__applyWa=function(){
+  const ok=waValid();
+  $$("[data-wa]").forEach(a=>{
+    if(ok){ a.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("Namaste! Mujhe SwiftPOS Pro ke baare me jaanna hai."); a.removeAttribute("data-wa-off"); }
+    else { a.href="#"; a.setAttribute("data-wa-off","1"); }
+  });
+  const n=$("#waSoon"); if(n){ n.hidden=ok; if(!ok)n.textContent=T("waSoon"); }
+};
+document.addEventListener("click",e=>{
+  const a=e.target.closest?e.target.closest("[data-wa-off]"):null;
+  if(!a)return; e.preventDefault(); alert(T("waSoon"));
+});
+__applyWa();
+
+/* ---------- scroll progress (store accent me) ---------- */
+const pbar=$("#pbar");
+if(pbar){
+  if(RM3){ pbar.style.display="none"; }
+  else { let tk=false;
+    window.addEventListener("scroll",()=>{ if(tk)return; tk=true; requestAnimationFrame(()=>{ const h=document.documentElement; const max=h.scrollHeight-h.clientHeight; pbar.style.transform="scaleX("+(max>0?Math.min(h.scrollTop/max,1):0)+")"; tk=false; }); },{passive:true});
+  }
+}
+
+/* ---------- kinetic hero headline ---------- */
+window.__spanify=function(el){
+  if(RM3||!el)return;
+  let wi=0;
+  const walk=n=>{ [...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){
+      const frag=document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(w=>{
+        if(!w)return;
+        if(/^\s+$/.test(w))frag.appendChild(document.createTextNode(" "));
+        else { const s=document.createElement("span"); s.className="w"; s.style.setProperty("--wi",wi++); s.textContent=w; frag.appendChild(s); }
+      });
+      n.replaceChild(frag,c);
+    } else if(c.nodeType===1)walk(c);
+  }); };
+  walk(el);
+};
+if($("#heroTitle"))__spanify($("#heroTitle"));
+
+/* ---------- gate: props ki barish ---------- */
+window.__gateRain=function(){
+  const g=$("#gateRain"); if(!g||RM3||g.childElementCount)return;
+  const names=["coin","qr","receipt","note","scale"];
+  let html="";
+  for(let i=0;i<14;i++){
+    const sz=22+(i%4)*9;
+    html+='<div class="drop" style="left:'+((i*7.3+3)%94)+'%;width:'+sz+'px;height:'+sz+'px;animation-duration:'+(8+(i%5)*1.7)+'s;animation-delay:'+(-i*1.31)+'s">'+(PROPS[names[i%names.length]]||"")+'</div>';
+  }
+  g.innerHTML=html;
+};
+__gateRain();
+
+/* ---------- calm zones: pricing/FAQ ke upar props shaant ---------- */
+if("IntersectionObserver" in window){
+  const layer=$("#propsLayer"), calmSet=new Set();
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting)calmSet.add(e.target.id); else calmSet.delete(e.target.id); });
+    if(layer)layer.classList.toggle("dim",calmSet.size>0);
+  },{threshold:.1});
+  ["secPricing","secFaq"].forEach(id=>{ const el=document.getElementById(id); if(el)io.observe(el); });
+}
+
+/* ---------- LIVE DEMO: scan -> items -> hisaab -> QR -> PAID -> loop ----------
+   Demo items se total COMPUTE hota hai — bill, QR amount, PAID sab ek hi number. */
+const DEMO_ITEMS=[
+  {n:"Aata 10kg",q:"× 1 · ₹420",amt:420},
+  {n:"Doodh 1L",q:"× 2 · ₹63",amt:126},
+  {n:"Cheeni 1kg",q:"× 1 · ₹45",amt:45},
+  {n:"Surf Excel 1kg",q:"× 1 · ₹118",amt:118}
+];
+const DEMO_GST=44; /* upar ke (GST-shamil) rates me chhupa GST: 20 + 6 + 0 + 18 = 44 */
+const DEMO_TOTAL=DEMO_ITEMS.reduce((s,x)=>s+x.amt,0); /* 709 */
+const QR_SVG='<svg width="76" height="76" viewBox="0 0 100 100"><g fill="#111"><rect x="4" y="4" width="24" height="24"/><rect x="72" y="4" width="24" height="24"/><rect x="4" y="72" width="24" height="24"/><rect x="11" y="11" width="10" height="10" fill="#fff"/><rect x="79" y="11" width="10" height="10" fill="#fff"/><rect x="11" y="79" width="10" height="10" fill="#fff"/><rect x="40" y="6" width="7" height="7"/><rect x="54" y="13" width="7" height="7"/><rect x="40" y="20" width="7" height="7"/><rect x="6" y="40" width="7" height="7"/><rect x="20" y="47" width="7" height="7"/><rect x="34" y="40" width="7" height="7"/><rect x="47" y="47" width="7" height="7"/><rect x="61" y="40" width="7" height="7"/><rect x="75" y="47" width="7" height="7"/><rect x="88" y="40" width="7" height="7"/><rect x="40" y="61" width="7" height="7"/><rect x="54" y="68" width="7" height="7"/><rect x="68" y="61" width="7" height="7"/><rect x="82" y="68" width="7" height="7"/><rect x="13" y="61" width="7" height="7"/><rect x="27" y="68" width="7" height="7"/><rect x="47" y="82" width="7" height="7"/><rect x="68" y="82" width="7" height="7"/><rect x="88" y="82" width="7" height="7"/><rect x="40" y="34" width="20" height="20" fill="#fff"/><text x="50" y="49" font-size="13" text-anchor="middle" font-weight="800" fill="#111" font-family="sans-serif">₹</text></g></svg>';
+let demoTimers=[], demoUserPaused=false, demoVisible=false;
+function demoClear(){ demoTimers.forEach(t=>clearTimeout(t)); demoTimers=[]; }
+function demoLater(fn,ms){ demoTimers.push(setTimeout(fn,ms)); }
+function demoRender(fin){
+  const b=$("#demoBody"); if(!b)return;
+  const paid=$("#demoPaid"); if(paid)paid.style.display="none";
+  b.innerHTML='<div class="demoScan" id="demoScan" style="display:none"></div>'+
+    DEMO_ITEMS.map(r=>'<div class="irow demo-row" style="opacity:'+(fin?1:0)+'"><div>'+r.n+'<div class="q">'+r.q+'</div></div><b>₹'+r.amt+'</b></div>').join("")+
+    '<div class="totrow" id="demoTot" style="opacity:'+(fin?1:0)+'"><span>'+(LANG==="en"?"Total":"Kul Jama")+'</span><span id="demoTotal">₹'+(fin?DEMO_TOTAL:0)+'</span></div>'+
+    '<div id="demoGst" style="opacity:'+(fin?1:0)+';text-align:right;color:#9aa7b8;font-size:11px">'+(LANG==="en"?"incl. GST":"isme GST shamil")+' ₹'+DEMO_GST+'</div>'+
+    '<div class="qrbox" id="demoQr" style="opacity:'+(fin?1:0)+';width:94px;height:94px">'+QR_SVG+'</div>'+
+    '<div id="demoFoot" style="opacity:'+(fin?1:0)+';text-align:center;color:#9aa7b8;font-size:11px;margin-top:5px">UPI se <b style="color:#fff">₹'+DEMO_TOTAL+'</b> lene ke liye QR scan karo</div>';
+}
+function demoPlay(){
+  if(RM3){ demoRender(true); return; }
+  if(!$("#demoBody"))return;
+  demoClear(); demoRender(false);
+  const rows=$$("#demoBody .demo-row"), scan=$("#demoScan");
+  if(scan){ scan.style.display="block"; requestAnimationFrame(()=>{ scan.style.transition="top 2.4s linear"; scan.style.top="104%"; }); demoLater(()=>{ scan.style.display="none"; },2500); }
+  rows.forEach((r,i)=>demoLater(()=>{ r.style.transition="opacity .4s ease"; r.style.opacity="1"; },450+i*600));
+  const totAt=450+DEMO_ITEMS.length*600;
+  demoLater(()=>{
+    const tot=$("#demoTot"); if(tot){ tot.style.transition="opacity .4s ease"; tot.style.opacity="1"; }
+    const el=$("#demoTotal"); if(!el)return;
+    const t0=performance.now();
+    (function step(ts){ const p=Math.min((ts-t0)/900,1); el.textContent="₹"+Math.max(0,Math.round(DEMO_TOTAL*(1-Math.pow(1-p,3)))); if(p<1)requestAnimationFrame(step); else el.textContent="₹"+DEMO_TOTAL; })(t0);
+  },totAt);
+  demoLater(()=>{ const g=$("#demoGst"); if(g){ g.style.transition="opacity .4s ease"; g.style.opacity="1"; } },totAt+600);
+  demoLater(()=>{ const q=$("#demoQr"); if(q){ q.style.transition="opacity .4s ease"; q.style.opacity="1"; } const f=$("#demoFoot"); if(f){ f.style.transition="opacity .4s ease"; f.style.opacity="1"; } },totAt+1100);
+  demoLater(()=>{ const p=$("#demoPaid"); if(p)p.style.display="flex"; },totAt+1900);
+  demoLater(()=>{ if(demoVisible&&!demoUserPaused)demoPlay(); },totAt+5200);
+}
+const demoSec=$("#demoPhone");
+if(demoSec){
+  if(RM3){ demoRender(true); const pb=$("#demoPause"), rb=$("#demoReplay"); if(pb)pb.style.display="none"; if(rb)rb.style.display="none"; }
+  else if("IntersectionObserver" in window){
+    new IntersectionObserver(es=>{ es.forEach(e=>{ demoVisible=e.isIntersecting; if(demoVisible&&!demoUserPaused)demoPlay(); else if(!demoVisible)demoClear(); }); },{threshold:.25}).observe(demoSec);
+  } else { demoVisible=true; demoPlay(); }
+  const pb=$("#demoPause");
+  if(pb)pb.onclick=()=>{ demoUserPaused=!demoUserPaused; if(demoUserPaused){ demoClear(); pb.textContent=T("demoResume"); } else { pb.textContent=T("demoPause"); if(demoVisible)demoPlay(); } };
+  const rb=$("#demoReplay");
+  if(rb)rb.onclick=()=>{ demoUserPaused=false; const p2=$("#demoPause"); if(p2)p2.textContent=T("demoPause"); demoVisible=true; demoPlay(); };
+}
+
+/* ---------- CHECKOUT: plan -> form -> Razorpay (ya imaandaar note) ---------- */
+let CO_PLAN=null, RZP_KEY=RAZORPAY_KEY_ID||"";
+function coPlans(){ return PCFG?PCFG.plans.filter(p=>p.active&&p.audience==="public"):[]; }
+window.__checkout=function(planId){
+  CO_PLAN=coPlans().find(p=>p.id===planId)||coPlans()[0]; if(!CO_PLAN)return;
+  $("#coModal").classList.add("open");
+  $("#coTitle").textContent=T("coTitle")+" · "+(CO_PLAN.name[LANG]||CO_PLAN.name.hinglish);
+  const price=effPrice(CO_PLAN); const amt=price!=null?price:CO_PLAN.price;
+  $("#coPlanLine").textContent=(CO_PLAN.name[LANG]||CO_PLAN.name.hinglish)+" · ₹"+amt.toLocaleString("en-IN")+(CO_PLAN.durationDays===30?T("perMonth"):CO_PLAN.durationDays===365?T("perYear"):CO_PLAN.lifetime?(" · "+T("oneTime")):"")+" · "+CO_PLAN.devices+" "+T("devicesWord");
+  const st=STORE||"all", sel=$("#coStoreSel"), fixed=$("#coStoreFixed");
+  if(st==="all"){ fixed.style.display="none"; sel.style.display="block"; sel.innerHTML=Object.keys(STORES).filter(x=>x!=="all").map(id=>'<option value="'+id+'">'+STORES[id].name[LANG]+"</option>").join(""); }
+  else { sel.style.display="none"; fixed.style.display="block"; $("#coStoreName").textContent=STORES[st].name[LANG]; }
+  $("#coDone").style.display="none"; $("#coErr").style.display="none";
+  const honest=$("#coHonest"), pay=$("#coPay");
+  if(CO_PLAN.price===0){ honest.style.display="none"; pay.style.display="block"; pay.textContent=T("coFreeT"); }
+  else if(!RZP_KEY){
+    pay.style.display="none"; honest.style.display="block";
+    honest.innerHTML=T("coHonestT")+(waValid()
+      ? ' <a class="btn btn-wa" href="https://wa.me/'+WA_NUMBER+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:9px">'+T("ctaWa")+"</a>"
+      : ' <div style="margin-top:8px;font-size:13px">'+T("waSoon")+"</div>");
+  }
+  else { pay.style.display="block"; honest.style.display="none"; pay.textContent=T("coPay")+" · ₹"+amt.toLocaleString("en-IN"); }
+  setTimeout(()=>{ const f=$("#coShop"); if(f)f.focus(); },90);
+};
+function coClose(){ $("#coModal").classList.remove("open"); }
+$("#coX").onclick=coClose; $("#coBk").onclick=coClose;
+document.addEventListener("keydown",e=>{ if(e.key==="Escape")coClose(); });
+document.addEventListener("click",e=>{
+  const b=e.target.closest?e.target.closest("[data-buy]"):null;
+  if(b)__checkout(b.dataset.buy);
+});
+$("#coPay").onclick=function(){
+  if(!CO_PLAN)return;
+  if(CO_PLAN.price===0){ window.location.href=APP_LINK; return; }
+  const shop=$("#coShop").value.trim(), phone=$("#coPhone").value.trim(), owner=$("#coOwner").value.trim();
+  const err=$("#coErr");
+  const st=(STORE&&STORE!=="all")?STORE:$("#coStoreSel").value;
+  if(!shop||phone.replace(/\D/g,"").length<10){ err.textContent=T("coErrFill"); err.style.display="block"; return; }
+  err.style.display="none";
+  if(!RZP_KEY)return; /* honest box pehle se dikh raha hai */
+  const price=effPrice(CO_PLAN); const amt=(price!=null?price:CO_PLAN.price);
+  const openRzp=()=>{
+    const rzp=new window.Razorpay({
+      key:RZP_KEY, amount:amt*100, currency:"INR", name:"SwiftPOS Pro",
+      description:(CO_PLAN.name.en||CO_PLAN.id)+" · "+shop,
+      prefill:{ name:owner, contact:phone },
+      notes:{ plan:CO_PLAN.id, store:st, shop:shop, phone:phone },
+      theme:{ color:"#f5c542" },
+      handler:function(){ const d=$("#coDone"); d.style.display="block"; d.innerHTML=T("coDoneT"); $("#coPay").style.display="none"; }
+    });
+    rzp.open();
+  };
+  if(window.Razorpay)openRzp();
+  else { const s=document.createElement("script"); s.src="https://checkout.razorpay.com/v1/checkout.js"; s.onload=openRzp; s.onerror=()=>{ err.textContent="Payment page khul nahi paya — net check karke dobara try karo."; err.style.display="block"; }; document.head.appendChild(s); }
+};
+
+/* ---------- PUBLIC CONFIG: panel (Landing Manager) se live settings ----------
+   LICENCE_API set ho tabhi fetch hota hai. Na mile / fail ho to page apne static
+   plan-config.json + static content se chalta rehta hai (fallback). */
+if(LICENCE_API){
+  fetch(LICENCE_API.replace(/\/$/,"")+"/api/public-config").then(r=>r.json()).then(cfg=>{
+    if(cfg.whatsapp){ WA_NUMBER=String(cfg.whatsapp); __applyWa(); }
+    if(cfg.razorpayKeyId)RZP_KEY=cfg.razorpayKeyId;
+    const ann=(cfg.announcement||{})[LANG]||(cfg.announcement||{}).hinglish||"";
+    if(ann){ const b=$("#annbar"); if(b){ b.textContent=ann; b.classList.add("show"); } }
+    if(cfg.sections){
+      const map={pricing:"secPricing",matrix:"secMatrix",faq:"secFaq",screens:"screensSec"};
+      Object.keys(map).forEach(k=>{ const el=document.getElementById(map[k]); if(el&&cfg.sections[k]===false)el.style.display="none"; });
+    }
+    if(cfg.heroOverrides){
+      let changed=false;
+      Object.keys(cfg.heroOverrides).forEach(id=>{ const h=cfg.heroOverrides[id]; if(STORES[id]&&h&&(h[LANG]||h.hinglish)){ STORES[id].hero[LANG]=h[LANG]||h.hinglish; changed=true; } });
+      if(changed)applyStore();
+    }
+    if(Array.isArray(cfg.plans)&&cfg.plans.length&&PCFG){
+      PCFG=Object.assign({},PCFG,{plans:cfg.plans.map(p=>Object.assign({active:true,audience:"public"},p))});
+      renderPricing(); renderMatrix();
+    }
+  }).catch(()=>{});
+}
+
+/* ---------- language badle to V3 texts bhi badlo ---------- */
+window.__v3Lang=function(){
+  const pb=$("#demoPause"); if(pb&&!demoUserPaused)pb.textContent=T("demoPause");
+  const rb=$("#demoReplay"); if(rb)rb.textContent=T("demoReplay");
+  __applyWa();
+  if(RM3)demoRender(true); else if(demoVisible&&!demoUserPaused)demoPlay();
+};
+const _applyLangV3=applyLang;
+applyLang=function(){ _applyLangV3(); window.__v3Lang(); };
+})();
 </script>
 </body>
 </html>

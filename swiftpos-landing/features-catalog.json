@@ -423,8 +423,8 @@
     "en": "Own database, sync & error doctor"
    },
    "brief": {
-    "hi": "Apna Supabase/Firebase jodo — data tumhara, sync khud, galti khud sudharne wala doctor.",
-    "hinglish": "Apna Supabase/Firebase jodo — data tumhara, sync khud, galti khud sudharne wala doctor.",
+    "hi": "Apna Supabase/Firebase jodo — data aapka, sync khud, galti khud sudharne wala doctor.",
+    "hinglish": "Apna Supabase/Firebase jodo — data aapka, sync khud, galti khud sudharne wala doctor.",
     "en": "Connect your own Supabase/Firebase — your data, auto sync, self-healing error doctor."
    },
    "count": 13
@@ -1779,7 +1779,7 @@
     "en": "Coupon engine"
    },
    "brief": {
-    "hi": "Flat ya % chhoot, kam-se-kam bill, zyada-se-zyada cap aur expiry — offer tumhare niyam se.",
+    "hi": "Flat ya % chhoot, kam-se-kam bill, zyada-se-zyada cap aur expiry — offer aapke niyam se.",
     "hinglish": "Flat/% discount, min bill, max cap, expiry — offer aapke rules se chalega.",
     "en": "Flat or % coupons with min-bill, caps, usage limits and expiry — your rules."
    }

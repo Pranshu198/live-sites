@@ -1,12 +1,12 @@
 /* SwiftPOS Pro service worker — ultra offline-first shell caching with background refresh.
- * VERSION har build par vite plugin se badalta hai (2026-12-03-0019 →
+ * VERSION har build par vite plugin se badalta hai (2026-12-03-0032 →
  * build stamp). Isi badlav se browser naya worker pehchanta hai.
  * NIYAM: naya worker khud laagu NAHI hota — wo "waiting" me rukta hai
  * jab tak dukaan-daar "Abhi update karo" na dabaye (billing ke beech
  * zabardasti reload kabhi nahi). Update sirf program files badalta
  * hai; IndexedDB/localStorage wala dukaan ka data isse kabhi nahi
  * udta — cache sirf app ki files ka hai. */
-const VERSION = 'swiftpos-2026-12-03-0019';
+const VERSION = 'swiftpos-2026-12-03-0032';
 const CORE = [
   './',
   './index.html',

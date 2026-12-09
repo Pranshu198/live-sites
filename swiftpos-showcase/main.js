@@ -122,6 +122,200 @@
     });
   });
 
+  /* ================= V3 : billing flow SVG ================= */
+  var flowState = null;
+  function setFlowText(g, sel, pos, anchor) {
+    var t = g.querySelector(sel);
+    if (t) { t.setAttribute('x', pos[0]); t.setAttribute('y', pos[1]); t.setAttribute('text-anchor', anchor); }
+  }
+  function layoutFlow() {
+    var svg = document.getElementById('flowSvg');
+    if (!svg) return null;
+    var narrow = window.innerWidth < 700;
+    var path = document.getElementById('flowPath');
+    var base = document.getElementById('flowBase');
+    var nodes = svg.querySelectorAll('.flow-node');
+    var cfg = narrow ? {
+      vb: '0 0 400 760',
+      d: 'M110,80 C195,150 25,200 110,270 C195,340 25,390 110,460 C195,530 25,580 110,650',
+      pts: [[110, 80], [110, 270], [110, 460], [110, 650]],
+      n: [86, -26], t: [86, 2], s: [86, 28], anchor: 'start'
+    } : {
+      vb: '0 0 1200 320',
+      d: 'M110,140 C220,60 330,220 437,140 C545,60 655,220 763,140 C870,60 980,220 1090,140',
+      pts: [[110, 140], [437, 140], [763, 140], [1090, 140]],
+      n: [0, -76], t: [0, 98], s: [0, 124], anchor: 'middle'
+    };
+    svg.setAttribute('viewBox', cfg.vb);
+    path.setAttribute('d', cfg.d);
+    if (base) base.setAttribute('d', cfg.d);
+    nodes.forEach(function (g, i) {
+      g.setAttribute('transform', 'translate(' + cfg.pts[i][0] + ',' + cfg.pts[i][1] + ')');
+      setFlowText(g, '.fn-n', cfg.n, cfg.anchor);
+      setFlowText(g, '.fn-t', cfg.t, cfg.anchor);
+      setFlowText(g, '.fn-s', cfg.s, cfg.anchor);
+    });
+    flowState = { path: path, len: path.getTotalLength(), th: [0.01, 0.34, 0.67, 0.99], nodes: nodes, pulse: document.getElementById('flowPulse') };
+    return flowState;
+  }
+  function flowProgress(p) {
+    if (!flowState) return;
+    var fs = flowState;
+    fs.path.style.strokeDashoffset = String(fs.len * (1 - p));
+    fs.nodes.forEach(function (g, i) { g.classList.toggle('lit', p >= fs.th[i]); });
+    if (fs.pulse) {
+      if (p > 0.005 && p < 0.995) {
+        var pt = fs.path.getPointAtLength(fs.len * p);
+        fs.pulse.setAttribute('cx', pt.x); fs.pulse.setAttribute('cy', pt.y);
+        fs.pulse.setAttribute('opacity', '1');
+      } else fs.pulse.setAttribute('opacity', '0');
+    }
+  }
+  var flowMode = null, flowRaf = null;
+  function initFlowChart(mode) {
+    var fs = layoutFlow();
+    var line = document.getElementById('chartLine');
+    var area = document.getElementById('chartArea');
+    var dots = document.querySelectorAll('#chartDots .chart-dot');
+    if (reduceMotion) {
+      if (fs) fs.nodes.forEach(function (g) { g.classList.add('lit'); });
+      return;
+    }
+    if (fs) { fs.path.style.strokeDasharray = String(fs.len); fs.path.style.strokeDashoffset = String(fs.len); }
+    var chartLen = 0;
+    if (line) { chartLen = line.getTotalLength(); line.style.strokeDasharray = String(chartLen); line.style.strokeDashoffset = String(chartLen); }
+    if (area) area.style.opacity = '0';
+    dots.forEach(function (d) { d.style.opacity = '0'; });
+    flowMode = mode;
+    if (mode === 'full' && hasGsap && typeof window.ScrollTrigger !== 'undefined') {
+      var gsapF = window.gsap;
+      var fo = { p: 0 };
+      gsapF.to(fo, {
+        p: 1, ease: 'none',
+        scrollTrigger: { trigger: '#billflow', start: 'top 78%', end: 'center 42%', scrub: 0.5 },
+        onUpdate: function () { flowProgress(fo.p); }
+      });
+      if (line) {
+        var co = { p: 0 };
+        gsapF.to(co, {
+          p: 1, ease: 'power2.out',
+          scrollTrigger: { trigger: '.chart-card', start: 'top 85%' },
+          onUpdate: function () {
+            line.style.strokeDashoffset = String(chartLen * (1 - co.p));
+            if (area) area.style.opacity = String(co.p * 1);
+            dots.forEach(function (d, i) { d.style.opacity = co.p >= (i + 1) / dots.length ? '1' : '0'; });
+          }
+        });
+      }
+    } else {
+      // LITE: dikhte hi CSS-transition se chalao
+      var fio = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting) return;
+        fio.disconnect();
+        if (fs) {
+          fs.path.style.transition = 'stroke-dashoffset 2.4s cubic-bezier(.4,0,.2,1)';
+          var t0 = null;
+          if (flowRaf) cancelAnimationFrame(flowRaf);
+          (function step(ts) {
+            if (!t0) t0 = ts;
+            var p = Math.min((ts - t0) / 2400, 1);
+            fs.path.style.strokeDashoffset = String(fs.len * (1 - p));
+            fs.nodes.forEach(function (g, i) { g.classList.toggle('lit', p >= fs.th[i]); });
+            if (fs.pulse) {
+              if (p > 0.005 && p < 0.995) { var pt = fs.path.getPointAtLength(fs.len * p); fs.pulse.setAttribute('cx', pt.x); fs.pulse.setAttribute('cy', pt.y); fs.pulse.setAttribute('opacity', '1'); }
+              else fs.pulse.setAttribute('opacity', '0');
+            }
+            if (p < 1) flowRaf = requestAnimationFrame(step);
+          })(performance.now());
+        }
+      }, { threshold: 0.3 });
+      var bf = document.getElementById('billflow');
+      if (bf && fs) fio.observe(bf);
+      var cio2 = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting) return;
+        cio2.disconnect();
+        if (line) {
+          line.style.transition = 'stroke-dashoffset 1.7s cubic-bezier(.4,0,.2,1)';
+          line.style.strokeDashoffset = '0';
+          if (area) { area.style.transition = 'opacity 1.2s ease .35s'; area.style.opacity = '1'; }
+          dots.forEach(function (d, i) { d.style.transition = 'opacity .4s ease ' + (0.25 + i * 0.18) + 's'; d.style.opacity = '1'; });
+        }
+      }, { threshold: 0.35 });
+      var cc = document.querySelector('.chart-card');
+      if (cc && line) cio2.observe(cc);
+    }
+    // resize par layout badle to dobara set karo (mode change par hi)
+    var lastNarrow = window.innerWidth < 700, rto = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(rto);
+      rto = setTimeout(function () {
+        var n = window.innerWidth < 700;
+        if (n === lastNarrow) return;
+        lastNarrow = n;
+        var keep = flowState ? 1 - (parseFloat(flowState.path.style.strokeDashoffset || flowState.len) / flowState.len) : 0;
+        layoutFlow();
+        if (flowState) {
+          flowState.path.style.strokeDasharray = String(flowState.len);
+          flowProgress(keep || 0);
+        }
+      }, 220);
+    });
+  }
+
+  /* ================= V3 : code section network canvas ================= */
+  function initNetCanvas() {
+    var cv = document.getElementById('netCanvas');
+    if (!cv || reduceMotion) return;
+    if (cores <= 2 || mem <= 2) return; // bahut kamzor device par hi band
+    var ctx = cv.getContext('2d');
+    var W, H, pts = [], visible = false;
+    function size() {
+      var r = cv.parentElement.getBoundingClientRect();
+      W = cv.width = Math.floor(r.width); H = cv.height = Math.floor(r.height);
+      var n = Math.min(Math.floor(W * H / 30000), 46);
+      pts = [];
+      for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3 });
+    }
+    size();
+    window.addEventListener('resize', size);
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(cv);
+    (function draw() {
+      requestAnimationFrame(draw);
+      if (!visible || document.hidden) return;
+      ctx.clearRect(0, 0, W, H);
+      var i, j, a, b, dx, dy, d;
+      for (i = 0; i < pts.length; i++) {
+        a = pts[i];
+        a.x += a.vx; a.y += a.vy;
+        if (a.x < 0 || a.x > W) a.vx *= -1;
+        if (a.y < 0 || a.y > H) a.vy *= -1;
+        for (j = i + 1; j < pts.length; j++) {
+          b = pts[j]; dx = a.x - b.x; dy = a.y - b.y; d = dx * dx + dy * dy;
+          if (d < 16900) {
+            ctx.strokeStyle = 'rgba(56,189,248,' + (0.14 * (1 - d / 16900)) + ')';
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+      }
+      ctx.fillStyle = 'rgba(52,211,153,.55)';
+      pts.forEach(function (p) { ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, 6.283); ctx.fill(); });
+    })();
+  }
+
+  /* ================= V3 : 3D loader (gate + dynamic import) ================= */
+  function init3DLoader() {
+    if (reduceMotion) return;
+    var strong = finePointer || (cores >= 6 && mem >= 4);
+    try { if (new URLSearchParams(location.search).has('3d')) strong = true; } catch (e) {}
+    if (!strong) return;
+    try {
+      var c = document.createElement('canvas');
+      if (!(c.getContext('webgl2') || c.getContext('webgl'))) return;
+    } catch (e) { return; }
+    import('./scene3d.js').then(function (m) { m.init3D(); }).catch(function () {});
+  }
+
   /* ================= PRELOADER V2 — slow + smooth + bounce ================= */
   var GREETINGS = ['Namaste', 'Vanakkam', 'Sat Sri Akal', 'Namaskaram', 'Bonjour', 'Hola', 'Hello'];
   var PER = 980; // har greeting ~0.98s — padhne layak
@@ -227,6 +421,9 @@
     initHorizontalLite();
     initStepsLite();
     initTiltCursor(false);
+    initFlowChart('lite');
+    initNetCanvas();
+    init3DLoader();
     return;
   }
 
@@ -304,6 +501,9 @@
     });
   }
   initHeroCanvas();
+  initFlowChart('full');
+  initNetCanvas();
+  init3DLoader();
 
   /* ---------- pinned horizontal #1 : headings + marker ---------- */
   var hCards = document.querySelectorAll('#hTrack .h-card');
@@ -406,6 +606,8 @@
   }
 
   function initStepsLite() {
+    var pinEl = document.getElementById('stepsPin');
+    if (pinEl) pinEl.classList.add('lite');
     var cards = Array.prototype.slice.call(document.querySelectorAll('#stepsTrack .step2'));
     if (!cards.length) return;
     var io = new IntersectionObserver(function (entries) {
@@ -426,9 +628,13 @@
       });
     });
     setStepUI(0, 6, false);
+    var fill0 = document.getElementById('railFill');
+    if (fill0) fill0.style.transform = 'translateY(-50%) scaleX(' + (1 / 6) + ')';
   }
 
   function initHorizontalLite() {
+    var wrapEl = document.getElementById('hWrap');
+    if (wrapEl) wrapEl.classList.add('lite');
     var vp = document.getElementById('hViewport');
     var cards = document.querySelectorAll('#hTrack .h-card');
     if (!vp || !cards.length) return;

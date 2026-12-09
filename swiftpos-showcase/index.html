@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
 <style>
 :root{
   --bg:#06080f; --bg2:#090c16; --surface:#0d1120; --surface2:#111830;
@@ -19,15 +19,19 @@
   --rad:20px;
   --font-d:"Space Grotesk","Inter",system-ui,sans-serif;
   --font-b:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-m:"JetBrains Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{background:var(--bg);color:var(--text);font-family:var(--font-b);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
 ::selection{background:var(--acc);color:#04120c}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;background:none;border:none}
 .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
 @media(max-width:640px){.wrap{width:calc(100% - 32px)}}
 
@@ -42,14 +46,19 @@ html.has-cursor,html.has-cursor a,html.has-cursor button{cursor:none}
 #cursorRing{width:36px;height:36px;border:1.5px solid rgba(52,211,153,.65);transform:translate(-50%,-50%);transition:width .25s,height .25s,border-color .25s,background .25s}
 #cursorRing.grow{width:58px;height:58px;background:rgba(52,211,153,.08);border-color:rgba(56,189,248,.7)}
 
-/* ---------- preloader ---------- */
-#preloader{position:fixed;inset:0;z-index:400;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px}
-#preloader .pl-brand{font-family:var(--font-d);font-weight:700;letter-spacing:.35em;font-size:12px;color:var(--muted);text-transform:uppercase}
-#plGreet{font-family:var(--font-d);font-weight:700;font-size:clamp(44px,9vw,96px);line-height:1.05;text-align:center;min-height:1.1em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-#plCount{position:absolute;right:26px;bottom:14px;font-family:var(--font-d);font-weight:700;font-size:clamp(56px,10vw,110px);color:rgba(255,255,255,.14);line-height:1}
-#plBar{width:min(320px,70vw);height:3px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
-#plBar i{display:block;height:100%;width:0%;background:var(--grad)}
-#preloader.done{transform:translateY(-100%);transition:transform .8s cubic-bezier(.76,0,.24,1)}
+/* ---------- preloader V2 : slow + smooth + bounce ---------- */
+#preloader{position:fixed;inset:0;z-index:400;background:var(--bg);display:flex;align-items:center;justify-content:center}
+#preloader::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 20%,transparent 75%)}
+.pl-top{position:absolute;top:26px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:center;font-family:var(--font-m);font-size:11.5px;font-weight:700;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
+.pl-top b{color:var(--text)}
+#plGreetWrap{position:relative;z-index:2;text-align:center;padding:0 16px}
+#plGreet{font-family:var(--font-d);font-weight:700;font-size:clamp(52px,11vw,118px);line-height:1.05;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;will-change:transform,opacity,filter}
+.pl-sub{margin-top:14px;font-family:var(--font-m);font-size:12px;letter-spacing:.28em;color:var(--muted2);text-transform:uppercase}
+#plCount{position:absolute;left:28px;bottom:30px;font-family:var(--font-m);font-weight:700;font-size:clamp(54px,9vw,104px);color:rgba(255,255,255,.16);line-height:1;z-index:2}
+.pl-hint{position:absolute;right:28px;bottom:44px;font-family:var(--font-m);font-size:11px;letter-spacing:.24em;color:var(--muted2);text-transform:uppercase;z-index:2}
+#plTrack{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08);z-index:2}
+#plTrack i{display:block;height:100%;width:0%;background:var(--grad)}
+#preloader.done{transform:translateY(-100%);transition:transform .95s cubic-bezier(.76,0,.24,1)}
 body.no-motion #preloader{display:none}
 
 /* ---------- nav ---------- */
@@ -61,12 +70,12 @@ header.scrolled{background:rgba(6,8,15,.78);backdrop-filter:blur(14px);border-co
 .logo .bolt svg{width:17px;height:17px}
 .logo em{font-style:normal;color:var(--acc)}
 .nav-links{display:flex;gap:30px;font-size:14.5px;color:var(--muted);font-weight:500}
-.nav-links a{transition:color .3s cubic-bezier(.22,1,.36,1);position:relative;padding:4px 0}
-.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.nav-links a{transition:color .3s var(--ease);position:relative;padding:4px 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s var(--ease)}
 .nav-links a:hover{color:var(--text)}
 .nav-links a:hover::after{transform:scaleX(1);transform-origin:0 50%}
-@media(max-width:760px){.nav-links{display:none}}
-.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;padding:13px 24px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.03);transition:background .35s cubic-bezier(.22,1,.36,1),border-color .35s cubic-bezier(.22,1,.36,1),box-shadow .35s cubic-bezier(.22,1,.36,1);will-change:transform}
+@media(max-width:860px){.nav-links{display:none}}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;padding:13px 24px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.03);transition:background .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease);will-change:transform}
 .btn:hover{border-color:rgba(52,211,153,.6);box-shadow:0 10px 34px rgba(52,211,153,.16)}
 .btn:active{transform:scale(.965)}
 .btn.primary{background:var(--grad);color:#03130c;border:none}
@@ -101,7 +110,7 @@ h1.mega .ch{display:inline-block;will-change:transform}
 .hero-sub b{color:var(--text)}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
 .hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:44px}
-.chip{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:8px 14px;background:rgba(255,255,255,.02);transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .4s cubic-bezier(.22,1,.36,1),color .4s}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:8px 14px;background:rgba(255,255,255,.02);transition:transform .4s var(--ease),border-color .4s var(--ease),color .4s}
 .chip:hover{transform:translateY(-2px);border-color:rgba(52,211,153,.45);color:var(--text)}
 .chip svg{width:15px;height:15px;color:var(--acc)}
 .hero-shot{margin-top:64px;position:relative}
@@ -120,6 +129,9 @@ h1.mega .ch{display:inline-block;will-change:transform}
 .mq-set .alt{color:var(--muted)}
 @keyframes mq{to{transform:translateX(-50%)}}
 body.no-motion .marquee-track{animation:none}
+.marquee.tilted{transform:rotate(-2deg) scale(1.03);background:linear-gradient(92deg,rgba(52,211,153,.14),rgba(56,189,248,.14));border-block:1px solid rgba(52,211,153,.3);margin:30px 0 10px}
+.marquee.tilted .marquee-track{animation:mqr 36s linear infinite}
+@keyframes mqr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 
 /* ---------- sections common ---------- */
 section{padding:110px 0;position:relative}
@@ -128,10 +140,23 @@ section{padding:110px 0;position:relative}
 h2.big{font-family:var(--font-d);font-weight:700;font-size:clamp(34px,5.6vw,64px);line-height:1.05;letter-spacing:-.015em;text-transform:uppercase}
 h2 .fill{background-image:linear-gradient(92deg,var(--text) 50%,#3d4358 50%);background-size:220% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
 .sec-sub{color:var(--muted);max-width:620px;margin-top:16px;font-size:16.5px}
-
-/* reveal defaults (JS .anim hone par hi chhupta hai) */
 html.anim [data-reveal]{opacity:0;transform:translateY(36px)}
 body.no-motion [data-reveal]{opacity:1!important;transform:none!important}
+
+/* pacing gap — apna ✦ motif */
+.gap-motif{height:20vh;min-height:130px;display:grid;place-items:center;position:relative;overflow:hidden}
+.gap-motif::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 60% 90% at 50% 50%,#000 10%,transparent 72%);-webkit-mask-image:radial-gradient(ellipse 60% 90% at 50% 50%,#000 10%,transparent 72%)}
+.gap-motif span{font-size:20px;color:var(--acc);opacity:.65;animation:spinSlow 14s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+body.no-motion .gap-motif span{animation:none}
+
+/* ---------- manifesto : word-by-word scrub fill ---------- */
+#manifesto{padding:60px 0 30px}
+.mani-text{font-family:var(--font-d);font-weight:700;font-size:clamp(30px,4.9vw,58px);line-height:1.28;letter-spacing:-.01em;max-width:1080px}
+.mani-text .w{opacity:.13;transition:none}
+.mani-text .w.hot{color:var(--acc)}
+.mani-sign{margin-top:44px;display:flex;align-items:center;gap:14px;color:var(--muted);font-family:var(--font-m);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase}
+.mani-sign::before{content:"";width:44px;height:1.5px;background:var(--grad)}
 
 /* ---------- counters ---------- */
 .counters{background:var(--bg2);border-block:1px solid var(--line);padding:84px 0}
@@ -142,19 +167,28 @@ body.no-motion [data-reveal]{opacity:1!important;transform:none!important}
 .count .lbl{color:var(--muted);font-weight:600;margin-top:8px;font-size:15px}
 .count .lbl b{color:var(--text)}
 
-/* ---------- horizontal features ---------- */
+/* ---------- horizontal features #1 ---------- */
 #features{padding-bottom:0}
+.h-heads{position:relative;height:1.35em;margin-top:30px;font-family:var(--font-d);font-weight:700;font-size:clamp(21px,3.2vw,32px);text-transform:uppercase;letter-spacing:.01em}
+.h-heads span{position:absolute;left:0;top:0;opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease),transform .45s var(--ease);white-space:nowrap}
+.h-heads span.on{opacity:1;transform:none}
+.h-heads span b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .h-wrap{position:relative}
+.h-marker{position:absolute;top:0;bottom:0;left:34%;width:1.5px;background:linear-gradient(180deg,transparent,var(--acc) 22%,var(--acc) 78%,transparent);z-index:5;pointer-events:none;opacity:.85}
+.h-marker::before{content:"✦";position:absolute;top:8px;left:50%;transform:translateX(-50%);color:var(--acc);font-size:15px}
+@media(max-width:899px){.h-marker{display:none}}
 .h-viewport{overflow:hidden}
-.h-track{display:flex;gap:22px;padding:56px max(20px,calc((100vw - 1240px)/2 + 20px)) 70px;width:max-content;will-change:transform}
+.h-track{display:flex;gap:22px;padding:48px max(20px,calc((100vw - 1240px)/2 + 20px)) 70px;width:max-content;will-change:transform}
 @media(max-width:899px){
   .h-viewport{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .h-viewport::-webkit-scrollbar{display:none}
-  .h-track{transform:none!important;padding:40px 16px 46px}
+  .h-track{transform:none!important;padding:36px 16px 46px}
 }
-.h-card{width:min(400px,82vw);flex:none;scroll-snap-align:start;background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:var(--rad);padding:28px;overflow:hidden;position:relative;transition:transform .5s cubic-bezier(.22,1,.36,1),border-color .5s cubic-bezier(.22,1,.36,1)}
-.h-card:hover{transform:translateY(-6px);border-color:rgba(52,211,153,.4)}
-.h-card .shot img{transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.h-card{width:min(400px,82vw);flex:none;scroll-snap-align:start;background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:var(--rad);padding:28px;overflow:hidden;position:relative;transition:transform .5s var(--ease),border-color .5s var(--ease),opacity .5s var(--ease),filter .5s var(--ease)}
+.h-card.dim{opacity:.5;filter:saturate(.3)}
+.h-card.live{border-color:rgba(52,211,153,.5)}
+.h-card:hover{transform:translateY(-6px)}
+.h-card .shot img{transition:transform .8s var(--ease)}
 .h-card:hover .shot img{transform:scale(1.045)}
 .h-card .idx{font-family:var(--font-d);font-size:13px;font-weight:700;color:var(--acc);letter-spacing:.2em}
 .h-card h3{font-family:var(--font-d);font-size:25px;font-weight:700;margin:12px 0 8px}
@@ -165,26 +199,104 @@ body.no-motion [data-reveal]{opacity:1!important;transform:none!important}
 .h-hint{color:var(--muted2);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 .h-hint b{color:var(--muted)}
 
-/* ---------- steps ---------- */
-#flow{background:var(--bg2);border-block:1px solid var(--line)}
-.flow-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;margin-top:54px}
-@media(max-width:899px){.flow-grid{grid-template-columns:1fr;gap:34px}}
-.flow-visual{position:sticky;top:110px;align-self:start}
-@media(max-width:899px){.flow-visual{position:static}}
-.flow-num{font-family:var(--font-d);font-weight:700;font-size:clamp(90px,14vw,170px);line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.flow-visual .fv-title{font-family:var(--font-d);font-size:clamp(24px,3vw,34px);font-weight:700;margin-top:10px}
-.flow-visual .fv-sub{color:var(--muted);margin-top:8px;max-width:400px}
-.flow-bar{height:4px;background:rgba(255,255,255,.08);border-radius:99px;margin-top:28px;overflow:hidden;max-width:400px}
-.flow-bar i{display:block;height:100%;width:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(0)}
-.step{border:1px solid var(--line);border-radius:var(--rad);padding:30px;margin-bottom:20px;background:var(--surface);opacity:.45;transition:opacity .45s,border-color .45s,transform .45s}
-.step.active{opacity:1;border-color:rgba(52,211,153,.45)}
-.step .s-no{font-family:var(--font-d);font-weight:700;color:var(--acc);letter-spacing:.2em;font-size:13px}
-.step h3{font-family:var(--font-d);font-size:23px;font-weight:700;margin:10px 0 8px}
-.step p{color:var(--muted);font-size:15.5px}
-.step ul{list-style:none;margin-top:14px;display:grid;gap:8px}
-.step li{display:flex;gap:9px;color:var(--muted);font-size:14.5px}
-.step li svg{width:16px;height:16px;color:var(--acc);flex:none;margin-top:3px}
-.step li b{color:var(--text)}
+/* ---------- stacked feature showcase ---------- */
+#showcase{background:var(--bg2);border-block:1px solid var(--line)}
+.stack{margin-top:64px;display:flex;flex-direction:column;gap:34px}
+.stack-card{position:sticky;border:1px solid var(--line2);border-radius:26px;background:linear-gradient(168deg,#121a33,var(--surface) 55%);overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.5);will-change:transform}
+.stack-card .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.stack-card .bar i{width:11px;height:11px;border-radius:50%;background:#2a3049}
+.stack-card .bar i:first-child{background:#f87171}.stack-card .bar i:nth-child(2){background:#fbbf24}.stack-card .bar i:nth-child(3){background:#34d399}
+.stack-card .bar span{margin-left:8px;font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.05em;font-family:var(--font-m)}
+.stack-card .bar .live-pill{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--acc);border:1px solid rgba(52,211,153,.4);padding:4px 10px;border-radius:99px;text-transform:uppercase}
+.sc-body{display:grid;grid-template-columns:1.05fr .95fr;gap:0;align-items:stretch}
+@media(max-width:860px){.sc-body{grid-template-columns:1fr}}
+.sc-text{padding:38px 40px 42px}
+@media(max-width:640px){.sc-text{padding:26px 22px 30px}}
+.sc-num{font-family:var(--font-d);font-weight:700;font-size:clamp(44px,5vw,64px);line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sc-text h3{font-family:var(--font-d);font-size:clamp(26px,3.4vw,38px);font-weight:700;margin:14px 0 10px;line-height:1.12}
+.sc-text p{color:var(--muted);font-size:16px;max-width:480px}
+.sc-text ul{list-style:none;margin-top:20px;display:grid;gap:9px}
+.sc-text li{display:flex;gap:9px;color:var(--muted);font-size:14.5px}
+.sc-text li svg{width:16px;height:16px;color:var(--acc);flex:none;margin-top:3px}
+.sc-text li b{color:var(--text)}
+.sc-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.sc-tags span{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc2);border:1px solid rgba(56,189,248,.28);padding:5px 11px;border-radius:99px}
+.sc-shot{position:relative;min-height:320px;border-left:1px solid var(--line);overflow:hidden}
+@media(max-width:860px){.sc-shot{border-left:none;border-top:1px solid var(--line);min-height:260px}}
+.sc-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.sc-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 55%,rgba(6,8,15,.45));pointer-events:none}
+
+/* ---------- feature wall ---------- */
+#wall{padding-bottom:70px;overflow:hidden}
+.wall-rows{margin-top:56px;display:grid;gap:16px}
+.wall-row{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.wall-track{display:flex;width:max-content;animation:mq 70s linear infinite;will-change:transform}
+.wall-track.rev{animation-direction:reverse}
+.wall-row:hover .wall-track{animation-play-state:paused}
+.wall-set{display:flex;gap:14px;padding-right:14px}
+.wall-tile{width:216px;flex:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.wall-tile img{width:100%;height:92px;object-fit:cover;object-position:top;display:block}
+.wt-name{font-weight:700;font-size:13.5px;line-height:1.3;padding:10px 12px 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
+.wt-cat{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);padding:0 12px 11px}
+body.no-motion .wall-track{animation:none}
+body.no-motion .wall-row{overflow-x:auto}
+@media(max-width:640px){
+  .wall-tile{width:172px}
+  .wall-tile img{height:76px}
+  .wall-row:nth-child(3),.wall-row:nth-child(4){display:none}
+}
+
+/* ---------- steps #2 : pinned horizontal ---------- */
+#flow{padding-bottom:0}
+.steps2-pin{padding:26px 0 60px}
+.steps2-status{position:sticky;top:76px;z-index:20;display:flex;align-items:center;gap:12px;width:min(1240px,100% - 40px);margin:0 auto 26px;font-family:var(--font-m);font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;background:rgba(6,8,15,.8);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:99px;padding:11px 18px}
+@media(max-width:640px){.steps2-status{width:calc(100% - 32px)}}
+.steps2-status .dot{width:9px;height:9px;border-radius:50%;background:#fbbf24;animation:pulse 1.6s infinite;flex:none}
+.steps2-status.done .dot{background:var(--acc)}
+.steps2-status .s-count{margin-left:auto;color:var(--acc)}
+.steps2-viewport{overflow:hidden}
+.steps2-track{display:flex;gap:22px;padding:6px max(20px,calc((100vw - 1240px)/2 + 20px)) 26px;width:max-content;will-change:transform}
+.step2{width:min(430px,84vw);flex:none;border:1px solid var(--line);border-radius:var(--rad);padding:32px;background:linear-gradient(165deg,var(--surface2),var(--surface));opacity:.45;transition:opacity .45s,border-color .45s}
+.step2.active{opacity:1;border-color:rgba(52,211,153,.5)}
+.step2 .s-no{font-family:var(--font-m);font-weight:700;color:var(--acc);letter-spacing:.2em;font-size:12.5px}
+.step2 h3{font-family:var(--font-d);font-size:24px;font-weight:700;margin:12px 0 9px}
+.step2 p{color:var(--muted);font-size:15.5px}
+.step2 ul{list-style:none;margin-top:15px;display:grid;gap:8px}
+.step2 li{display:flex;gap:9px;color:var(--muted);font-size:14.5px}
+.step2 li svg{width:16px;height:16px;color:var(--acc);flex:none;margin-top:3px}
+.step2 li b{color:var(--text)}
+.steps2-rail{position:relative;width:min(1240px,100% - 40px);margin:8px auto 0;height:26px}
+@media(max-width:640px){.steps2-rail{width:calc(100% - 32px)}}
+.steps2-rail .line{position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(255,255,255,.1);transform:translateY(-50%)}
+.steps2-rail .fillline{position:absolute;left:0;top:50%;height:2px;width:100%;background:var(--grad);transform:translateY(-50%) scaleX(0);transform-origin:0 50%}
+.steps2-rail .node{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;background:var(--surface);border:2px solid var(--muted2);transform:translate(-50%,-50%);transition:background .3s,border-color .3s,box-shadow .3s;z-index:2}
+.steps2-rail .node.on{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 5px rgba(52,211,153,.18)}
+.steps2-jump{display:flex;gap:9px;flex-wrap:wrap;width:min(1240px,100% - 40px);margin:22px auto 0}
+@media(max-width:640px){.steps2-jump{width:calc(100% - 32px)}}
+.steps2-jump button{font-family:var(--font-m);font-size:12px;font-weight:700;letter-spacing:.1em;border:1px solid var(--line2);border-radius:99px;padding:8px 15px;color:var(--muted);transition:all .3s var(--ease)}
+.steps2-jump button:hover,.steps2-jump button.on{color:var(--text);border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.07)}
+@media(max-width:899px){
+  .steps2-track{flex-direction:column;width:auto;padding:6px 16px 10px}
+  .step2{width:100%}
+  .steps2-rail{display:none}
+}
+
+/* ---------- language % ---------- */
+#code{background:var(--bg2);border-block:1px solid var(--line)}
+.lang-list{margin-top:54px;display:grid;gap:8px}
+.lang-row{display:grid;grid-template-columns:190px 1fr 86px;gap:18px;align-items:center;padding:17px 4px;border-bottom:1px solid var(--line)}
+@media(max-width:640px){.lang-row{grid-template-columns:120px 1fr 64px;gap:12px}}
+.lang-row .l-name{font-family:var(--font-d);font-weight:700;font-size:17px}
+.lang-row .l-name small{display:block;font-family:var(--font-b);font-weight:500;color:var(--muted2);font-size:12px;margin-top:2px}
+.lang-track{height:12px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.lang-fill{height:100%;width:0%;border-radius:99px;background:var(--grad);transition:width 1.5s cubic-bezier(.22,1,.36,1)}
+.lang-row:nth-child(2) .lang-fill{background:linear-gradient(92deg,var(--acc2),var(--acc3))}
+.lang-row:nth-child(3) .lang-fill{background:linear-gradient(92deg,var(--acc3),var(--acc2))}
+.lang-pct{font-family:var(--font-m);font-weight:700;font-size:19px;text-align:right}
+.lang-pct small{color:var(--muted2);font-size:12px}
+.lang-note{margin-top:26px;color:var(--muted2);font-size:13.5px;font-family:var(--font-m);letter-spacing:.02em}
+.lang-total{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.lang-total .chip b{color:var(--text)}
 
 /* ---------- tilt cards grid ---------- */
 .tilt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:54px}
@@ -201,7 +313,7 @@ body.no-motion [data-reveal]{opacity:1!important;transform:none!important}
 /* ---------- systems ---------- */
 #systems{background:var(--bg2);border-block:1px solid var(--line)}
 .sys-grid{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px}
-.sys{font-family:var(--font-d);font-weight:600;font-size:16px;border:1px solid var(--line2);padding:13px 22px;border-radius:99px;background:rgba(255,255,255,.02);transition:border-color .4s cubic-bezier(.22,1,.36,1),background .4s cubic-bezier(.22,1,.36,1),transform .4s cubic-bezier(.22,1,.36,1)}
+.sys{font-family:var(--font-d);font-weight:600;font-size:16px;border:1px solid var(--line2);padding:13px 22px;border-radius:99px;background:rgba(255,255,255,.02);transition:border-color .4s var(--ease),background .4s var(--ease),transform .4s var(--ease)}
 .sys:hover{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.06);transform:translateY(-3px)}
 .sys small{display:block;font-family:var(--font-b);font-weight:500;color:var(--muted);font-size:12.5px;letter-spacing:.02em}
 
@@ -209,7 +321,7 @@ body.no-motion [data-reveal]{opacity:1!important;transform:none!important}
 .theme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:50px}
 @media(max-width:900px){.theme-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.theme-grid{grid-template-columns:1fr}}
-.theme{border-radius:var(--rad);border:1px solid var(--line);padding:22px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1)}
+.theme{border-radius:var(--rad);border:1px solid var(--line);padding:22px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .theme:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(0,0,0,.35)}
 .theme b{font-family:var(--font-d);font-size:18px}
 .theme span{font-size:13.5px;opacity:.75}
@@ -229,14 +341,39 @@ body.no-motion [data-reveal]{opacity:1!important;transform:none!important}
 .app-frame iframe{width:100%;height:600px;border:0;display:block;background:#fff}
 @media(max-width:640px){.app-frame iframe{height:520px}}
 
-/* ---------- final cta / footer ---------- */
-.final{text-align:center;padding:130px 0}
+/* ---------- final cta ---------- */
+.final{text-align:center;padding:130px 0 110px}
 .final h2{font-family:var(--font-d);font-weight:700;font-size:clamp(38px,7vw,84px);line-height:1.02;text-transform:uppercase;letter-spacing:-.015em}
 .final p{color:var(--muted);margin:20px auto 34px;max-width:520px;font-size:17px}
-footer{border-top:1px solid var(--line);padding:38px 0 46px;background:var(--bg2)}
-.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-.foot p{color:var(--muted);font-size:14px}
-.foot b{color:var(--text)}
+
+/* ---------- footer V2 ---------- */
+footer{border-top:1px solid var(--line);background:var(--bg2);overflow:hidden}
+.foot-marquee{padding:44px 0 8px;overflow:hidden}
+.foot-mq-track{display:flex;width:max-content;animation:mq 26s linear infinite;will-change:transform}
+body.no-motion .foot-mq-track{animation:none}
+.foot-mq-set{display:flex;align-items:center;gap:34px;padding-right:34px;font-family:var(--font-d);font-weight:700;font-size:clamp(56px,10vw,120px);line-height:1;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}
+.foot-mq-set .out{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.4)}
+.foot-mq-set .dia{font-size:.32em;color:var(--acc)}
+.foot-mid{display:flex;justify-content:space-between;align-items:center;gap:34px;flex-wrap:wrap;padding:38px 0 10px}
+.foot-clock{font-family:var(--font-m)}
+.foot-clock .fc-time{font-size:30px;font-weight:700;letter-spacing:.04em}
+.foot-clock .fc-lbl{color:var(--muted2);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;margin-top:3px}
+.avail{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);border:1px solid rgba(52,211,153,.35);border-radius:99px;padding:9px 16px;background:rgba(52,211,153,.05)}
+.avail .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 1.8s infinite}
+.ring-btn{position:relative;width:118px;height:118px;flex:none;display:grid;place-items:center}
+.ring-btn svg.ring{position:absolute;inset:0;animation:spinSlow 16s linear infinite}
+.ring-btn svg.ring text{font-family:var(--font-m);font-size:10.5px;font-weight:700;letter-spacing:.32em;fill:var(--muted)}
+.ring-btn .core{width:52px;height:52px;border-radius:50%;background:var(--grad);display:grid;place-items:center;transition:transform .4s var(--ease)}
+.ring-btn:hover .core{transform:scale(1.08)}
+.ring-btn .core svg{width:22px;height:22px}
+.ring-lbl{font-size:12px;color:var(--muted2);font-family:var(--font-m);letter-spacing:.14em;text-transform:uppercase;text-align:center;margin-top:10px}
+body.no-motion .ring-btn svg.ring{animation:none}
+.foot-bottom{border-top:1px solid var(--line);margin-top:36px;padding:26px 0 40px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+.foot-bottom p{color:var(--muted);font-size:14px}
+.foot-bottom b{color:var(--text)}
+.to-top{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-m);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .3s}
+.to-top:hover{color:var(--acc)}
+.to-top svg{width:15px;height:15px}
 </style>
 </head>
 <body>
@@ -244,12 +381,16 @@ footer{border-top:1px solid var(--line);padding:38px 0 46px;background:var(--bg2
 <div id="progress"></div>
 <div id="cursorDot"></div><div id="cursorRing"></div>
 
-<!-- PRELOADER : greetings rotation + counter -->
+<!-- PRELOADER V2 : slow + smooth + bounce greetings -->
 <div id="preloader" aria-hidden="true">
-  <div class="pl-brand">SwiftPOS Pro</div>
-  <div id="plGreet">Namaste</div>
-  <div id="plBar"><i></i></div>
+  <div class="pl-top"><span><b>SwiftPOS</b> Pro</span><span>Dukaan ka saathi</span></div>
+  <div id="plGreetWrap">
+    <div id="plGreet">Namaste</div>
+    <div class="pl-sub">Har bhasha, ek hi bill</div>
+  </div>
   <div id="plCount">0%</div>
+  <div class="pl-hint">Loading</div>
+  <div id="plTrack"><i></i></div>
 </div>
 
 <header id="siteHeader">
@@ -260,8 +401,9 @@ footer{border-top:1px solid var(--line);padding:38px 0 46px;background:var(--bg2
     </a>
     <nav class="nav-links">
       <a href="#features">Features</a>
-      <a href="#flow">Kaise kaam karta hai</a>
-      <a href="#systems">Systems</a>
+      <a href="#showcase">Showcase</a>
+      <a href="#flow">Kaise chalta hai</a>
+      <a href="#code">Code</a>
       <a href="#liveapp">Live App</a>
     </nav>
     <a class="btn primary small magnetic" href="https://jackbhai.github.io/swiftpos-pro/" target="_blank" rel="noopener">App kholo
@@ -291,7 +433,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 46px;background:var(--bg2
       <div class="hero-cta" data-hero-fade>
         <a class="btn primary magnetic" href="https://jackbhai.github.io/swiftpos-pro/" target="_blank" rel="noopener">Live app chalao
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn magnetic" href="#features">Features dekho</a>
+        <a class="btn magnetic" href="#showcase">Showcase dekho</a>
       </div>
       <div class="hero-meta" data-hero-fade>
         <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 568 features</span>
@@ -324,25 +466,32 @@ footer{border-top:1px solid var(--line);padding:38px 0 46px;background:var(--bg2
     </div>
   </div>
 
-  <!-- COUNTERS -->
-  <div class="counters">
-    <div class="wrap count-grid">
-      <div class="count" data-reveal><div class="num"><span data-count="568">0</span></div><div class="lbl"><b>Features</b> — billing se reports tak, sab andar</div></div>
-      <div class="count" data-reveal><div class="num"><span data-count="704">0</span></div><div class="lbl"><b>Tests pass</b> — har feature jaanch ke baad live</div></div>
-      <div class="count" data-reveal><div class="num"><span data-count="11">0</span></div><div class="lbl"><b>Business systems</b> — har dukaan ke liye ready</div></div>
-      <div class="count" data-reveal><div class="num"><span data-count="4">0</span></div><div class="lbl"><b>Themes</b> — apni pasand ka look, din ho ya raat</div></div>
+  <!-- MANIFESTO : scroll-scrubbed word fill -->
+  <section id="manifesto">
+    <div class="wrap">
+      <span class="sec-tag" data-reveal>Humara usool</span>
+      <p class="mani-text" id="maniText">Dukaan ka data dukaan ke paas hi rehna chahiye. Isiliye SwiftPOS Pro pehle tumhare phone par chalta hai — internet ho ya na ho, bill banta rahega. Koi monthly fees nahi, koi bandish nahi. Sirf ek saaf-saade app, jo kirana se restaurant tak har dukaan ki bhasha bolta hai.</p>
+      <div class="mani-sign" data-reveal>Scroll karo — baaki khud dikhega</div>
     </div>
-  </div>
+  </section>
 
-  <!-- HORIZONTAL FEATURES -->
+  <div class="gap-motif" aria-hidden="true"><span>✦</span></div>
+
+  <!-- PINNED HORIZONTAL #1 : features strip -->
   <section id="features">
     <div class="wrap">
       <span class="sec-tag" data-reveal>Features</span>
       <h2 class="big"><span class="fill" data-fill>Ek app.</span><br /><span class="fill" data-fill>Poori dukaan.</span></h2>
-      <p class="sec-sub" data-reveal>Scroll karo — har feature asli app ka screenshot ke saath. Ye tasveerein nahi, wahi screens hain jo tum roz chaloge.</p>
-      <p class="h-hint" data-reveal style="margin-top:22px">Scroll <b>&rarr;</b> side me chalta hai</p>
+      <div class="h-heads" id="hHeads" aria-hidden="true">
+        <span class="on">Pehle <b>bill</b> banta hai</span>
+        <span>Phir <b>order</b> sambhalta hai</span>
+        <span>Saath me <b>khata</b> chalta hai</span>
+        <span>Aakhir me <b>report</b> bolti hai</span>
+      </div>
+      <p class="h-hint" data-reveal style="margin-top:14px">Scroll <b>&rarr;</b> strip side me chalti hai</p>
     </div>
     <div class="h-wrap" id="hWrap">
+      <div class="h-marker" aria-hidden="true"></div>
       <div class="h-viewport" id="hViewport">
         <div class="h-track" id="hTrack">
           <article class="h-card">
@@ -386,55 +535,254 @@ footer{border-top:1px solid var(--line);padding:38px 0 46px;background:var(--bg2
     </div>
   </section>
 
-  <!-- STEPS / FLOW -->
-  <section id="flow">
+  <!-- STACKED FEATURE SHOWCASE -->
+  <section id="showcase">
     <div class="wrap">
-      <span class="sec-tag" data-reveal>Kaise kaam karta hai</span>
-      <h2 class="big"><span class="fill" data-fill>Dukaan se</span><br /><span class="fill" data-fill>Report tak.</span></h2>
-      <div class="flow-grid">
-        <div class="flow-visual">
-          <div class="flow-num" id="flowNum">01</div>
-          <div class="fv-title" id="flowTitle">Dukaan setup</div>
-          <p class="fv-sub" id="flowSub">Apni dukaan chuno, baaki setting apne aap.</p>
-          <div class="flow-bar"><i id="flowBarFill"></i></div>
-        </div>
-        <div>
-          <article class="step active" data-step data-num="01" data-title="Dukaan setup" data-sub="Apni dukaan chuno, baaki setting apne aap.">
-            <div class="s-no">STEP 01</div><h3>Pehle din, pehle 5 minute</h3>
-            <p>App kholo, apni dukaan ki type chuno — kirana, restaurant, pharmacy, jo bhi ho. Us hisaab ke hisaab-kitab aur screens apne aap taiyaar milte hain.</p>
-            <ul>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>11 ready systems</b> — har trade ka apna setup</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Koi training nahi</b> — Hindi, Hinglish ya English</span></li>
-            </ul>
-          </article>
-          <article class="step" data-step data-num="02" data-title="Pehla bill" data-sub="Scan karo, bill banao, WhatsApp par bhejo.">
-            <div class="s-no">STEP 02</div><h3>Bill banao, bhejo, khatm</h3>
-            <p>Barcode scan ya naam likho — bill taiyaar. Cash, UPI ya khata, teeno chalega. Bill print karo ya seedha customer ke WhatsApp par bhej do.</p>
-            <ul>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Exact UPI QR</b> — paisa seedha tumhare khate me</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>GST apne aap</b> — CGST/SGST ka jhanjhat nahi</span></li>
-            </ul>
-          </article>
-          <article class="step" data-step data-num="03" data-title="Table QR order" data-sub="Customer order kare, kitchen tak seedha pahunche.">
-            <div class="s-no">STEP 03</div><h3>Restaurant ho to QR wala kamaal</h3>
-            <p>Har table par apna QR. Customer menu dekhe, khud order kare — order seedha kitchen screen par. Counter se chef tak ek hi flow, bina chillaye.</p>
-            <ul>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Guest ka data band</b> — customer ko sirf menu dikhta hai</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Payment pakka, bill apne aap</b> — guest ke phone par</span></li>
-            </ul>
-          </article>
-          <article class="step" data-step data-num="04" data-title="Reports + GST" data-sub="Din bhar ka hisaab, ek nazar me.">
-            <div class="s-no">STEP 04</div><h3>Din khatm, hisaab taiyaar</h3>
-            <p>Kitna bika, kitna munafa, kis par kitna GST — sab apne aap jud jata hai. Mahina khatm ho to GSTR-3B ke liye report ek tap me.</p>
-            <ul>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Cloud sync</b> — chaaho to sab devices ek saath</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Data tumhare paas</b> — dukaan ka data dukaan me hi</span></li>
-            </ul>
-          </article>
-        </div>
+      <span class="sec-tag" data-reveal>Feature Showcase</span>
+      <h2 class="big"><span class="fill" data-fill>Har feature,</span><br /><span class="fill" data-fill>Apni screen ke saath.</span></h2>
+      <p class="sec-sub" data-reveal>Scroll karte jao — har card pichhle par chadhta jayega. Ye saari screens asli app ki hain, koi nakli tasveer nahi.</p>
+      <div class="stack" id="stack">
+        <article class="stack-card" style="top:84px">
+          <div class="bar"><i></i><i></i><i></i><span>SwiftPOS Pro — Billing</span><span class="live-pill">Asli screen</span></div>
+          <div class="sc-body">
+            <div class="sc-text">
+              <div class="sc-num">01</div>
+              <h3>Turant Billing</h3>
+              <p>Barcode scan karo ya naam likho — bill seconds me taiyaar. Cash, UPI, split payment ya khata — customer jaise chahe, waise paisa lo.</p>
+              <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Double-tap suraksha</b> — ek bill, ek hi baar katega</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Exact UPI QR</b> — paisa seedha tumhare khate me</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>WhatsApp bill</b> — print ya seedha phone par</span></li></ul>
+              <div class="sc-tags"><span>Offline-first</span><span>Barcode scan</span><span>Split payment</span></div>
+            </div>
+            <div class="sc-shot"><img src="./shots/billing.webp" alt="SwiftPOS Pro — Billing screen" loading="lazy" /></div>
+          </div>
+        </article>
+        <article class="stack-card" style="top:96px">
+          <div class="bar"><i></i><i></i><i></i><span>SwiftPOS Pro — Guest Menu</span><span class="live-pill">Asli screen</span></div>
+          <div class="sc-body">
+            <div class="sc-text">
+              <div class="sc-num">02</div>
+              <h3>Table QR Guest Order</h3>
+              <p>Har table par apna QR. Customer khud menu dekhe, khud order kare — aur payment pakka hote hi uske phone par poora bill apne aap aa jaye.</p>
+              <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Guest ka data band</b> — customer ko sirf menu dikhta hai, dukaan ka data kabhi nahi</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Apna order, apna token</b> — dusre ka order koi nahi dekh sakta</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Waiter call</b> — paani, bill ya waiter, ek tap par pukaar</span></li></ul>
+              <div class="sc-tags"><span>QR menu</span><span>Auto-bill</span><span>Mini games</span></div>
+            </div>
+            <div class="sc-shot"><img src="./shots/guest.webp" alt="SwiftPOS guest menu — customer ke phone par" loading="lazy" /></div>
+          </div>
+        </article>
+        <article class="stack-card" style="top:108px">
+          <div class="bar"><i></i><i></i><i></i><span>SwiftPOS Pro — Kitchen Screen</span><span class="live-pill">Asli screen</span></div>
+          <div class="sc-body">
+            <div class="sc-text">
+              <div class="sc-num">03</div>
+              <h3>Kitchen + KOT Board</h3>
+              <p>Order counter se seedha kitchen ki screen par. Chef har checkpoint khud dabata hai — bana shuru, taiyaar, serve — aur haalat sabko live dikhti hai.</p>
+              <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Station-wise screens</b> — tandoor, main, counter alag-alag</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>6-step progress</b> — order kahan atka hai, ek nazar me</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Late chetaavni</b> — der ho to card khud rang badalta hai</span></li></ul>
+              <div class="sc-tags"><span>KOT numbers</span><span>Live screens</span><span>Station split</span></div>
+            </div>
+            <div class="sc-shot"><img src="./shots/kitchen.webp" alt="SwiftPOS kitchen screen — KOT progress" loading="lazy" /></div>
+          </div>
+        </article>
+        <article class="stack-card" style="top:120px">
+          <div class="bar"><i></i><i></i><i></i><span>SwiftPOS Pro — Orders Board</span><span class="live-pill">Asli screen</span></div>
+          <div class="sc-body">
+            <div class="sc-text">
+              <div class="sc-num">04</div>
+              <h3>Live Orders Board</h3>
+              <p>Guest order aate hi board par poori detail ke saath — items, table, customer, payment ki haalat. Chef ko bhejna, mana karna ya bill banana — sab yahi se.</p>
+              <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Payment pushti</b> — counter pakka kare, tabhi PAID lage</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Mana karne par</b> — wajah ke saath guest ko laal card dikhta hai</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Bill banao</b> — order seedha cart me, table ke hisaab ke saath</span></li></ul>
+              <div class="sc-tags"><span>Live board</span><span>Realtime sync</span><span>Order pattern</span></div>
+            </div>
+            <div class="sc-shot"><img src="./shots/posboard.webp" alt="SwiftPOS live orders board" loading="lazy" /></div>
+          </div>
+        </article>
+        <article class="stack-card" style="top:132px">
+          <div class="bar"><i></i><i></i><i></i><span>SwiftPOS Pro — Khata Book</span><span class="live-pill">Asli screen</span></div>
+          <div class="sc-body">
+            <div class="sc-text">
+              <div class="sc-num">05</div>
+              <h3>Khata Book</h3>
+              <p>Udhaar ka hisaab ab register me nahi ghumega. Kisne kitna liya, kab wapas diya — har entry tareekh ke saath, aur balance hamesha saamne.</p>
+              <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Balance ek tap me</b> — POS par bhi, customer page par bhi</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Payment entry</b> — kitna aaya, kis hisaab me gaya, sab darj</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Purani galti sudhar</b> — void par khata apne aap ulta judta hai</span></li></ul>
+              <div class="sc-tags"><span>Udhaar hisaab</span><span>Loyalty points</span><span>Reminders</span></div>
+            </div>
+            <div class="sc-shot"><img src="./shots/khata.webp" alt="SwiftPOS khata screen" loading="lazy" /></div>
+          </div>
+        </article>
+        <article class="stack-card" style="top:144px">
+          <div class="bar"><i></i><i></i><i></i><span>SwiftPOS Pro — Inventory</span><span class="live-pill">Asli screen</span></div>
+          <div class="sc-body">
+            <div class="sc-text">
+              <div class="sc-num">06</div>
+              <h3>Inventory Control</h3>
+              <p>Har item ki aamad aur nikasi apne aap likhi jati hai. Stock khatm hone se pehle chetaavni, aur jo maal pada so raha hai — dead stock — uski pehchaan alag.</p>
+              <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Low-stock alert</b> — khatm hone se pehle pata chalega</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Variant stock</b> — size/colour ka hisaab alag-alag</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Recipe se katauti</b> — dish bikte hi samaan apne aap ghatega</span></li></ul>
+              <div class="sc-tags"><span>Dead stock</span><span>ABC analysis</span><span>Expiry watch</span></div>
+            </div>
+            <div class="sc-shot"><img src="./shots/inventory.webp" alt="SwiftPOS inventory screen" loading="lazy" /></div>
+          </div>
+        </article>
+        <article class="stack-card" style="top:156px">
+          <div class="bar"><i></i><i></i><i></i><span>SwiftPOS Pro — Reports</span><span class="live-pill">Asli screen</span></div>
+          <div class="sc-body">
+            <div class="sc-text">
+              <div class="sc-num">07</div>
+              <h3>Reports + Munafa</h3>
+              <p>Din ki kamai, gross munafa, kharcha — sab ek screen par. Kaunsa item sabse zyada munafa deta hai aur kaunsa sirf jagah gherta hai, saaf dikhega.</p>
+              <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Revenue vs profit</b> — roz ka graph, ek nazar me</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>GST collected</b> — mahine bhar ka tax alag se judta hai</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>CSV export</b> — CA ko bhejne ke liye taiyaar file</span></li></ul>
+              <div class="sc-tags"><span>Profit reports</span><span>Top items</span><span>CSV export</span></div>
+            </div>
+            <div class="sc-shot"><img src="./shots/reports.webp" alt="SwiftPOS reports screen" loading="lazy" /></div>
+          </div>
+        </article>
+        <article class="stack-card" style="top:168px">
+          <div class="bar"><i></i><i></i><i></i><span>SwiftPOS Pro — Tax Centre</span><span class="live-pill">Asli screen</span></div>
+          <div class="sc-body">
+            <div class="sc-text">
+              <div class="sc-num">08</div>
+              <h3>GST Tax Centre</h3>
+              <p>Har bill par sahi GST apne aap — CGST/SGST ya IGST, rajya ke hisaab se. Mahina khatm ho to rate-wise summary, HSN report aur GSTR-1 JSON ek tap me.</p>
+              <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Rate-wise hisaab</b> — 0%, 5%, 12%, 18%, 28% alag-alag</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>GSTR-3B taiyaar</b> — bill discount aur coupon ke saath sahi ginati</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>E-invoice JSON</b> — asal pin aur rajya ke saath, andaza nahi</span></li></ul>
+              <div class="sc-tags"><span>GSTR-1 JSON</span><span>HSN report</span><span>Tally export</span></div>
+            </div>
+            <div class="sc-shot"><img src="./shots/tax.webp" alt="SwiftPOS Tax Centre — rate-wise GST" loading="lazy" /></div>
+          </div>
+        </article>
+        <article class="stack-card" style="top:180px">
+          <div class="bar"><i></i><i></i><i></i><span>SwiftPOS Pro — Customers</span><span class="live-pill">Asli screen</span></div>
+          <div class="sc-body">
+            <div class="sc-text">
+              <div class="sc-num">09</div>
+              <h3>Customer Records</h3>
+              <p>Har customer ek pehchaan ke saath — kharid ka record, khata balance, loyalty points aur pichla bill. Counter par naam likho, poori kundli saamne.</p>
+              <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Duplicate suraksha</b> — ek customer, ek hi record</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Loyalty points</b> — bill par apne aap judte aur katte hain</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Notes + tags</b> — khaas graahak ko nishan lagao</span></li></ul>
+              <div class="sc-tags"><span>Loyalty</span><span>History</span><span>Quick search</span></div>
+            </div>
+            <div class="sc-shot"><img src="./shots/customers.webp" alt="SwiftPOS customers screen" loading="lazy" /></div>
+          </div>
+        </article>
+        <article class="stack-card" style="top:192px">
+          <div class="bar"><i></i><i></i><i></i><span>SwiftPOS Pro — Day Close</span><span class="live-pill">Asli screen</span></div>
+          <div class="sc-body">
+            <div class="sc-text">
+              <div class="sc-num">10</div>
+              <h3>Day Close · Z-Report</h3>
+              <p>Din khatm ho to galla ginna aasan — note-ginti se cash count, payment mix, staff ki performance aur poori Z-report. Fark aaye to wahi dikhe, chhupe nahi.</p>
+              <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Cash count</b> — ₹500 se ₹1 tak, note-wise ginati</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Payment mix</b> — cash, UPI, card alag-alag saaf</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Print Z-report</b> — din ka pura hisaab kagaz par</span></li></ul>
+              <div class="sc-tags"><span>Z-report</span><span>Cash tally</span><span>Staff report</span></div>
+            </div>
+            <div class="sc-shot"><img src="./shots/dayclose.webp" alt="SwiftPOS Day Close — Z-report" loading="lazy" /></div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
+
+  <div class="gap-motif" aria-hidden="true"><span>✦</span></div>
+
+
+  <!-- FEATURE WALL -->
+  <section id="wall">
+    <div class="wrap">
+      <span class="sec-tag" data-reveal>Feature Wall</span>
+      <h2 class="big"><span class="fill" data-fill>Itna kuch,</span><br /><span class="fill" data-fill>Ek app me.</span></h2>
+      <p class="sec-sub" data-reveal>Ye neeche chalti patti me <b style="color:var(--text)">216 features</b> hain — har tile ke saath usi screen ki chhoti asli tasveer. Aur ye poori list bhi nahi hai: kul <b style="color:var(--text)">568 features</b> app ke andar hain.</p>
+    </div>
+    <div class="wall-rows">
+      <div class="wall-row"><div class="wall-track" style="animation-duration:62s"><div class="wall-set"><div class="wall-tile"><img src="./thumbs/appearance-0.webp" alt="" loading="lazy" /><div class="wt-name">11 complete business systems in one app</div><div class="wt-cat">Business systems</div></div><div class="wall-tile"><img src="./thumbs/appearance-1.webp" alt="" loading="lazy" /><div class="wt-name">Pharmacy bills capture doctor name</div><div class="wt-cat">Business systems</div></div><div class="wall-tile"><img src="./thumbs/inventory-2.webp" alt="" loading="lazy" /><div class="wt-name">Product grid and list layouts with fuzzy…</div><div class="wt-cat">Billing</div></div><div class="wall-tile"><img src="./thumbs/customers-0.webp" alt="" loading="lazy" /><div class="wt-name">Customer attach with instant create</div><div class="wt-cat">Billing</div></div><div class="wall-tile"><img src="./thumbs/customers-1.webp" alt="" loading="lazy" /><div class="wt-name">Package/membership redemption at billing…</div><div class="wt-cat">Billing</div></div><div class="wall-tile"><img src="./thumbs/guest-2.webp" alt="" loading="lazy" /><div class="wt-name">Unlimited UPI IDs with labels</div><div class="wt-cat">Payments, UPI</div></div><div class="wall-tile"><img src="./thumbs/guest-0.webp" alt="" loading="lazy" /><div class="wt-name">Restaurant Bill template with table</div><div class="wt-cat">Receipts, templates</div></div><div class="wall-tile"><img src="./thumbs/inventory-1.webp" alt="" loading="lazy" /><div class="wt-name">Shelf/Price Label strip template printed…</div><div class="wt-cat">Receipts, templates</div></div><div class="wall-tile"><img src="./thumbs/billing-2.webp" alt="" loading="lazy" /><div class="wt-name">Amount-in-words in Indian crore/lakh format…</div><div class="wt-cat">Receipts, templates</div></div><div class="wall-tile"><img src="./thumbs/billing-0.webp" alt="" loading="lazy" /><div class="wt-name">Image preview before sending</div><div class="wt-cat">Bill sharing</div></div><div class="wall-tile"><img src="./thumbs/inventory-1.webp" alt="" loading="lazy" /><div class="wt-name">Product variants (size/colour) with their…</div><div class="wt-cat">Inventory</div></div><div class="wall-tile"><img src="./thumbs/inventory-2.webp" alt="" loading="lazy" /><div class="wt-name">Paginated</div><div class="wt-cat">Inventory</div></div><div class="wall-tile"><img src="./thumbs/customers-0.webp" alt="" loading="lazy" /><div class="wt-name">One-tap dues settle from the customer record</div><div class="wt-cat">Customers</div></div><div class="wall-tile"><img src="./thumbs/customers-1.webp" alt="" loading="lazy" /><div class="wt-name">Issue prepaid wallets customers can top up…</div><div class="wt-cat">Loyalty, gift cards</div></div><div class="wall-tile"><img src="./thumbs/customers-2.webp" alt="" loading="lazy" /><div class="wt-name">Search cards by code</div><div class="wt-cat">Loyalty, gift cards</div></div><div class="wall-tile"><img src="./thumbs/customers-0.webp" alt="" loading="lazy" /><div class="wt-name">Tag a price list to a customer tag so the…</div><div class="wt-cat">Price lists</div></div><div class="wall-tile"><img src="./thumbs/inventory-1.webp" alt="" loading="lazy" /><div class="wt-name">Purchase order builder with product search…</div><div class="wt-cat">Vendors</div></div><div class="wall-tile"><img src="./thumbs/inventory-2.webp" alt="" loading="lazy" /><div class="wt-name">One-click Create PO per vendor</div><div class="wt-cat">Vendors</div></div><div class="wall-tile"><img src="./thumbs/khata-0.webp" alt="" loading="lazy" /><div class="wt-name">Full payment history with CSV export and a…</div><div class="wt-cat">Khata</div></div><div class="wall-tile"><img src="./thumbs/guest-1.webp" alt="" loading="lazy" /><div class="wt-name">Restaurant floor plan with areas</div><div class="wt-cat">Tables</div></div><div class="wall-tile"><img src="./thumbs/guest-2.webp" alt="" loading="lazy" /><div class="wt-name">QR generator for any link with PNG download…</div><div class="wt-cat">Tables</div></div><div class="wall-tile"><img src="./thumbs/appearance-0.webp" alt="" loading="lazy" /><div class="wt-name">Setup wizard with copy-paste SQL (including…</div><div class="wt-cat">Own database, sync</div></div><div class="wall-tile"><img src="./thumbs/guest-1.webp" alt="" loading="lazy" /><div class="wt-name">Full sync log with info/warn/error/fix…</div><div class="wt-cat">Own database, sync</div></div><div class="wall-tile"><img src="./thumbs/appearance-2.webp" alt="" loading="lazy" /><div class="wt-name">Google Drive automatic backup</div><div class="wt-cat">Integrations (unlock with your own keys)</div></div><div class="wall-tile"><img src="./thumbs/khata-0.webp" alt="" loading="lazy" /><div class="wt-name">Tally export of sales and ledgers</div><div class="wt-cat">Integrations (unlock with your own keys)</div></div><div class="wall-tile"><img src="./thumbs/inventory-1.webp" alt="" loading="lazy" /><div class="wt-name">Stock health report</div><div class="wt-cat">Reports</div></div><div class="wall-tile"><img src="./thumbs/reports-2.webp" alt="" loading="lazy" /><div class="wt-name">Forecast: 7-day moving average</div><div class="wt-cat">Reports</div></div><div class="wall-tile"><img src="./thumbs/khata-0.webp" alt="" loading="lazy" /><div class="wt-name">Below-cost pricing</div><div class="wt-cat">Dashboard, insights</div></div><div class="wall-tile"><img src="./thumbs/reports-1.webp" alt="" loading="lazy" /><div class="wt-name">Run-rate projection for month-end and a…</div><div class="wt-cat">Targets</div></div><div class="wall-tile"><img src="./thumbs/guest-2.webp" alt="" loading="lazy" /><div class="wt-name">Printable GST summary sheet</div><div class="wt-cat">GST</div></div><div class="wall-tile"><img src="./thumbs/guest-0.webp" alt="" loading="lazy" /><div class="wt-name">Printable Z-report with signature lines and…</div><div class="wt-cat">Money: expenses</div></div><div class="wall-tile"><img src="./thumbs/inventory-1.webp" alt="" loading="lazy" /><div class="wt-name">Fashion exchange flow at the returns desk</div><div class="wt-cat">Returns, write-offs</div></div><div class="wall-tile"><img src="./thumbs/customers-2.webp" alt="" loading="lazy" /><div class="wt-name">Validity date, customer link, terms and notes</div><div class="wt-cat">Quotes</div></div><div class="wall-tile"><img src="./thumbs/dashboard-0.webp" alt="" loading="lazy" /><div class="wt-name">Transfer pipeline: draft → sent → received…</div><div class="wt-cat">Branches, transfers, commissary</div></div><div class="wall-tile"><img src="./thumbs/dayclose-1.webp" alt="" loading="lazy" /><div class="wt-name">Waitlist with customer</div><div class="wt-cat">Appointments, packages</div></div><div class="wall-tile"><img src="./thumbs/billing-2.webp" alt="" loading="lazy" /><div class="wt-name">Same-salt substitute finder</div><div class="wt-cat">Pharmacy depth</div></div><div class="wall-tile"><img src="./thumbs/kitchen-0.webp" alt="" loading="lazy" /><div class="wt-name">&quot;Can make now&quot; calculation from current…</div><div class="wt-cat">Restaurant depth: recipes</div></div><div class="wall-tile"><img src="./thumbs/billing-1.webp" alt="" loading="lazy" /><div class="wt-name">Parts used list with quantity and cost per…</div><div class="wt-cat">Service</div></div><div class="wall-tile"><img src="./thumbs/dayclose-2.webp" alt="" loading="lazy" /><div class="wt-name">Selfie attendance (owner opt-in): punch…</div><div class="wt-cat">Staff, attendance, payroll</div></div><div class="wall-tile"><img src="./thumbs/dayclose-0.webp" alt="" loading="lazy" /><div class="wt-name">ESI challan summary CSV with…</div><div class="wt-cat">Staff, attendance, payroll</div></div><div class="wall-tile"><img src="./thumbs/customers-1.webp" alt="" loading="lazy" /><div class="wt-name">Per-worker detail view with service history…</div><div class="wt-cat">Worker services</div></div><div class="wall-tile"><img src="./thumbs/customers-2.webp" alt="" loading="lazy" /><div class="wt-name">Due-today queue with overdue highlighting;…</div><div class="wt-cat">Campaigns, reminders</div></div><div class="wall-tile"><img src="./thumbs/guest-0.webp" alt="" loading="lazy" /><div class="wt-name">Google review QR generator and a printable…</div><div class="wt-cat">Feedback</div></div><div class="wall-tile"><img src="./thumbs/appearance-1.webp" alt="" loading="lazy" /><div class="wt-name">Paste-JSON editor with live analysis;…</div><div class="wt-cat">Data: import, backup</div></div><div class="wall-tile"><img src="./thumbs/appearance-2.webp" alt="" loading="lazy" /><div class="wt-name">Data health score out of 100 with one-click…</div><div class="wt-cat">Data: import, backup</div></div><div class="wall-tile"><img src="./thumbs/appearance-0.webp" alt="" loading="lazy" /><div class="wt-name">Global quick calculator and an…</div><div class="wt-cat">Platform: offline, PWA, themes</div></div><div class="wall-tile"><img src="./thumbs/guest-1.webp" alt="" loading="lazy" /><div class="wt-name">Live row counts for every major table on…</div><div class="wt-cat">Help, tutorials, diagnostics</div></div><div class="wall-tile"><img src="./thumbs/guest-2.webp" alt="" loading="lazy" /><div class="wt-name">Table merge &amp; split</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/billing-0.webp" alt="" loading="lazy" /><div class="wt-name">Spice level per dish</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/kitchen-1.webp" alt="" loading="lazy" /><div class="wt-name">Recipe → stock on every sale</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/kitchen-2.webp" alt="" loading="lazy" /><div class="wt-name">Served status on live screens</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/guest-0.webp" alt="" loading="lazy" /><div class="wt-name">Screen Pairing</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/billing-1.webp" alt="" loading="lazy" /><div class="wt-name">Publish Centre untyped-dish warning</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/posboard-2.webp" alt="" loading="lazy" /><div class="wt-name">Serve checkpoint and linked billing</div><div class="wt-cat">Freedom First — no rok-tok</div></div></div></div></div>
+      <div class="wall-row"><div class="wall-track rev" style="animation-duration:78s"><div class="wall-set"><div class="wall-tile"><img src="./thumbs/guest-1.webp" alt="" loading="lazy" /><div class="wt-name">Per-system screen pruning</div><div class="wt-cat">Business systems</div></div><div class="wall-tile"><img src="./thumbs/appearance-2.webp" alt="" loading="lazy" /><div class="wt-name">Fashion bills capture the salesman; lines…</div><div class="wt-cat">Business systems</div></div><div class="wall-tile"><img src="./thumbs/inventory-0.webp" alt="" loading="lazy" /><div class="wt-name">Stock-aware add to cart</div><div class="wt-cat">Billing</div></div><div class="wall-tile"><img src="./thumbs/guest-1.webp" alt="" loading="lazy" /><div class="wt-name">Dine-in table assignment from the floor plan</div><div class="wt-cat">Billing</div></div><div class="wall-tile"><img src="./thumbs/billing-2.webp" alt="" loading="lazy" /><div class="wt-name">Keyboard shortcuts for the whole billing flow</div><div class="wt-cat">Billing</div></div><div class="wall-tile"><img src="./thumbs/billing-0.webp" alt="" loading="lazy" /><div class="wt-name">One-tap payment-app buttons (GPay</div><div class="wt-cat">Payments, UPI</div></div><div class="wall-tile"><img src="./thumbs/posboard-1.webp" alt="" loading="lazy" /><div class="wt-name">Token/Queue Slip template with a giant…</div><div class="wt-cat">Receipts, templates</div></div><div class="wall-tile"><img src="./thumbs/billing-2.webp" alt="" loading="lazy" /><div class="wt-name">Template gallery with live thumbnail…</div><div class="wt-cat">Receipts, templates</div></div><div class="wall-tile"><img src="./thumbs/billing-0.webp" alt="" loading="lazy" /><div class="wt-name">Cash drawer kick pulse from the hardware…</div><div class="wt-cat">Receipts, templates</div></div><div class="wall-tile"><img src="./thumbs/customers-1.webp" alt="" loading="lazy" /><div class="wt-name">Customer-facing display mirrors the billing…</div><div class="wt-cat">Bill sharing</div></div><div class="wall-tile"><img src="./thumbs/inventory-2.webp" alt="" loading="lazy" /><div class="wt-name">Filters for low stock</div><div class="wt-cat">Inventory</div></div><div class="wall-tile"><img src="./thumbs/inventory-0.webp" alt="" loading="lazy" /><div class="wt-name">3 label sizes</div><div class="wt-cat">Labels</div></div><div class="wall-tile"><img src="./thumbs/customers-1.webp" alt="" loading="lazy" /><div class="wt-name">WhatsApp outreach per customer</div><div class="wt-cat">Customers</div></div><div class="wall-tile"><img src="./thumbs/customers-2.webp" alt="" loading="lazy" /><div class="wt-name">Assign a card to a customer or keep it bearer</div><div class="wt-cat">Loyalty, gift cards</div></div><div class="wall-tile"><img src="./thumbs/customers-0.webp" alt="" loading="lazy" /><div class="wt-name">Points rules shown live: earning rate</div><div class="wt-cat">Loyalty, gift cards</div></div><div class="wall-tile"><img src="./thumbs/billing-1.webp" alt="" loading="lazy" /><div class="wt-name">Warning when a computed price falls below cost</div><div class="wt-cat">Price lists</div></div><div class="wall-tile"><img src="./thumbs/inventory-2.webp" alt="" loading="lazy" /><div class="wt-name">Receiving from an expired-licence vendor…</div><div class="wt-cat">Vendors</div></div><div class="wall-tile"><img src="./thumbs/khata-0.webp" alt="" loading="lazy" /><div class="wt-name">Customer receivables and vendor payables in…</div><div class="wt-cat">Khata</div></div><div class="wall-tile"><img src="./thumbs/kitchen-1.webp" alt="" loading="lazy" /><div class="wt-name">Order ageing timer and late-order detection…</div><div class="wt-cat">Orders, kitchen</div></div><div class="wall-tile"><img src="./thumbs/guest-2.webp" alt="" loading="lazy" /><div class="wt-name">Per-table printable QR code carrying that…</div><div class="wt-cat">Tables</div></div><div class="wall-tile"><img src="./thumbs/posboard-0.webp" alt="" loading="lazy" /><div class="wt-name">Live order statuses flow new → preparing →…</div><div class="wt-cat">Live screens</div></div><div class="wall-tile"><img src="./thumbs/guest-1.webp" alt="" loading="lazy" /><div class="wt-name">Delta sync with per-table cursors</div><div class="wt-cat">Own database, sync</div></div><div class="wall-tile"><img src="./thumbs/appearance-2.webp" alt="" loading="lazy" /><div class="wt-name">Stripe payment links</div><div class="wt-cat">Integrations (unlock with your own keys)</div></div><div class="wall-tile"><img src="./thumbs/appearance-0.webp" alt="" loading="lazy" /><div class="wt-name">OpenAI AI features on your own key</div><div class="wt-cat">Integrations (unlock with your own keys)</div></div><div class="wall-tile"><img src="./thumbs/appearance-1.webp" alt="" loading="lazy" /><div class="wt-name">Automatic local backup on a schedule</div><div class="wt-cat">Integrations (unlock with your own keys)</div></div><div class="wall-tile"><img src="./thumbs/reports-2.webp" alt="" loading="lazy" /><div class="wt-name">Food-cost % per dish with an over-threshold…</div><div class="wt-cat">Reports</div></div><div class="wall-tile"><img src="./thumbs/inventory-0.webp" alt="" loading="lazy" /><div class="wt-name">Analytics computed in a Web Worker so big…</div><div class="wt-cat">Reports</div></div><div class="wall-tile"><img src="./thumbs/inventory-1.webp" alt="" loading="lazy" /><div class="wt-name">Quick facts: peak hour</div><div class="wt-cat">Dashboard, insights</div></div><div class="wall-tile"><img src="./thumbs/reports-2.webp" alt="" loading="lazy" /><div class="wt-name">Multiple targets can run at the same time…</div><div class="wt-cat">Targets</div></div><div class="wall-tile"><img src="./thumbs/tax-0.webp" alt="" loading="lazy" /><div class="wt-name">Filing checklist showing your GSTIN</div><div class="wt-cat">GST</div></div><div class="wall-tile"><img src="./thumbs/inventory-1.webp" alt="" loading="lazy" /><div class="wt-name">Line-level returns</div><div class="wt-cat">Returns, write-offs</div></div><div class="wall-tile"><img src="./thumbs/inventory-2.webp" alt="" loading="lazy" /><div class="wt-name">Batch captured automatically on write-off;…</div><div class="wt-cat">Returns, write-offs</div></div><div class="wall-tile"><img src="./thumbs/billing-0.webp" alt="" loading="lazy" /><div class="wt-name">One-tap WhatsApp share of the full quote</div><div class="wt-cat">Quotes</div></div><div class="wall-tile"><img src="./thumbs/reports-1.webp" alt="" loading="lazy" /><div class="wt-name">Franchise royalty report: per-branch sales…</div><div class="wt-cat">Branches, transfers, commissary</div></div><div class="wall-tile"><img src="./thumbs/customers-2.webp" alt="" loading="lazy" /><div class="wt-name">WhatsApp appointment confirmation in one tap</div><div class="wt-cat">Appointments, packages</div></div><div class="wall-tile"><img src="./thumbs/reports-0.webp" alt="" loading="lazy" /><div class="wt-name">Schedule-H1 register report (see Reports)</div><div class="wt-cat">Pharmacy depth</div></div><div class="wall-tile"><img src="./thumbs/kitchen-1.webp" alt="" loading="lazy" /><div class="wt-name">Food-cost % flagging against your threshold</div><div class="wt-cat">Restaurant depth: recipes</div></div><div class="wall-tile"><img src="./thumbs/guest-2.webp" alt="" loading="lazy" /><div class="wt-name">Printable job card with terms and signature…</div><div class="wt-cat">Service</div></div><div class="wall-tile"><img src="./thumbs/dayclose-0.webp" alt="" loading="lazy" /><div class="wt-name">Month sheet with per-day in/out</div><div class="wt-cat">Staff, attendance, payroll</div></div><div class="wall-tile"><img src="./thumbs/dayclose-1.webp" alt="" loading="lazy" /><div class="wt-name">Staff statutory profile fields: UAN</div><div class="wt-cat">Staff, attendance, payroll</div></div><div class="wall-tile"><img src="./thumbs/customers-2.webp" alt="" loading="lazy" /><div class="wt-name">WhatsApp campaign segments: VIP</div><div class="wt-cat">Campaigns, reminders</div></div><div class="wall-tile"><img src="./thumbs/customers-0.webp" alt="" loading="lazy" /><div class="wt-name">Shop tasks and reminders: quick-add</div><div class="wt-cat">Campaigns, reminders</div></div><div class="wall-tile"><img src="./thumbs/billing-1.webp" alt="" loading="lazy" /><div class="wt-name">Feedback CSV export</div><div class="wt-cat">Feedback</div></div><div class="wall-tile"><img src="./thumbs/inventory-2.webp" alt="" loading="lazy" /><div class="wt-name">Customers importer and vendors importer;…</div><div class="wt-cat">Data: import, backup</div></div><div class="wall-tile"><img src="./thumbs/appearance-0.webp" alt="" loading="lazy" /><div class="wt-name">100% offline-first: everything runs…</div><div class="wt-cat">Platform: offline, PWA, themes</div></div><div class="wall-tile"><img src="./thumbs/appearance-1.webp" alt="" loading="lazy" /><div class="wt-name">Error boundary: a crash screen with Reload…</div><div class="wt-cat">Platform: offline, PWA, themes</div></div><div class="wall-tile"><img src="./thumbs/appearance-2.webp" alt="" loading="lazy" /><div class="wt-name">Persistent-storage request so the browser…</div><div class="wt-cat">Help, tutorials, diagnostics</div></div><div class="wall-tile"><img src="./thumbs/kitchen-0.webp" alt="" loading="lazy" /><div class="wt-name">KOT numbers</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/guest-1.webp" alt="" loading="lazy" /><div class="wt-name">Sold-out toggle</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/reports-2.webp" alt="" loading="lazy" /><div class="wt-name">Waiter performance report</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/billing-0.webp" alt="" loading="lazy" /><div class="wt-name">Auto-publish toggle</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/billing-1.webp" alt="" loading="lazy" /><div class="wt-name">PIN lock at app start</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/guest-2.webp" alt="" loading="lazy" /><div class="wt-name">Guest UPI payment QR</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/billing-0.webp" alt="" loading="lazy" /><div class="wt-name">Bill split between friends</div><div class="wt-cat">Freedom First — no rok-tok</div></div></div></div></div>
+      <div class="wall-row"><div class="wall-track" style="animation-duration:70s"><div class="wall-set"><div class="wall-tile"><img src="./thumbs/customers-2.webp" alt="" loading="lazy" /><div class="wt-name">Shop vocabulary follows the trade (Product…</div><div class="wt-cat">Business systems</div></div><div class="wall-tile"><img src="./thumbs/appearance-0.webp" alt="" loading="lazy" /><div class="wt-name">Hardware bills capture site/project and…</div><div class="wt-cat">Business systems</div></div><div class="wall-tile"><img src="./thumbs/inventory-1.webp" alt="" loading="lazy" /><div class="wt-name">Weight quick keys and PLU weigh-barcode…</div><div class="wt-cat">Billing</div></div><div class="wall-tile"><img src="./thumbs/inventory-2.webp" alt="" loading="lazy" /><div class="wt-name">Service billing</div><div class="wt-cat">Billing</div></div><div class="wall-tile"><img src="./thumbs/khata-0.webp" alt="" loading="lazy" /><div class="wt-name">Payment modes: cash</div><div class="wt-cat">Payments, UPI</div></div><div class="wall-tile"><img src="./thumbs/billing-1.webp" alt="" loading="lazy" /><div class="wt-name">Bank account block (bank</div><div class="wt-cat">Payments, UPI</div></div><div class="wall-tile"><img src="./thumbs/customers-2.webp" alt="" loading="lazy" /><div class="wt-name">Duplicate Copy template with…</div><div class="wt-cat">Receipts, templates</div></div><div class="wall-tile"><img src="./thumbs/billing-0.webp" alt="" loading="lazy" /><div class="wt-name">Duplicate any built-in template as a…</div><div class="wt-cat">Receipts, templates</div></div><div class="wall-tile"><img src="./thumbs/billing-1.webp" alt="" loading="lazy" /><div class="wt-name">WhatsApp bill share as formatted text</div><div class="wt-cat">Bill sharing</div></div><div class="wall-tile"><img src="./thumbs/tax-2.webp" alt="" loading="lazy" /><div class="wt-name">Full product record: cost</div><div class="wt-cat">Inventory</div></div><div class="wall-tile"><img src="./thumbs/inventory-0.webp" alt="" loading="lazy" /><div class="wt-name">Stock adjustment with reasons (purchase</div><div class="wt-cat">Inventory</div></div><div class="wall-tile"><img src="./thumbs/tax-1.webp" alt="" loading="lazy" /><div class="wt-name">Customer record with GSTIN</div><div class="wt-cat">Customers</div></div><div class="wall-tile"><img src="./thumbs/customers-2.webp" alt="" loading="lazy" /><div class="wt-name">Package accounts per customer with…</div><div class="wt-cat">Customers</div></div><div class="wall-tile"><img src="./thumbs/customers-0.webp" alt="" loading="lazy" /><div class="wt-name">Top up an existing wallet without issuing a…</div><div class="wt-cat">Loyalty, gift cards</div></div><div class="wall-tile"><img src="./thumbs/dayclose-1.webp" alt="" loading="lazy" /><div class="wt-name">Price lists for wholesale</div><div class="wt-cat">Price lists</div></div><div class="wall-tile"><img src="./thumbs/inventory-2.webp" alt="" loading="lazy" /><div class="wt-name">Negative-margin detector across the whole…</div><div class="wt-cat">Price lists</div></div><div class="wall-tile"><img src="./thumbs/inventory-0.webp" alt="" loading="lazy" /><div class="wt-name">Vendor call and WhatsApp shortcuts</div><div class="wt-cat">Vendors</div></div><div class="wall-tile"><img src="./thumbs/khata-1.webp" alt="" loading="lazy" /><div class="wt-name">Quick-amount chips (full balance</div><div class="wt-cat">Khata</div></div><div class="wall-tile"><img src="./thumbs/kitchen-2.webp" alt="" loading="lazy" /><div class="wt-name">KOT printing per order with item notes</div><div class="wt-cat">Orders, kitchen</div></div><div class="wall-tile"><img src="./thumbs/guest-0.webp" alt="" loading="lazy" /><div class="wt-name">QR orders land on the live order feed/KDS…</div><div class="wt-cat">Tables</div></div><div class="wall-tile"><img src="./thumbs/customers-1.webp" alt="" loading="lazy" /><div class="wt-name">Customer display mirrors the billing cart…</div><div class="wt-cat">Live screens</div></div><div class="wall-tile"><img src="./thumbs/guest-2.webp" alt="" loading="lazy" /><div class="wt-name">Live sync view: per-table progress bars</div><div class="wt-cat">Own database, sync</div></div><div class="wall-tile"><img src="./thumbs/guest-0.webp" alt="" loading="lazy" /><div class="wt-name">PayU</div><div class="wt-cat">Integrations (unlock with your own keys)</div></div><div class="wall-tile"><img src="./thumbs/appearance-1.webp" alt="" loading="lazy" /><div class="wt-name">Generic webhook out (Zapier/Make/your own…</div><div class="wt-cat">Integrations (unlock with your own keys)</div></div><div class="wall-tile"><img src="./thumbs/reports-2.webp" alt="" loading="lazy" /><div class="wt-name">Sales report with period selectors…</div><div class="wt-cat">Reports</div></div><div class="wall-tile"><img src="./thumbs/guest-0.webp" alt="" loading="lazy" /><div class="wt-name">Schedule H/H1 register: every…</div><div class="wt-cat">Reports</div></div><div class="wall-tile"><img src="./thumbs/reports-1.webp" alt="" loading="lazy" /><div class="wt-name">Aaj ka Munafa hero</div><div class="wt-cat">Dashboard, insights</div></div><div class="wall-tile"><img src="./thumbs/reports-2.webp" alt="" loading="lazy" /><div class="wt-name">Margin calculator with reverse…</div><div class="wt-cat">Dashboard, insights</div></div><div class="wall-tile"><img src="./thumbs/tax-0.webp" alt="" loading="lazy" /><div class="wt-name">GSTR-1 style monthly summary computed from…</div><div class="wt-cat">GST</div></div><div class="wall-tile"><img src="./thumbs/dayclose-1.webp" alt="" loading="lazy" /><div class="wt-name">Expense breakdown bar chart</div><div class="wt-cat">Money: expenses</div></div><div class="wall-tile"><img src="./thumbs/khata-2.webp" alt="" loading="lazy" /><div class="wt-name">Refund via cash, UPI, credit note or exchange</div><div class="wt-cat">Returns, write-offs</div></div><div class="wall-tile"><img src="./thumbs/inventory-0.webp" alt="" loading="lazy" /><div class="wt-name">Expiring/expired tab with expired stock…</div><div class="wt-cat">Returns, write-offs</div></div><div class="wall-tile"><img src="./thumbs/posboard-1.webp" alt="" loading="lazy" /><div class="wt-name">Hardware delivery challan generated from a…</div><div class="wt-cat">Quotes</div></div><div class="wall-tile"><img src="./thumbs/customers-2.webp" alt="" loading="lazy" /><div class="wt-name">Booking states: booked</div><div class="wt-cat">Appointments, packages</div></div><div class="wall-tile"><img src="./thumbs/customers-0.webp" alt="" loading="lazy" /><div class="wt-name">Google Calendar push for appointments when…</div><div class="wt-cat">Appointments, packages</div></div><div class="wall-tile"><img src="./thumbs/billing-1.webp" alt="" loading="lazy" /><div class="wt-name">Refill reminders for chronic medicines</div><div class="wt-cat">Pharmacy depth</div></div><div class="wall-tile"><img src="./thumbs/billing-2.webp" alt="" loading="lazy" /><div class="wt-name">Job cards for mobile</div><div class="wt-cat">Service</div></div><div class="wall-tile"><img src="./thumbs/billing-0.webp" alt="" loading="lazy" /><div class="wt-name">One-tap bill-the-job pushes the balance…</div><div class="wt-cat">Service</div></div><div class="wall-tile"><img src="./thumbs/dayclose-1.webp" alt="" loading="lazy" /><div class="wt-name">Salary pro-rated by attendance; commission…</div><div class="wt-cat">Staff, attendance, payroll</div></div><div class="wall-tile"><img src="./thumbs/dayclose-2.webp" alt="" loading="lazy" /><div class="wt-name">Roles &amp; permissions enforcement exists only…</div><div class="wt-cat">Staff, attendance, payroll</div></div><div class="wall-tile"><img src="./thumbs/customers-0.webp" alt="" loading="lazy" /><div class="wt-name">Live message preview rendered for a real…</div><div class="wt-cat">Campaigns, reminders</div></div><div class="wall-tile"><img src="./thumbs/billing-1.webp" alt="" loading="lazy" /><div class="wt-name">Live NPS score</div><div class="wt-cat">Feedback</div></div><div class="wall-tile"><img src="./thumbs/tax-2.webp" alt="" loading="lazy" /><div class="wt-name">Automatic field-alias mapping for names</div><div class="wt-cat">Data: import, backup</div></div><div class="wall-tile"><img src="./thumbs/appearance-0.webp" alt="" loading="lazy" /><div class="wt-name">Quick in-browser snapshot backup that…</div><div class="wt-cat">Data: import, backup</div></div><div class="wall-tile"><img src="./thumbs/appearance-1.webp" alt="" loading="lazy" /><div class="wt-name">Service worker with offline-first caching…</div><div class="wt-cat">Platform: offline, PWA, themes</div></div><div class="wall-tile"><img src="./thumbs/appearance-2.webp" alt="" loading="lazy" /><div class="wt-name">Synthetic Web Audio sounds: scanner chirp</div><div class="wt-cat">Platform: offline, PWA, themes</div></div><div class="wall-tile"><img src="./thumbs/khata-0.webp" alt="" loading="lazy" /><div class="wt-name">Soft checks never block a sale by default:…</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/kitchen-1.webp" alt="" loading="lazy" /><div class="wt-name">KOT item void with reason</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/billing-2.webp" alt="" loading="lazy" /><div class="wt-name">Combo / meal-deal note per dish</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/guest-0.webp" alt="" loading="lazy" /><div class="wt-name">Guest QR ordering with variants</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/guest-1.webp" alt="" loading="lazy" /><div class="wt-name">QR Studio</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/guest-2.webp" alt="" loading="lazy" /><div class="wt-name">Guest menu category chips with scroll-spy</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/guest-0.webp" alt="" loading="lazy" /><div class="wt-name">Full live-order card</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/posboard-1.webp" alt="" loading="lazy" /><div class="wt-name">Animated order-stage scenes</div><div class="wt-cat">Freedom First — no rok-tok</div></div></div></div></div>
+      <div class="wall-row"><div class="wall-track rev" style="animation-duration:88s"><div class="wall-set"><div class="wall-tile"><img src="./thumbs/appearance-0.webp" alt="" loading="lazy" /><div class="wt-name">First-run 5-step setup wizard: shop details</div><div class="wt-cat">Business systems</div></div><div class="wall-tile"><img src="./thumbs/appearance-1.webp" alt="" loading="lazy" /><div class="wt-name">Cafe bills capture the token number; lines…</div><div class="wt-cat">Business systems</div></div><div class="wall-tile"><img src="./thumbs/billing-2.webp" alt="" loading="lazy" /><div class="wt-name">Bill-level discount (flat or %) with quick…</div><div class="wt-cat">Billing</div></div><div class="wall-tile"><img src="./thumbs/billing-0.webp" alt="" loading="lazy" /><div class="wt-name">Variant picker at billing (size/colour…</div><div class="wt-cat">Billing</div></div><div class="wall-tile"><img src="./thumbs/khata-1.webp" alt="" loading="lazy" /><div class="wt-name">Credit sale posts to the customer&#x27;s khata…</div><div class="wt-cat">Payments, UPI</div></div><div class="wall-tile"><img src="./thumbs/billing-2.webp" alt="" loading="lazy" /><div class="wt-name">Partial gift-card cover tells you exactly…</div><div class="wt-cat">Payments, UPI</div></div><div class="wall-tile"><img src="./thumbs/tax-0.webp" alt="" loading="lazy" /><div class="wt-name">A4 GST Tax Invoice</div><div class="wt-cat">Receipts, templates</div></div><div class="wall-tile"><img src="./thumbs/inventory-1.webp" alt="" loading="lazy" /><div class="wt-name">Print up to 4 copies with page breaks and a…</div><div class="wt-cat">Receipts, templates</div></div><div class="wall-tile"><img src="./thumbs/billing-2.webp" alt="" loading="lazy" /><div class="wt-name">Native Web Share on mobile sends the image…</div><div class="wt-cat">Bill sharing</div></div><div class="wall-tile"><img src="./thumbs/inventory-0.webp" alt="" loading="lazy" /><div class="wt-name">Services as first-class catalogue items…</div><div class="wt-cat">Inventory</div></div><div class="wall-tile"><img src="./thumbs/inventory-1.webp" alt="" loading="lazy" /><div class="wt-name">Dead-stock report with locked capital</div><div class="wt-cat">Inventory</div></div><div class="wall-tile"><img src="./thumbs/customers-2.webp" alt="" loading="lazy" /><div class="wt-name">Loyalty point balance with manual adjustment</div><div class="wt-cat">Customers</div></div><div class="wall-tile"><img src="./thumbs/customers-0.webp" alt="" loading="lazy" /><div class="wt-name">Package dunning list</div><div class="wt-cat">Customers</div></div><div class="wall-tile"><img src="./thumbs/guest-1.webp" alt="" loading="lazy" /><div class="wt-name">Printable gift-card design carrying a QR of…</div><div class="wt-cat">Loyalty, gift cards</div></div><div class="wall-tile"><img src="./thumbs/billing-2.webp" alt="" loading="lazy" /><div class="wt-name">Cost-plus-margin price lists</div><div class="wt-cat">Price lists</div></div><div class="wall-tile"><img src="./thumbs/tax-0.webp" alt="" loading="lazy" /><div class="wt-name">Vendor record with GSTIN</div><div class="wt-cat">Vendors</div></div><div class="wall-tile"><img src="./thumbs/inventory-1.webp" alt="" loading="lazy" /><div class="wt-name">Monthly ration indent list for kirana staples</div><div class="wt-cat">Vendors</div></div><div class="wall-tile"><img src="./thumbs/guest-2.webp" alt="" loading="lazy" /><div class="wt-name">Printable account statement per party</div><div class="wt-cat">Khata</div></div><div class="wall-tile"><img src="./thumbs/kitchen-0.webp" alt="" loading="lazy" /><div class="wt-name">Convert an order into a bill in the POS cart</div><div class="wt-cat">Orders, kitchen</div></div><div class="wall-tile"><img src="./thumbs/guest-1.webp" alt="" loading="lazy" /><div class="wt-name">Hide out-of-stock items or show favourites…</div><div class="wt-cat">Tables</div></div><div class="wall-tile"><img src="./thumbs/appearance-2.webp" alt="" loading="lazy" /><div class="wt-name">Per-trade live configurations (station…</div><div class="wt-cat">Live screens</div></div><div class="wall-tile"><img src="./thumbs/guest-0.webp" alt="" loading="lazy" /><div class="wt-name">Automatic recovery: network queue-and-retry</div><div class="wt-cat">Own database, sync</div></div><div class="wall-tile"><img src="./thumbs/appearance-1.webp" alt="" loading="lazy" /><div class="wt-name">MSG91 SMS sending</div><div class="wt-cat">Integrations (unlock with your own keys)</div></div><div class="wall-tile"><img src="./thumbs/customers-2.webp" alt="" loading="lazy" /><div class="wt-name">Google Calendar sync for appointments</div><div class="wt-cat">Integrations (unlock with your own keys)</div></div><div class="wall-tile"><img src="./thumbs/tax-0.webp" alt="" loading="lazy" /><div class="wt-name">GST slab report in GSTR-1 style</div><div class="wt-cat">Reports</div></div><div class="wall-tile"><img src="./thumbs/reports-1.webp" alt="" loading="lazy" /><div class="wt-name">Demand mix: revenue by weekday</div><div class="wt-cat">Reports</div></div><div class="wall-tile"><img src="./thumbs/reports-2.webp" alt="" loading="lazy" /><div class="wt-name">Aaj ka focus panel: monthly target progress…</div><div class="wt-cat">Dashboard, insights</div></div><div class="wall-tile"><img src="./thumbs/dayclose-0.webp" alt="" loading="lazy" /><div class="wt-name">Monthly targets for the whole shop</div><div class="wt-cat">Targets</div></div><div class="wall-tile"><img src="./thumbs/tax-1.webp" alt="" loading="lazy" /><div class="wt-name">B2B and B2C invoice registers with CSV export</div><div class="wt-cat">GST</div></div><div class="wall-tile"><img src="./thumbs/dayclose-2.webp" alt="" loading="lazy" /><div class="wt-name">Expected vs counted drawer with…</div><div class="wt-cat">Money: expenses</div></div><div class="wall-tile"><img src="./thumbs/inventory-0.webp" alt="" loading="lazy" /><div class="wt-name">Automatic partial-refund vs full-refund…</div><div class="wt-cat">Returns, write-offs</div></div><div class="wall-tile"><img src="./thumbs/guest-1.webp" alt="" loading="lazy" /><div class="wt-name">Printable count sheet (CSV); the count…</div><div class="wt-cat">Returns, write-offs</div></div><div class="wall-tile"><img src="./thumbs/inventory-2.webp" alt="" loading="lazy" /><div class="wt-name">Stock transfer between branches with…</div><div class="wt-cat">Branches, transfers, commissary</div></div><div class="wall-tile"><img src="./thumbs/dayclose-0.webp" alt="" loading="lazy" /><div class="wt-name">Staff and resource conflict detection</div><div class="wt-cat">Appointments, packages</div></div><div class="wall-tile"><img src="./thumbs/billing-1.webp" alt="" loading="lazy" /><div class="wt-name">Batch and expiry on every medicine line</div><div class="wt-cat">Pharmacy depth</div></div><div class="wall-tile"><img src="./thumbs/inventory-2.webp" alt="" loading="lazy" /><div class="wt-name">Vendor drug-licence tracking with expiry…</div><div class="wt-cat">Pharmacy depth</div></div><div class="wall-tile"><img src="./thumbs/billing-0.webp" alt="" loading="lazy" /><div class="wt-name">Estimate</div><div class="wt-cat">Service</div></div><div class="wall-tile"><img src="./thumbs/dayclose-1.webp" alt="" loading="lazy" /><div class="wt-name">Per-staff sales attribution and commission %</div><div class="wt-cat">Staff, attendance, payroll</div></div><div class="wall-tile"><img src="./thumbs/guest-2.webp" alt="" loading="lazy" /><div class="wt-name">Printable payslip per employee; payroll and…</div><div class="wt-cat">Staff, attendance, payroll</div></div><div class="wall-tile"><img src="./thumbs/khata-0.webp" alt="" loading="lazy" /><div class="wt-name">Worker ledger records every commission</div><div class="wt-cat">Worker services</div></div><div class="wall-tile"><img src="./thumbs/customers-1.webp" alt="" loading="lazy" /><div class="wt-name">Bulk WhatsApp reminders for dues</div><div class="wt-cat">Campaigns, reminders</div></div><div class="wall-tile"><img src="./thumbs/guest-2.webp" alt="" loading="lazy" /><div class="wt-name">Link feedback to a customer and to a recent…</div><div class="wt-cat">Feedback</div></div><div class="wall-tile"><img src="./thumbs/appearance-0.webp" alt="" loading="lazy" /><div class="wt-name">Chunked writes with a live progress bar</div><div class="wt-cat">Data: import, backup</div></div><div class="wall-tile"><img src="./thumbs/appearance-1.webp" alt="" loading="lazy" /><div class="wt-name">CSV export on every list screen</div><div class="wt-cat">Data: import, backup</div></div><div class="wall-tile"><img src="./thumbs/appearance-2.webp" alt="" loading="lazy" /><div class="wt-name">Responsive shell: sidebar on desktop</div><div class="wt-cat">Platform: offline, PWA, themes</div></div><div class="wall-tile"><img src="./thumbs/appearance-0.webp" alt="" loading="lazy" /><div class="wt-name">Help centre with step-by-step tutorials in…</div><div class="wt-cat">Help, tutorials, diagnostics</div></div><div class="wall-tile"><img src="./thumbs/appearance-1.webp" alt="" loading="lazy" /><div class="wt-name">Data-integrity guards stay (they protect…</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/guest-2.webp" alt="" loading="lazy" /><div class="wt-name">Item-wise bill split</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/guest-0.webp" alt="" loading="lazy" /><div class="wt-name">Table reservations</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/billing-1.webp" alt="" loading="lazy" /><div class="wt-name">Guest payment choices</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/billing-2.webp" alt="" loading="lazy" /><div class="wt-name">Guest header with shop identity</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/billing-0.webp" alt="" loading="lazy" /><div class="wt-name">Guest dish detail sheet</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/kitchen-1.webp" alt="" loading="lazy" /><div class="wt-name">Chef order checkpoint button</div><div class="wt-cat">Freedom First — no rok-tok</div></div><div class="wall-tile"><img src="./thumbs/billing-2.webp" alt="" loading="lazy" /><div class="wt-name">Guest motion controls</div><div class="wt-cat">Freedom First — no rok-tok</div></div></div></div></div>
+    </div>
+  </section>
+
+  <!-- PINNED HORIZONTAL #2 : 6 steps -->
+  <section id="flow">
+    <div class="wrap">
+      <span class="sec-tag" data-reveal>Kaise chalta hai</span>
+      <h2 class="big"><span class="fill" data-fill>Setup se</span><br /><span class="fill" data-fill>Day close tak.</span></h2>
+      <p class="sec-sub" data-reveal>Ek dukaan ka poora din, 6 kadmon me. Scroll karo — har kadam apni baari par aayega.</p>
+    </div>
+    <div class="steps2-wrap" id="stepsWrap">
+      <div class="steps2-pin" id="stepsPin">
+        <div class="steps2-status" id="stepStatusBar"><span class="dot"></span><span id="stepStatusText">Chal raha hai</span><span class="s-count" id="stepCount">STEP 1/6</span></div>
+        <div class="steps2-viewport" id="stepsViewport">
+          <div class="steps2-track" id="stepsTrack">
+            <article class="step2"><div class="s-no">STEP 01</div><h3>Dukaan setup</h3><p>App kholo, apni dukaan ki type chuno — kirana, restaurant, pharmacy, jo bhi ho. Us hisaab ke fields, reports aur screens apne aap taiyaar milte hain.</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>11 ready systems</b> — har trade ka apna setup</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>3 minute ka wizard</b> — dukaan ka naam, bas</span></li></ul></article>
+            <article class="step2"><div class="s-no">STEP 02</div><h3>Pehla bill</h3><p>Barcode scan ya naam likho — bill taiyaar. Cash, UPI ya khata, teeno chalega. Bill print karo ya seedha customer ke WhatsApp par bhej do.</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Exact UPI QR</b> — paisa seedha tumhare khate me</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>GST apne aap</b> — CGST/SGST ka jhanjhat nahi</span></li></ul></article>
+            <article class="step2"><div class="s-no">STEP 03</div><h3>Table QR order</h3><p>Har table par apna QR. Customer menu dekhe, khud order kare — order seedha kitchen screen par. Counter se chef tak ek hi flow, bina chillaye.</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Guest ka data band</b> — customer ko sirf menu dikhta hai</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Payment pakka, bill apne aap</b> — guest ke phone par</span></li></ul></article>
+            <article class="step2"><div class="s-no">STEP 04</div><h3>Khata + stock</h3><p>Har sale ke saath khata aur stock apne aap ghatega-badhega. Udhaar diya to customer ke khate me, maal bika to inventory se — bina alag register ke.</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Balance live</b> — kis par kitna baki, hamesha saamne</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Low-stock chetaavni</b> — khatm hone se pehle</span></li></ul></article>
+            <article class="step2"><div class="s-no">STEP 05</div><h3>Reports + GST</h3><p>Kitna bika, kitna munafa, kis par kitna GST — sab apne aap jud jata hai. Rate-wise summary aur HSN report ke saath Tax Centre hamesha taiyaar.</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>GSTR-1 JSON</b> — ek tap me export</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Munafa saaf</b> — item-wise profit tak</span></li></ul></article>
+            <article class="step2"><div class="s-no">STEP 06</div><h3>Day close</h3><p>Din khatm ho to note-ginti se cash count, payment mix aur Z-report. Sab mil jaye to din band — kal ki shuruaat saaf hisaab se.</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Z-report print</b> — poora din ek kagaz par</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Fark dikhe to</b> — wahi, chhupaya nahi jata</span></li></ul></article>
+          </div>
+        </div>
+        <div class="steps2-rail" aria-hidden="true"><div class="line"></div><div class="fillline" id="railFill"></div><span class="node" style="left:0%"></span><span class="node" style="left:20%"></span><span class="node" style="left:40%"></span><span class="node" style="left:60%"></span><span class="node" style="left:80%"></span><span class="node" style="left:100%"></span></div>
+        <div class="steps2-jump"><button type="button" data-jump="0">Step 1</button><button type="button" data-jump="1">Step 2</button><button type="button" data-jump="2">Step 3</button><button type="button" data-jump="3">Step 4</button><button type="button" data-jump="4">Step 5</button><button type="button" data-jump="5">Step 6</button></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gap-motif" aria-hidden="true"><span>✦</span></div>
+
+  <!-- LANGUAGE % : repo ki asal ginati -->
+  <section id="code">
+    <div class="wrap">
+      <span class="sec-tag" data-reveal>Code ke andar</span>
+      <h2 class="big"><span class="fill" data-fill>Kaunsi bhasha,</span><br /><span class="fill" data-fill>Kitne percent?</span></h2>
+      <p class="sec-sub" data-reveal>Ye andaze ke number nahi hain — SwiftPOS Pro ke asal code se line-by-line gin kar nikale gaye hain. TypeScript par bana app, upar se data aur dastavej.</p>
+      <div class="lang-list" id="langList">
+        <div class="lang-row">
+          <div class="l-name">TypeScript<small>App ka dimag — hisaab, sync, suraksha</small></div>
+          <div class="lang-track"><div class="lang-fill" data-lang="43.6"></div></div>
+          <div class="lang-pct"><span data-langpct="43.6">0</span><small>%</small></div>
+        </div>
+        <div class="lang-row">
+          <div class="l-name">TSX<small>Saari screens aur buttons ka code</small></div>
+          <div class="lang-track"><div class="lang-fill" data-lang="32.5"></div></div>
+          <div class="lang-pct"><span data-langpct="32.5">0</span><small>%</small></div>
+        </div>
+        <div class="lang-row">
+          <div class="l-name">JSON<small>Data, menu aur setting ki bhasha</small></div>
+          <div class="lang-track"><div class="lang-fill" data-lang="20.2"></div></div>
+          <div class="lang-pct"><span data-langpct="20.2">0</span><small>%</small></div>
+        </div>
+        <div class="lang-row">
+          <div class="l-name">Markdown<small>Guides, dastavej aur madad</small></div>
+          <div class="lang-track"><div class="lang-fill" data-lang="2.6"></div></div>
+          <div class="lang-pct"><span data-langpct="2.6">0</span><small>%</small></div>
+        </div>
+        <div class="lang-row">
+          <div class="l-name">JavaScript<small>Chhoti script aur purane hisse</small></div>
+          <div class="lang-track"><div class="lang-fill" data-lang="0.5"></div></div>
+          <div class="lang-pct"><span data-langpct="0.5">0</span><small>%</small></div>
+        </div>
+        <div class="lang-row">
+          <div class="l-name">CSS<small>Style — baaki sajawat TSX ke andar hai</small></div>
+          <div class="lang-track"><div class="lang-fill" data-lang="0.4"></div></div>
+          <div class="lang-pct"><span data-langpct="0.4">0</span><small>%</small></div>
+        </div>
+        <div class="lang-row">
+          <div class="l-name">HTML<small>App ka darwaza — sirf 3 files</small></div>
+          <div class="lang-track"><div class="lang-fill" data-lang="0.2"></div></div>
+          <div class="lang-pct"><span data-langpct="0.2">0</span><small>%</small></div>
+        </div>
+      </div>
+      <div class="lang-total">
+        <span class="chip"><b>78,770</b>&nbsp;kul lines asal code</span>
+        <span class="chip">TypeScript kul <b>&nbsp;76.1%</b></span>
+        <span class="chip"><b>704</b>&nbsp;tests — har hisaab jaancha hua</span>
+      </div>
+      <p class="lang-note">Ginati ka tareeka: app ke source folder ki har file ki lines gini gayi (9 Dec 2026). Taiyaar copies aur bahari library ki ginati isme nahi hai — sirf asal, haath se likha code.</p>
+    </div>
+  </section>
+
+  <!-- BADE STATS -->
+  <div class="counters">
+    <div class="wrap count-grid">
+      <div class="count" data-reveal><div class="num"><span data-count="568">0</span></div><div class="lbl"><b>Features</b> — billing se reports tak, sab andar</div></div>
+      <div class="count" data-reveal><div class="num"><span data-count="704">0</span></div><div class="lbl"><b>Tests pass</b> — har feature jaanch ke baad live</div></div>
+      <div class="count" data-reveal><div class="num"><span data-count="11">0</span></div><div class="lbl"><b>Business systems</b> — har dukaan ke liye ready</div></div>
+      <div class="count" data-reveal><div class="num"><span data-count="4">0</span></div><div class="lbl"><b>Themes</b> — apni pasand ka look, din ho ya raat</div></div>
+    </div>
+  </div>
 
   <!-- TILT CARDS -->
   <section id="power">
@@ -504,6 +852,10 @@ footer{border-top:1px solid var(--line);padding:38px 0 46px;background:var(--bg2
         <div class="theme t-day" data-reveal><div class="dots"><i style="background:#f6f4ee"></i><i style="background:#0ea371"></i><i style="background:#e3ded2"></i></div><b>Day Light</b><span>Din ki roshni me saaf dikhe</span></div>
         <div class="theme t-warm" data-reveal><div class="dots"><i style="background:#221610"></i><i style="background:#f59e0b"></i><i style="background:#3a2718"></i></div><b>Warm</b><span>Garam rang — apnapan wala</span></div>
       </div>
+      <div class="shot-frame" data-reveal style="margin-top:26px">
+        <div class="bar"><i></i><i></i><i></i><span>SwiftPOS Pro — Settings · Appearance (asal screen)</span></div>
+        <img src="./shots/appearance.webp" alt="SwiftPOS Pro settings me 4 themes aur accent colours" loading="lazy" />
+      </div>
     </div>
   </section>
 
@@ -529,12 +881,58 @@ footer{border-top:1px solid var(--line);padding:38px 0 46px;background:var(--bg2
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
+
+  <!-- TILTED MARQUEE -->
+  <div class="marquee tilted" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="mq-set">
+        <span>Smooth on har phone</span><span class="sep"></span>
+        <span class="alt">Data tumhare paas</span><span class="sep"></span>
+        <span>Zero monthly fees</span><span class="sep"></span>
+        <span class="alt">Hindi · Hinglish · English</span><span class="sep"></span>
+        <span>704 tests pass</span><span class="sep"></span>
+        <span class="alt">Offline-first</span><span class="sep"></span>
+      </div>
+    </div>
+  </div>
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <a class="logo" href="#top"><span class="bolt"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z" fill="#04120c"/></svg></span>Swift<em>POS</em>&nbsp;Pro</a>
-    <p>Banaya hai <b>Jack Bhai</b> ne — Delhi se, sirf ek phone par. Dukaan ka data, dukaan ke paas hi rehta hai.</p>
+  <div class="foot-marquee" aria-hidden="true">
+    <div class="foot-mq-track" id="footMq">
+      <div class="foot-mq-set">
+        <span>SwiftPOS Pro</span><span class="dia">✦</span>
+        <span class="out">SwiftPOS Pro</span><span class="dia">✦</span>
+        <span>SwiftPOS Pro</span><span class="dia">✦</span>
+        <span class="out">SwiftPOS Pro</span><span class="dia">✦</span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="foot-mid">
+      <div>
+        <span class="avail"><span class="dot"></span> Har dukaan ke liye uplabdh</span>
+        <div class="foot-clock" style="margin-top:20px">
+          <div class="fc-time" id="istClock">--:--:--</div>
+          <div class="fc-lbl">Delhi · India Standard Time</div>
+        </div>
+      </div>
+      <div>
+        <button class="ring-btn magnetic" id="copyLinkBtn" type="button" aria-label="App ka link copy karo">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="circPath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
+            <text><textPath href="#circPath">APP KA LINK • COPY KARO • APP KA LINK • </textPath></text>
+          </svg>
+          <span class="core"><svg viewBox="0 0 24 24" fill="none" stroke="#03130c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5 13.5 10M11 5.5l1.8-1.8a4 4 0 0 1 5.7 5.7L16.7 11M13 18.5l-1.8 1.8a4 4 0 0 1-5.7-5.7L7.3 13"/></svg></span>
+        </button>
+        <div class="ring-lbl" id="copyLbl">Link copy karo</div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <a class="logo" href="#top"><span class="bolt"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z" fill="#04120c"/></svg></span>Swift<em>POS</em>&nbsp;Pro</a>
+      <p>Banaya hai <b>Jack Bhai</b> ne — Delhi se, sirf ek phone par. Dukaan ka data, dukaan ke paas hi rehta hai.</p>
+      <a class="to-top" href="#top">Upar jao <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+    </div>
   </div>
 </footer>
 
